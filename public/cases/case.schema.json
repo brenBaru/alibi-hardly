@@ -1,0 +1,394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alibihardly.app/schemas/case.schema.json",
+  "title": "AlibiHardlyCase",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "meta", "locations", "characters", "clues", "documents", "rounds", "board", "solution"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "tagline", "setting", "intro", "language", "players", "durationMin", "difficulty", "timeframe"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "tagline": { "type": "string" },
+        "fileNumber": { "type": "string", "description": "Número de expediente, ej. 'Expte. N° 0042-B'" },
+        "setting": { "type": "string" },
+        "intro": { "type": "string", "description": "Texto de apertura leído a todos" },
+        "language": { "enum": ["es", "es-AR"] },
+        "players": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "integer", "minimum": 3 },
+            "max": { "type": "integer", "maximum": 12 }
+          }
+        },
+        "durationMin": { "type": "integer", "minimum": 15 },
+        "difficulty": { "enum": ["easy", "medium", "hard"] },
+        "contentWarnings": { "type": "array", "items": { "type": "string" } },
+        "timeframe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end", "crimeWindow"],
+          "properties": {
+            "start": { "$ref": "#/$defs/time" },
+            "end": { "$ref": "#/$defs/time" },
+            "crimeWindow": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "to"],
+              "properties": {
+                "from": { "$ref": "#/$defs/time" },
+                "to": { "$ref": "#/$defs/time" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "icon": { "type": "string" }
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/character" }
+    },
+    "clues": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/clue" }
+    },
+    "documents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/document" }
+    },
+    "rounds": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/round" }
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stages"],
+      "properties": {
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "order", "title", "clueIds", "documentIds"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "order": { "type": "integer", "minimum": 1 },
+              "title": { "type": "string" },
+              "briefing": { "type": "string" },
+              "clueIds": { "$ref": "#/$defs/idList" },
+              "documentIds": { "$ref": "#/$defs/idList" }
+            }
+          }
+        }
+      }
+    },
+    "solution": { "$ref": "#/$defs/solution" }
+  },
+
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]{2,40}$" },
+    "idList": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+    "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "role", "avatar", "publicBio", "dossier"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "age": { "type": "integer", "minimum": 0 },
+        "avatar": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["emoji", "color"],
+          "properties": {
+            "emoji": { "type": "string" },
+            "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          }
+        },
+        "publicBio": { "type": "string", "description": "Lo que todos pueden leer (ficha de sospechoso)" },
+        "dossier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["secretIdentity", "schedule", "observations", "objectives"],
+          "properties": {
+            "secretIdentity": { "type": "string", "description": "Secreto personal del personaje" },
+            "schedule": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/statement" }
+            },
+            "observations": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/observation" }
+            },
+            "objectives": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "$ref": "#/$defs/objective" }
+            }
+          }
+        }
+      }
+    },
+
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from", "to", "locationId", "claimedActivity", "isTrue"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "from": { "$ref": "#/$defs/time" },
+        "to": { "$ref": "#/$defs/time" },
+        "locationId": { "$ref": "#/$defs/id" },
+        "claimedActivity": { "type": "string", "description": "Lo que el personaje DICE que hizo" },
+        "isTrue": { "type": "boolean" },
+        "trueActivity": { "type": "string", "description": "Obligatorio si isTrue=false: lo que realmente hizo" },
+        "trueLocationId": { "$ref": "#/$defs/id" },
+        "witnessIds": { "$ref": "#/$defs/idList" },
+        "isPublic": { "type": "boolean", "description": "true = visible en el tablero del Modo B" }
+      },
+      "if": { "properties": { "isTrue": { "const": false } } },
+      "then": { "properties": { "trueActivity": { "type": "string" }, "trueLocationId": { "type": "string" }}, "required": ["trueActivity", "trueLocationId"]}
+    },
+
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "time", "aboutCharacterId", "locationId", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "time": { "$ref": "#/$defs/time" },
+        "aboutCharacterId": { "$ref": "#/$defs/id" },
+        "locationId": { "$ref": "#/$defs/id" },
+        "text": { "type": "string" }
+      }
+    },
+
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "text", "points"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "enum": ["social", "deception", "negotiation", "discovery"] },
+        "text": { "type": "string" },
+        "successCondition": { "type": "string" },
+        "points": { "type": "integer", "minimum": 1, "maximum": 50 }
+      }
+    },
+
+    "clue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "type", "text", "isRedHerring", "unlock"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "type": { "enum": ["physical", "testimony", "document", "digital", "forensic"] },
+        "text": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "relatedCharacterIds": { "$ref": "#/$defs/idList" },
+        "timeRef": { "$ref": "#/$defs/time" },
+        "locationId": { "$ref": "#/$defs/id" },
+        "isRedHerring": { "type": "boolean" },
+        "refutesStatementIds": { "$ref": "#/$defs/idList" },
+        "supportsFacts": {
+          "type": "array",
+          "items": { "enum": ["culprit", "method", "motive"] },
+          "uniqueItems": true
+        },
+        "unlock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["round"],
+          "properties": {
+            "round": { "enum": [1, 2, 3], "description": "Ronda del Modo A en que se libera" },
+            "privateTo": { "$ref": "#/$defs/idList" }
+          }
+        }
+      }
+    },
+
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title", "content"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["chat", "note", "receipt", "email", "photo_caption", "log"] },
+        "title": { "type": "string" },
+        "clueId": { "$ref": "#/$defs/id", "description": "Pista asociada, si la hay" },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": { "type": "string" },
+            "messages": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["fromCharacterId", "time", "text"],
+                "properties": {
+                  "fromCharacterId": { "$ref": "#/$defs/id" },
+                  "toCharacterId": { "$ref": "#/$defs/id" },
+                  "time": { "$ref": "#/$defs/time" },
+                  "text": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "key", "title", "durationMin", "hostScript", "globalClueIds", "prompts", "allowedActions"],
+      "properties": {
+        "number": { "enum": [1, 2, 3] },
+        "key": { "enum": ["alibis", "new_evidence", "final_accusation"] },
+        "title": { "type": "string" },
+        "durationMin": { "type": "integer", "minimum": 1 },
+        "hostScript": { "type": "string", "description": "Texto que lee el anfitrión al iniciar la ronda" },
+        "globalClueIds": { "$ref": "#/$defs/idList" },
+        "privateClueGrants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["characterId", "clueId"],
+            "properties": {
+              "characterId": { "$ref": "#/$defs/id" },
+              "clueId": { "$ref": "#/$defs/id" }
+            }
+          }
+        },
+        "prompts": { "type": "array", "items": { "type": "string" } },
+        "allowedActions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["notebook", "stamp_liar", "share_clue", "private_chat_irl", "final_verdict"] }
+        }
+      }
+    },
+
+    "solution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["culpritId", "method", "motive", "keyClueId", "verdictOptions", "steps", "lies", "redHerringNotes", "scoring"],
+      "properties": {
+        "culpritId": { "$ref": "#/$defs/id" },
+        "method": { "$ref": "#/$defs/option" },
+        "motive": { "$ref": "#/$defs/option" },
+        "keyClueId": { "$ref": "#/$defs/id" },
+        "verdictOptions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["methods", "motives", "keyClueIds"],
+          "properties": {
+            "methods": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/option" } },
+            "motives": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/option" } },
+            "keyClueIds": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/id" } }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["order", "text", "clueIds"],
+            "properties": {
+              "order": { "type": "integer", "minimum": 1 },
+              "text": { "type": "string" },
+              "clueIds": { "$ref": "#/$defs/idList" }
+            }
+          }
+        },
+        "lies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["characterId", "statementId", "whyTheyLied", "refutedByClueIds"],
+            "properties": {
+              "characterId": { "$ref": "#/$defs/id" },
+              "statementId": { "$ref": "#/$defs/id" },
+              "whyTheyLied": { "type": "string" },
+              "refutedByClueIds": { "$ref": "#/$defs/idList" }
+            }
+          }
+        },
+        "redHerringNotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["clueId", "explanation"],
+            "properties": {
+              "clueId": { "$ref": "#/$defs/id" },
+              "explanation": { "type": "string" }
+            }
+          }
+        },
+        "scoring": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["culprit", "method", "motive", "keyClue", "correctLiarStamp", "wrongLiarStamp"],
+          "properties": {
+            "culprit": { "type": "integer" },
+            "method": { "type": "integer" },
+            "motive": { "type": "integer" },
+            "keyClue": { "type": "integer" },
+            "correctLiarStamp": { "type": "integer" },
+            "wrongLiarStamp": { "type": "integer", "maximum": 0 }
+          }
+        }
+      }
+    },
+
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" }
+      }
+    }
+  }
+}
