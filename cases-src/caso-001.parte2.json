@@ -1,0 +1,170 @@
+{
+  "clues": [
+    { "id": "cl_extracto_fideicomiso", "title": "Extracto bancario del fideicomiso", "type": "document", "text": "En el cajón entreabierto del escritorio hay un extracto del banco que Polo pidió esta semana, con 36 líneas marcadas con fibrón: transferencias mensuales de USD 5.000 a «RA Servicios Profesionales SRL». En el margen, Polo anotó: «¿Quién es RA?». La policía verificó en el registro societario: el único socio de RA Servicios Profesionales SRL es Matías Roldán.", "tags": ["fideicomiso", "transferencias", "motivo"], "relatedCharacterIds": ["roldan"], "locationId": "escritorio", "isRedHerring": false, "supportsFacts": ["motive", "culprit"], "unlock": { "round": 3 } },
+    { "id": "cl_rh_delantal", "title": "Autoinyector en el delantal de Valeria", "type": "physical", "text": "Colgado junto a la puerta trasera de la cocina, el delantal de Valeria tiene en el bolsillo un autoinyector de epinefrina sin usar, con la etiqueta «L. Ferreyra». Valeria dice que se sacó el delantal a las 20:30 y que no sabe cómo llegó ahí.", "tags": ["autoinyector", "cocina", "delantal"], "relatedCharacterIds": ["valeria"], "locationId": "cocina", "isRedHerring": true, "unlock": { "round": 2 } },
+    { "id": "cl_rh_nota_dj", "title": "Papelito en la camisa de Polo", "type": "physical", "text": "En el bolsillo de la camisa hawaiana de Polo hay un papelito con su letra: «Hablar con Delfi esta noche: ese DJ no me gusta nada».", "tags": ["nota", "dj", "romance"], "relatedCharacterIds": ["delfina", "joaquin"], "locationId": "quincho", "isRedHerring": true, "unlock": { "round": 2 } },
+    { "id": "cl_rh_mensajes_bruno", "title": "Mensajes de Bruno con un prestamista", "type": "digital", "text": "Chat en el celular de Bruno. Prestamista, 20:12: «Mañana vence la cuota. O me pagás o hablo con tu viejo». Bruno, 20:15: «Esta noche te lo resuelvo. Papá no me va a prestar nada, pero algo se me va a ocurrir».", "tags": ["deuda", "apuestas"], "relatedCharacterIds": ["bruno"], "timeRef": "20:15", "isRedHerring": true, "unlock": { "round": 2, "privateTo": ["bruno"] } },
+    { "id": "cl_rh_oferta_lemos", "title": "Mensaje de Catering Lemos a Valeria", "type": "digital", "text": "Celular de Valeria. Mensaje de Catering Lemos, 20:10: «Confirmado: empezás el lunes con nosotros. Cuando le avises a Polo que te vas, se va a poner furioso». Registro de llamadas: 21:45, Catering Lemos, 12 minutos.", "tags": ["catering", "renuncia"], "relatedCharacterIds": ["valeria"], "timeRef": "21:45", "isRedHerring": true, "unlock": { "round": 2, "privateTo": ["valeria"] } },
+    { "id": "cl_rh_kessler", "title": "Mail del Grupo Kessler a Tito", "type": "digital", "text": "Mail en el celular de Tito, enviado el viernes a las 18:40: «Estimado Sr. Salgado: confirmamos la firma de la compra de Alfajores Ferreyra por USD 12.000.000 el lunes, una vez que el Sr. Ferreyra lo anuncie a su familia. Grupo Kessler».", "tags": ["venta", "kessler"], "relatedCharacterIds": ["tito"], "isRedHerring": true, "unlock": { "round": 2, "privateTo": ["tito"] } },
+    { "id": "cl_rh_testamento", "title": "Borrador de testamento en la caja fuerte", "type": "document", "text": "En la caja fuerte del escritorio, que la policía abrió con el cerrajero, hay un borrador de testamento sin firmar: la casita del fondo y una renta mensual para Nacho; el resto, a partes iguales entre Bruno, Delfina y Graciela.", "tags": ["testamento", "herencia"], "relatedCharacterIds": ["nacho"], "locationId": "escritorio", "isRedHerring": true, "unlock": { "round": 3 } }
+  ],
+
+  "documents": [
+    { "id": "doc_informe_medico", "kind": "note", "title": "Informe médico preliminar", "clueId": "cl_informe_medico", "content": { "text": "Paciente: Leopoldo Ferreyra, 60 años. Causa de muerte: shock anafiláctico. Ingesta de maní o derivados entre 10 y 20 minutos antes de los primeros síntomas. Hora estimada de la muerte: 22:30 a 22:45. Un autoinyector de epinefrina usado en los primeros 15 minutos lo habría salvado." } },
+    { "id": "doc_chat_grupo", "kind": "chat", "title": "Grupo de WhatsApp «Cumple de Polo 🎂»", "content": { "messages": [
+      { "fromCharacterId": "delfina", "time": "20:58", "text": "Papá se va a cambiar a la camisa hawaiana. No se pierdan el desfile 😂" },
+      { "fromCharacterId": "roldan", "time": "21:29", "text": "Salgo un minuto a atender una llamada del estudio. Ya vuelvo." },
+      { "fromCharacterId": "bruno", "time": "21:33", "text": "¿Alguien sabe dónde está el Malbec del 98? Papá lo quiere para el brindis." },
+      { "fromCharacterId": "tito", "time": "21:44", "text": "Che, la cabina del DJ está sola y la música sigue sonando sola 😅" },
+      { "fromCharacterId": "delfina", "time": "22:17", "text": "Papá salió del quincho tocándose el cuello. ¿Está bien?" },
+      { "fromCharacterId": "tito", "time": "22:18", "text": "Es la emoción, nena. Ya vuelve." }
+    ] } },
+    { "id": "doc_camara_cochera", "kind": "log", "title": "Registro de la cámara de la cochera", "clueId": "cl_camara_cochera", "content": { "text": "21:31 · Entra Bruno\n21:38 · Bruno entrega un sobre a un motoquero\n21:44 · Sale Bruno\n21:45 · Entra Valeria hablando por celular\n21:57 · Sale Valeria\n21:30 a 22:00 · No entra nadie más" } },
+    { "id": "doc_consola_dj", "kind": "log", "title": "Registro de la consola del DJ", "clueId": "cl_consola_dj", "content": { "text": "21:30 · Comienza «Mix Verano 2019» (15:00) · Sin intervención\n21:45 · Termina el mix\n21:46 · Acción manual: Joaquín baja el volumen" } },
+    { "id": "doc_historia_delfina", "kind": "photo_caption", "title": "Historia de Delfina · 21:41", "clueId": "cl_historia_delfina", "content": { "text": "Ubicación: «Quinta Los Ceibos – Pileta». Video de 8 segundos de la pileta de noche. Audio de fondo: una risa masculina y una voz que dice «no filmes»." } },
+    { "id": "doc_mensajes_prestamista", "kind": "chat", "title": "Chat de Bruno con un contacto", "clueId": "cl_rh_mensajes_bruno", "content": { "text": "Contacto, 20:12: Mañana vence la cuota. O me pagás o hablo con tu viejo.\nBruno, 20:15: Esta noche te lo resuelvo. Papá no me va a prestar nada, pero algo se me va a ocurrir." } },
+    { "id": "doc_mensaje_lemos", "kind": "chat", "title": "Mensaje y llamada en el celular de Valeria", "clueId": "cl_rh_oferta_lemos", "content": { "text": "Catering Lemos, 20:10: Confirmado: empezás el lunes con nosotros. Cuando le avises a Polo que te vas, se va a poner furioso.\nLlamada recibida, 21:45 · Catering Lemos · 12 min" } },
+    { "id": "doc_mail_kessler", "kind": "email", "title": "Mail del Grupo Kessler", "clueId": "cl_rh_kessler", "content": { "text": "De: Grupo Kessler\nPara: Ernesto Salgado\nEnviado: viernes 18:40\nAsunto: Confirmación de firma\n\nEstimado Sr. Salgado: confirmamos la firma de la compra de Alfajores Ferreyra por USD 12.000.000 el lunes, una vez que el Sr. Ferreyra lo anuncie a su familia." } },
+    { "id": "doc_nota_polo_dj", "kind": "note", "title": "Papelito de Polo", "clueId": "cl_rh_nota_dj", "content": { "text": "Hablar con Delfi esta noche: ese DJ no me gusta nada." } },
+    { "id": "doc_log_cerradura", "kind": "log", "title": "Registro de la cerradura del escritorio", "clueId": "cl_log_cerradura", "content": { "text": "21:04 · Abre PIN 1\n21:12 · Se cierra\n21:36 · Abre PIN 2\n21:44 · Se cierra\n22:19 · Abre PIN 1\n22:54 · Abre PIN 3\nNo hay otras aperturas." } },
+    { "id": "doc_planilla_pin", "kind": "note", "title": "Planilla de códigos del escritorio", "clueId": "cl_planilla_pin", "content": { "text": "PIN 1 · Polo\nPIN 2 · Dr. Roldán (documentación legal)\nPIN 3 · Bruno (contabilidad)\nNadie más tiene código." } },
+    { "id": "doc_extracto_fideicomiso", "kind": "receipt", "title": "Extracto bancario del fideicomiso", "clueId": "cl_extracto_fideicomiso", "content": { "text": "36 transferencias mensuales de USD 5.000 a «RA Servicios Profesionales SRL» (marcadas con fibrón). Nota de Polo en el margen: «¿Quién es RA?». Registro societario: el único socio de RA Servicios Profesionales SRL es Matías Roldán." } },
+    { "id": "doc_testamento", "kind": "note", "title": "Borrador de testamento sin firmar", "clueId": "cl_rh_testamento", "content": { "text": "La casita del fondo y una renta mensual para Néstor Bermúdez. El resto, a partes iguales entre Bruno, Delfina y Graciela." } }
+  ],
+
+  "rounds": [
+    {
+      "number": 1,
+      "key": "alibis",
+      "title": "Coartadas",
+      "durationMin": 15,
+      "hostScript": "Silencio, por favor. Son las 23:00 y acaba de morir Don Polo. La policía llega en una hora y, hasta entonces, ustedes son los únicos que estuvieron en la quinta. Abran sus dossiers. Cada uno va a contar en voz alta dónde estuvo entre las 20:00 y las 23:00. Pueden preguntar todo lo que quieran, pero ojo: nadie está obligado a decir la verdad.",
+      "globalClueIds": ["cl_informe_medico", "cl_porcion_especial", "cl_saco_vacio"],
+      "prompts": [
+        "Contá en 30 segundos dónde estuviste entre las 21:30 y las 22:00.",
+        "Preguntale a alguien con quién estaba exactamente a las 21:45.",
+        "Anotá en tu libreta a quién no le creés todavía y por qué."
+      ],
+      "allowedActions": ["notebook", "share_clue", "private_chat_irl"]
+    },
+    {
+      "number": 2,
+      "key": "new_evidence",
+      "title": "Nueva evidencia",
+      "durationMin": 20,
+      "hostScript": "La policía acaba de revisar cámaras, celulares y la cocina. Las pruebas nuevas aparecen en sus pantallas. Algunas coartadas ya no se sostienen. Ojo también con las pistas: no todo lo que apunta a alguien lo incrimina. Algunos recibieron además una prueba privada. Pueden mostrarla, esconderla o negociarla.",
+      "globalClueIds": ["cl_frasco_praline", "cl_carpeta_vacia", "cl_camara_cochera", "cl_consola_dj", "cl_historia_delfina", "cl_copa_cava", "cl_nacho_auditoria", "cl_rh_delantal", "cl_rh_nota_dj"],
+      "privateClueGrants": [
+        { "characterId": "valeria", "clueId": "cl_rh_oferta_lemos" },
+        { "characterId": "bruno", "clueId": "cl_rh_mensajes_bruno" },
+        { "characterId": "tito", "clueId": "cl_rh_kessler" }
+      ],
+      "prompts": [
+        "Si tu coartada quedó expuesta, tenés un minuto para explicarte.",
+        "Usá el sello MIENTE sobre una coartada que la evidencia contradiga.",
+        "Negociá en privado: ¿qué le ofrecerías a alguien para que te cuente lo que sabe?"
+      ],
+      "allowedActions": ["notebook", "stamp_liar", "share_clue", "private_chat_irl"]
+    },
+    {
+      "number": 3,
+      "key": "final_accusation",
+      "title": "Acusación final",
+      "durationMin": 15,
+      "hostScript": "Última evidencia: el registro de la cerradura electrónica, los testimonios que faltaban y los papeles del escritorio. Tienen diez minutos para discutir. Después, cada uno sella su veredicto: culpable, método, móvil y prueba clave. Una vez sellado, no se puede cambiar.",
+      "globalClueIds": ["cl_log_cerradura", "cl_planilla_pin", "cl_nacho_cocina", "cl_valeria_porcion", "cl_graciela_sobre", "cl_extracto_fideicomiso", "cl_rh_testamento"],
+      "prompts": [
+        "Reconstruí minuto a minuto lo que hizo el culpable.",
+        "Elegí la prueba que no se puede explicar de otra manera.",
+        "Sellá tu veredicto cuando estés seguro."
+      ],
+      "allowedActions": ["notebook", "stamp_liar", "share_clue", "final_verdict"]
+    }
+  ],
+
+  "board": {
+    "stages": [
+      {
+        "id": "etapa_1",
+        "order": 1,
+        "title": "La escena",
+        "briefing": "Polo murió en su escritorio a las 22:40. Antes, sopló las velas y comió su porción de torta. Empezá por entender cómo murió.",
+        "clueIds": ["cl_informe_medico", "cl_porcion_especial", "cl_saco_vacio"],
+        "documentIds": ["doc_informe_medico", "doc_chat_grupo"]
+      },
+      {
+        "id": "etapa_2",
+        "order": 2,
+        "title": "Las coartadas",
+        "briefing": "Cámaras, celulares y objetos de la cocina. Algunas coartadas se caen, pero cuidado: no todo lo que incrimina es lo que parece.",
+        "clueIds": ["cl_frasco_praline", "cl_carpeta_vacia", "cl_camara_cochera", "cl_consola_dj", "cl_historia_delfina", "cl_copa_cava", "cl_nacho_auditoria", "cl_rh_delantal", "cl_rh_nota_dj", "cl_rh_oferta_lemos", "cl_rh_mensajes_bruno", "cl_rh_kessler"],
+        "documentIds": ["doc_camara_cochera", "doc_consola_dj", "doc_historia_delfina", "doc_mensajes_prestamista", "doc_mensaje_lemos", "doc_mail_kessler", "doc_nota_polo_dj"]
+      },
+      {
+        "id": "etapa_3",
+        "order": 3,
+        "title": "El código",
+        "briefing": "La puerta del escritorio solo se abre con un PIN. Quien lo usó esa noche, y cuándo, cierra el caso.",
+        "clueIds": ["cl_log_cerradura", "cl_planilla_pin", "cl_nacho_cocina", "cl_valeria_porcion", "cl_graciela_sobre", "cl_extracto_fideicomiso", "cl_rh_testamento"],
+        "documentIds": ["doc_log_cerradura", "doc_planilla_pin", "doc_extracto_fideicomiso", "doc_testamento"]
+      }
+    ]
+  },
+
+  "solution": {
+    "culpritId": "roldan",
+    "method": { "id": "mani_y_autoinyector", "label": "Pasta de maní en la porción sin maní y robo del autoinyector" },
+    "motive": { "id": "ocultar_desvio", "label": "Evitar que la auditoría descubriera el desvío de fondos del fideicomiso" },
+    "keyClueId": "cl_log_cerradura",
+    "verdictOptions": {
+      "methods": [
+        { "id": "mani_y_autoinyector", "label": "Pasta de maní en la porción sin maní y robo del autoinyector" },
+        { "id": "veneno_champagne", "label": "Veneno en una copa de champagne" },
+        { "id": "golpe_cava", "label": "Golpe con una botella en la cava" },
+        { "id": "empujon_escalera", "label": "Empujón por la escalera del escritorio" }
+      ],
+      "motives": [
+        { "id": "ocultar_desvio", "label": "Evitar que la auditoría descubriera el desvío de fondos del fideicomiso" },
+        { "id": "heredar_empresa", "label": "Quedarse con la empresa tras la herencia" },
+        { "id": "frenar_venta", "label": "Impedir la venta de la empresa al Grupo Kessler" },
+        { "id": "romance_prohibido", "label": "Proteger un romance que Polo no aprobaba" }
+      ],
+      "keyClueIds": ["cl_log_cerradura", "cl_porcion_especial", "cl_rh_delantal", "cl_camara_cochera", "cl_nacho_auditoria"]
+    },
+    "steps": [
+      { "order": 1, "text": "Polo murió de un shock anafiláctico. Comió maní escondido en su porción «sin maní» y no pudo usar su autoinyector.", "clueIds": ["cl_informe_medico", "cl_porcion_especial"] },
+      { "order": 2, "text": "El autoinyector no estaba donde Polo lo dejó: el estuche del saco, en el escritorio, quedó vacío. Esa puerta solo se abre con PIN.", "clueIds": ["cl_saco_vacio", "cl_log_cerradura"] },
+      { "order": 3, "text": "Entre las 21:12 y las 22:19 el escritorio se abrió una sola vez: a las 21:36, con el PIN 2. La planilla dice que el PIN 2 es del Dr. Roldán.", "clueIds": ["cl_log_cerradura", "cl_planilla_pin"] },
+      { "order": 4, "text": "Roldán dijo que estuvo en el jardín al teléfono. Pero Nacho estuvo todo ese tiempo en el jardín y no lo vio; lo vio salir por la puerta trasera de la cocina a las 21:56.", "clueIds": ["cl_nacho_cocina"] },
+      { "order": 5, "text": "La porción se manipuló en la cocina entre las 21:46 y las 21:57, mientras Valeria hablaba por teléfono en la cochera (la cámara lo prueba). El frasco de praliné quedó sobre la mesada.", "clueIds": ["cl_camara_cochera", "cl_frasco_praline", "cl_nacho_cocina"] },
+      { "order": 6, "text": "Roldán sabía exactamente cuál era la porción: a las 21:20 le preguntó a Valeria para quién era la banderita azul.", "clueIds": ["cl_valeria_porcion"] },
+      { "order": 7, "text": "El autoinyector apareció en el delantal de Valeria. Alguien lo plantó para incriminarla; la cámara la ubica en la cochera cuando se manipuló la porción.", "clueIds": ["cl_rh_delantal", "cl_camara_cochera"] },
+      { "order": 8, "text": "El móvil: Polo anunciaría una auditoría esa noche. La carpeta del borrador quedó vacía, y el extracto bancario muestra 36 transferencias a una sociedad de la que Roldán es el único socio, unos USD 180.000 en total.", "clueIds": ["cl_nacho_auditoria", "cl_carpeta_vacia", "cl_extracto_fideicomiso"] }
+    ],
+    "lies": [
+      { "characterId": "roldan", "statementId": "rol_s3", "whyTheyLied": "Estaba en el escritorio robando el autoinyector y el borrador de la auditoría. Inventó una llamada de trabajo para justificar su ausencia del quincho.", "refutedByClueIds": ["cl_log_cerradura", "cl_nacho_cocina"] },
+      { "characterId": "roldan", "statementId": "rol_s4", "whyTheyLied": "Estaba en la cocina vacía manipulando la porción de Polo y plantando el autoinyector en el delantal de Valeria.", "refutedByClueIds": ["cl_nacho_cocina"] },
+      { "characterId": "valeria", "statementId": "val_s2", "whyTheyLied": "Había salido a la cochera a atender una llamada de la competencia y temía que se supiera que dejó la porción sin vigilar.", "refutedByClueIds": ["cl_camara_cochera"] },
+      { "characterId": "bruno", "statementId": "bru_s2", "whyTheyLied": "Estaba pagando una deuda de apuestas con un sobre de dinero y no quería que nadie lo supiera.", "refutedByClueIds": ["cl_camara_cochera", "cl_graciela_sobre"] },
+      { "characterId": "delfina", "statementId": "del_s2", "whyTheyLied": "Estaba escapada con Joaquín en la pileta; su romance era un secreto.", "refutedByClueIds": ["cl_historia_delfina"] },
+      { "characterId": "joaquin", "statementId": "joa_s2", "whyTheyLied": "Dejó el mix en automático para escaparse con Delfina y no quería que se descubriera la relación.", "refutedByClueIds": ["cl_consola_dj", "cl_historia_delfina"] },
+      { "characterId": "graciela", "statementId": "gra_s2", "whyTheyLied": "Estaba tomando a escondidas un Malbec en la cava después de dos años sin alcohol.", "refutedByClueIds": ["cl_copa_cava"] }
+    ],
+    "redHerringNotes": [
+      { "clueId": "cl_rh_delantal", "explanation": "Plantado por Roldán. Valeria no tenía motivo para esconder un autoinyector en su propio delantal, y la cámara la ubica en la cochera cuando se manipuló la porción." },
+      { "clueId": "cl_rh_nota_dj", "explanation": "Polo desaprobaba el romance de Delfina y Joaquín, pero eso no es un motivo para matarlo: ninguno de los dos tuvo acceso al escritorio." },
+      { "clueId": "cl_rh_mensajes_bruno", "explanation": "Bruno tenía una deuda y un motivo económico, pero la cámara lo ubica en la cochera hasta las 21:44 y el PIN que abrió el escritorio a las 21:36 no era el suyo." },
+      { "clueId": "cl_rh_oferta_lemos", "explanation": "Valeria se iba a otro catering y ocultó su salida de la cocina. Es una mentira, pero explica su llamada en la cochera, no un crimen." },
+      { "clueId": "cl_rh_kessler", "explanation": "Tito tenía un acuerdo de venta, pero con Polo muerto la venta queda trabada y pierde dinero. Además nunca tuvo un PIN del escritorio." },
+      { "clueId": "cl_rh_testamento", "explanation": "Nacho figura en un borrador sin firmar, pero estuvo en el jardín de 20:00 a 22:00, a la vista de Delfina y Joaquín durante la ventana clave, y no tenía PIN." }
+    ],
+    "scoring": {
+      "culprit": 40,
+      "method": 20,
+      "motive": 20,
+      "keyClue": 20,
+      "correctLiarStamp": 5,
+      "wrongLiarStamp": -5
+    }
+  }
+}
