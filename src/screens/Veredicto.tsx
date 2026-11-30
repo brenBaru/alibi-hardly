@@ -1,0 +1,150 @@
+import { useState } from 'react'
+import { AppShell } from '../components/AppShell'
+import { Btn, Card, Label } from '../components/ui'
+import type { MysteryCase } from '../core/caseTypes'
+import { ownerIds, ownerLabel, ownerOf } from '../core/gameLogic'
+import type { Session } from '../core/types'
+import { ES } from '../i18n/es'
+import { useGame } from '../state/gameStore'
+
+function Field({
+  label,
+  value,
+  onChange,
+  options,
+}: {
+  label: string
+  value: string
+  onChange: (v: string) => void
+  options: { id: string; label: string }[]
+}) {
+  return (
+    <div>
+      <Label>{label}</Label>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full bg-papel border border-white/15 rounded px-3 py-3 text-sm"
+      >
+        <option value="">{ES.verdict.choose}</option>
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  )
+}
+
+export function Veredicto({ session, caseData }: { session: Session; caseData: MysteryCase }) {
+  const verdicts = useGame((s) => s.verdicts)
+  const sealVerdict = useGame((s) => s.sealVerdict)
+  const fillDemoVerdicts = useGame((s) => s.fillDemoVerdicts)
+  const advance = useGame((s) => s.advance)
+
+  const viewer = session.players.find((p) => p.id === session.viewerId) ?? session.players[0]
+  const ownerId = ownerOf(session, viewer)
+  const mine = verdicts[ownerId]
+  const owners = ownerIds(session)
+  const sealedCount = owners.filter((id) => verdicts[id]).length
+
+  const [culprit, setCulprit] = useState('')
+  const [method, setMethod] = useState('')
+  const [motive, setMotive] = useState('')
+  const [keyClue, setKeyClue] = useState('')
+  const [armed, setArmed] = useState(false)
+  const [warn, setWarn] = useState(false)
+
+  const opts = caseData.solution.verdictOptions
+  const clueOptions = opts.keyClueIds.map((id) => ({
+    id,
+    label: caseData.clues.find((c) => c.id === id)?.title ?? id,
+  }))
+  const culpritOptions = caseData.characters.map((c) => ({ id: c.id, label: `${c.avatar.emoji} ${c.name}` }))
+  const labelOf = (list: { id: string; label: string }[], id: string) => list.find((o) => o.id === id)?.label ?? id
+
+  const seal = () => {
+    if (!culprit || !method || !motive || !keyClue) {
+      setWarn(true)
+      return
+    }
+    setWarn(false)
+    if (!armed) {
+      setArmed(true)
+      window.setTimeout(() => setArmed(false), 4000)
+      return
+    }
+    sealVerdict(ownerId, { culpritId: culprit, methodId: method, motiveId: motive, keyClueId: keyClue })
+    setArmed(false)
+  }
+
+  return (
+    <AppShell session={session}>
+      <div className="max-w-md mx-auto space-y-5">
+        <div>
+          <h1 className="font-editorial text-3xl">{ES.verdict.title}</h1>
+          <p className="font-mono text-[11px] uppercase tracking-widest text-evidencia mt-1">
+            {ES.verdict.viewerLabel}: {ownerLabel(session, ownerId)}
+          </p>
+        </div>
+
+        {mine ? (
+          <Card className="border-evidencia space-y-2">
+            <p className="font-mono text-sm uppercase text-evidencia">✔ {ES.verdict.sealed}</p>
+            <p className="text-sm">
+              <b>{ES.verdict.culprit}:</b> {labelOf(culpritOptions, mine.culpritId)}
+            </p>
+            <p className="text-sm">
+              <b>{ES.verdict.method}:</b> {labelOf(opts.methods, mine.methodId)}
+            </p>
+            <p className="text-sm">
+              <b>{ES.verdict.motive}:</b> {labelOf(opts.motives, mine.motiveId)}
+            </p>
+            <p className="text-sm">
+              <b>{ES.verdict.keyClue}:</b> {labelOf(clueOptions, mine.keyClueId)}
+            </p>
+          </Card>
+        ) : (
+          <div className="space-y-4">
+            <Field label={`1 · ${ES.verdict.culprit}`} value={culprit} onChange={setCulprit} options={culpritOptions} />
+            <Field label={`2 · ${ES.verdict.method}`} value={method} onChange={setMethod} options={opts.methods} />
+            <Field label={`3 · ${ES.verdict.motive}`} value={motive} onChange={setMotive} options={opts.motives} />
+            <Field label={`4 · ${ES.verdict.keyClue}`} value={keyClue} onChange={setKeyClue} options={clueOptions} />
+            {warn && <p className="text-sm text-sello">{ES.verdict.incomplete}</p>}
+            {armed && <p className="text-sm text-evidencia">{ES.verdict.confirmSeal}</p>}
+            <Btn className="w-full" onClick={seal}>
+              {ES.verdict.seal}
+            </Btn>
+          </div>
+        )}
+
+        <Card>
+          <Label>
+            {ES.verdict.waiting}: {sealedCount} {ES.verdict.of} {owners.length}
+          </Label>
+          <ul className="space-y-1 text-sm">
+            {owners.map((id) => (
+              <li key={id} className={verdicts[id] ? 'text-evidencia' : 'text-white/50'}>
+                {verdicts[id] ? '✔' : '○'} {ownerLabel(session, id)}
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        {viewer.isHost ? (
+          <div className="space-y-2">
+            <Btn className="w-full" disabled={sealedCount === 0} onClick={advance}>
+              {ES.verdict.reveal}
+            </Btn>
+            <Btn variant="quiet" className="w-full" disabled={sealedCount === owners.length} onClick={fillDemoVerdicts}>
+              {ES.verdict.fillDemo}
+            </Btn>
+          </div>
+        ) : (
+          <p className="text-xs text-white/50">{ES.verdict.hostOnly}</p>
+        )}
+      </div>
+    </AppShell>
+  )
+}
