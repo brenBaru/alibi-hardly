@@ -1,75 +1,33 @@
-# React + TypeScript + Vite
+# Alibi? Hardly
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+*Department of Suspiciously Convenient Excuses*
+"Todos tienen una coartada. Ninguna resiste dos preguntas."
 
-Currently, two official plugins are available:
+Juego web de Murder Mystery para cumpleaños y reuniones. Sin registro: se entra con código de sala o QR.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Cómo correrlo
+```
+npm install
+npm run dev -- --host
+```
+Abrí `http://localhost:5173`. Para probar en el celular, usá la dirección **Network** que muestra la terminal, con la misma wifi.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Cómo comprobar que todo está bien
+```
+npm run build
+npm run case:build
+npm run case:schema
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Estado
+MVP jugable desde un solo dispositivo (modo prueba). Falta la sincronización entre celulares. Ver `docs/ARQUITECTURA.md`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Agregar un caso nuevo
+1. Escribir `cases-src/caso-XXX.parte1.json` y `caso-XXX.parte2.json` respetando `public/cases/case.schema.json`.
+2. Adaptar `scripts/buildCase.mjs` a los nuevos nombres y ejecutarlo hasta que no tenga errores.
+3. Sumar una entrada en `public/cases/index.json`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Trabajo con el chat de Copilot
+1. `npm run contexto` genera la carpeta `contexto/` con todo el código en archivos de texto.
+2. Adjuntar esos archivos al chat y pegar los prompts de `docs/COPILOT_PROMPT.md`.
+3. Copiar al proyecto los archivos que entregue el chat, probar y repetir.

@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "case:build": "node scripts/buildCase.mjs",
+    "case:schema": "node scripts/checkSchema.mjs",
+    "contexto": "node scripts/empaquetarContexto.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
