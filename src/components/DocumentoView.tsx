@@ -12,9 +12,9 @@ const KIND_LABEL: Record<CaseDocument['kind'], string> = {
 export function DocumentoView({ doc, characters }: { doc: CaseDocument; characters: Character[] }) {
   const who = (id: string) => characters.find((c) => c.id === id)
   return (
-    <details className="bg-papel border border-white/10 rounded-lg open:border-evidencia/50">
-      <summary className="cursor-pointer list-none p-3 flex items-center justify-between gap-2">
-        <span className="font-editorial text-base leading-tight">{doc.title}</span>
+    <details className="card card-hover open:border-evidencia open:shadow-lg">
+      <summary className="cursor-pointer list-none p-3 flex items-center justify-between gap-2 rounded-md hover:bg-tinta/5 transition">
+        <span className="font-editorial text-base font-bold leading-tight">{doc.title}</span>
         <span className="font-mono text-[10px] uppercase tracking-widest text-evidencia shrink-0">{KIND_LABEL[doc.kind]}</span>
       </summary>
       <div className="px-3 pb-3">
@@ -23,8 +23,8 @@ export function DocumentoView({ doc, characters }: { doc: CaseDocument; characte
             {doc.content.messages.map((m, i) => {
               const c = who(m.fromCharacterId)
               return (
-                <div key={i} className="rounded-lg bg-white/5 p-2">
-                  <div className="flex justify-between font-mono text-[10px] text-white/50 mb-0.5">
+                <div key={i} className="rounded-lg bg-tinta/5 border border-tinta/10 p-2">
+                  <div className="flex justify-between font-mono text-[10px] text-tinta/60 mb-0.5">
                     <span>
                       {c?.avatar.emoji} {c?.name ?? m.fromCharacterId}
                     </span>

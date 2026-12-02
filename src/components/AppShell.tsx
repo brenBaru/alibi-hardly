@@ -4,6 +4,7 @@ import { BRAND } from '../core/brand'
 import type { Session } from '../core/types'
 import { ES } from '../i18n/es'
 import { useGame } from '../state/gameStore'
+import { PAGE_WIDTH } from './ui'
 
 export function AppShell({
   session,
@@ -20,17 +21,42 @@ export function AppShell({
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 bg-fondo/95 backdrop-blur border-b border-white/10 px-4 py-2">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <p className="font-editorial text-lg font-bold leading-none">{BRAND.name}</p>
-            <p className="font-mono text-[10px] tracking-widest text-evidencia">
-              {ES.lobby.room} {session.roomCode}
+      <header className="sticky top-0 z-40 bg-papel/95 backdrop-blur border-b-2 border-tinta">
+        <div className={`${PAGE_WIDTH} px-4 py-2 flex flex-wrap items-center gap-x-5 gap-y-2`}>
+          <div className="min-w-0 mr-auto lg:mr-0">
+            <p className="font-editorial text-xl md:text-2xl font-extrabold leading-none">{BRAND.name}</p>
+            <p className="hidden md:block font-mono text-[9px] tracking-[0.2em] uppercase text-tinta/60 mt-1">
+              {BRAND.subtitle}
             </p>
           </div>
+
+          <span className="order-2 lg:order-none font-mono text-xs tracking-[0.25em] bg-resaltador border-2 border-tinta rounded px-2 py-0.5 -rotate-1">
+            {ES.lobby.room} {session.roomCode}
+          </span>
+
+          <div className="order-4 lg:order-none w-full lg:w-auto lg:ml-auto flex items-center gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-tinta/60 shrink-0">
+              {ES.common.playingAs}
+            </span>
+            <select
+              value={session.viewerId}
+              onChange={(e) => setViewer(e.target.value)}
+              className="field field-sm flex-1 lg:flex-none lg:min-w-[10rem]"
+            >
+              {session.players.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.nick}
+                  {p.isHost ? ` (${ES.common.host})` : ''}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <button
-            className={`font-mono text-[11px] uppercase px-2 py-1 rounded border ${
-              armed ? 'border-sello text-sello' : 'border-white/15 text-white/50'
+            className={`order-3 lg:order-none min-h-[36px] px-3 font-mono text-[11px] uppercase rounded border-2 transition active:scale-95 ${
+              armed
+                ? 'border-sello bg-sello text-papel'
+                : 'border-tinta/30 text-tinta/60 hover:border-tinta hover:text-tinta hover:bg-tinta/5'
             }`}
             onClick={() => {
               if (armed) reset()
@@ -43,28 +69,24 @@ export function AppShell({
             {armed ? ES.common.leaveConfirm : ES.common.leave}
           </button>
         </div>
-        <div className="mt-2 flex items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-white/40 shrink-0">{ES.common.playingAs}</span>
-          <select
-            value={session.viewerId}
-            onChange={(e) => setViewer(e.target.value)}
-            className="flex-1 min-w-0 bg-papel border border-white/15 rounded px-2 py-1 text-sm"
-          >
-            {session.players.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.nick}
-                {p.isHost ? ` (${ES.common.host})` : ''}
-              </option>
-            ))}
-          </select>
-        </div>
-        <p className="font-mono text-[9px] uppercase tracking-widest text-white/30 mt-1">{ES.common.testMode}</p>
+        <p className="text-center font-mono text-[9px] uppercase tracking-widest text-tinta/45 pb-1">
+          {ES.common.testMode}
+        </p>
       </header>
 
-      <main className={`flex-1 px-4 py-4 ${nav ? 'pb-24' : 'pb-10'}`}>{children}</main>
+      <div className={`flex-1 ${PAGE_WIDTH} lg:flex lg:gap-8 lg:px-4`}>
+        {nav && (
+          <aside className="hidden lg:block lg:w-52 lg:shrink-0">
+            <div className="sticky top-28 flex flex-col gap-3 pt-6">{nav}</div>
+          </aside>
+        )}
+        <main className={`flex-1 min-w-0 px-4 lg:px-0 py-5 ${nav ? 'pb-28' : 'pb-10'} lg:pb-12 page-enter`}>
+          {children}
+        </main>
+      </div>
 
       {nav && (
-        <nav className="fixed bottom-0 inset-x-0 z-40 bg-papel border-t border-white/10 grid grid-flow-col auto-cols-fr">
+        <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-papel border-t-2 border-tinta grid grid-flow-col auto-cols-fr pb-[env(safe-area-inset-bottom)]">
           {nav}
         </nav>
       )}
@@ -77,25 +99,32 @@ export function NavButton({
   icon,
   active = false,
   badge,
+  mobileOnly = false,
   onClick,
 }: {
   label: string
   icon: string
   active?: boolean
   badge?: number
+  mobileOnly?: boolean
   onClick: () => void
 }) {
   return (
     <button
       onClick={onClick}
-      className={`relative flex flex-col items-center gap-0.5 py-2.5 font-mono text-[10px] uppercase tracking-wider ${
-        active ? 'text-evidencia' : 'text-white/60'
+      aria-current={active}
+      className={`${mobileOnly ? 'lg:hidden ' : ''}relative flex flex-col lg:flex-row items-center lg:justify-start gap-0.5 lg:gap-3 py-2.5 lg:px-4 lg:py-3 font-mono text-[10px] lg:text-xs uppercase tracking-wider transition active:scale-95 lg:rounded-xl lg:border-2 ${
+        active
+          ? 'bg-resaltador text-tinta font-bold lg:border-tinta lg:shadow-[0_3px_0_0_#1d2630]'
+          : 'text-tinta/70 hover:bg-tinta/10 hover:text-tinta lg:border-transparent lg:hover:border-tinta/30'
       }`}
     >
-      <span className="text-lg leading-none">{icon}</span>
+      <span className="text-xl lg:text-lg leading-none">{icon}</span>
       {label}
       {badge !== undefined && badge > 0 && (
-        <span className="absolute top-1 right-[22%] bg-sello text-white rounded-full text-[9px] px-1.5">{badge}</span>
+        <span className="absolute top-1 right-[18%] lg:static lg:ml-auto bg-sello text-papel rounded-full text-[10px] px-1.5 min-w-[1.25rem] text-center">
+          {badge}
+        </span>
       )}
     </button>
   )

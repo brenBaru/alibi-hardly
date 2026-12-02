@@ -24,7 +24,7 @@ function Field({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-papel border border-white/15 rounded px-3 py-3 text-sm"
+        className="field"
       >
         <option value="">{ES.verdict.choose}</option>
         {options.map((o) => (
@@ -81,17 +81,17 @@ export function Veredicto({ session, caseData }: { session: Session; caseData: M
 
   return (
     <AppShell session={session}>
-      <div className="max-w-md mx-auto space-y-5">
+      <div className="w-full max-w-md md:max-w-xl mx-auto space-y-6">
         <div>
-          <h1 className="font-editorial text-3xl">{ES.verdict.title}</h1>
-          <p className="font-mono text-[11px] uppercase tracking-widest text-evidencia mt-1">
+          <h1 className="font-editorial text-4xl font-extrabold">{ES.verdict.title}</h1>
+          <p className="font-mono text-[11px] uppercase tracking-widest text-evidencia font-semibold mt-1">
             {ES.verdict.viewerLabel}: {ownerLabel(session, ownerId)}
           </p>
         </div>
 
         {mine ? (
-          <Card className="border-evidencia space-y-2">
-            <p className="font-mono text-sm uppercase text-evidencia">✔ {ES.verdict.sealed}</p>
+          <Card className="border-2 border-ok bg-ok/10 space-y-2">
+            <p className="stamp stamp-ok stamp-slam text-sm">✔ {ES.verdict.sealed}</p>
             <p className="text-sm">
               <b>{ES.verdict.culprit}:</b> {labelOf(culpritOptions, mine.culpritId)}
             </p>
@@ -106,15 +106,15 @@ export function Veredicto({ session, caseData }: { session: Session; caseData: M
             </p>
           </Card>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-4 md:space-y-5">
             <Field label={`1 · ${ES.verdict.culprit}`} value={culprit} onChange={setCulprit} options={culpritOptions} />
             <Field label={`2 · ${ES.verdict.method}`} value={method} onChange={setMethod} options={opts.methods} />
             <Field label={`3 · ${ES.verdict.motive}`} value={motive} onChange={setMotive} options={opts.motives} />
             <Field label={`4 · ${ES.verdict.keyClue}`} value={keyClue} onChange={setKeyClue} options={clueOptions} />
-            {warn && <p className="text-sm text-sello">{ES.verdict.incomplete}</p>}
-            {armed && <p className="text-sm text-evidencia">{ES.verdict.confirmSeal}</p>}
+            {warn && <p className="text-sm text-sello font-semibold">{ES.verdict.incomplete}</p>}
+            {armed && <p className="text-sm font-semibold bg-resaltador/60 border-2 border-tinta rounded-lg p-2 anim-fade">{ES.verdict.confirmSeal}</p>}
             <Btn className="w-full" onClick={seal}>
-              {ES.verdict.seal}
+              {armed ? `⚠ ${ES.verdict.seal}` : ES.verdict.seal}
             </Btn>
           </div>
         )}
@@ -125,7 +125,7 @@ export function Veredicto({ session, caseData }: { session: Session; caseData: M
           </Label>
           <ul className="space-y-1 text-sm">
             {owners.map((id) => (
-              <li key={id} className={verdicts[id] ? 'text-evidencia' : 'text-white/50'}>
+              <li key={id} className={verdicts[id] ? 'text-ok font-semibold' : 'text-tinta/60'}>
                 {verdicts[id] ? '✔' : '○'} {ownerLabel(session, id)}
               </li>
             ))}
@@ -142,7 +142,7 @@ export function Veredicto({ session, caseData }: { session: Session; caseData: M
             </Btn>
           </div>
         ) : (
-          <p className="text-xs text-white/50">{ES.verdict.hostOnly}</p>
+          <p className="text-xs text-tinta/60">{ES.verdict.hostOnly}</p>
         )}
       </div>
     </AppShell>

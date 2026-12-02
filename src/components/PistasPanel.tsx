@@ -7,15 +7,17 @@ export function PistasPanel({
   locations,
   sharedClueIds,
   onShare,
+  wide = false,
 }: {
   clues: Clue[]
   locations: Location[]
   sharedClueIds: string[]
   onShare?: (clueId: string) => void
+  wide?: boolean
 }) {
-  if (clues.length === 0) return <p className="text-white/60 text-sm">{ES.clues.none}</p>
+  if (clues.length === 0) return <p className="text-tinta/65 text-sm">{ES.clues.none}</p>
   return (
-    <div className="space-y-5 pt-2">
+    <div className={`space-y-5 pt-3 ${wide ? 'lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-x-5 lg:gap-y-6' : ''}`}>
       {[...clues].reverse().map((c) => (
         <EtiquetaEvidencia
           key={c.id}

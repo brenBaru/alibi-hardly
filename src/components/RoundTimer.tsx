@@ -10,8 +10,13 @@ export function RoundTimer({ endsAt }: { endsAt?: number }) {
   }, [])
   if (!endsAt) return null
   const left = endsAt - now
+  const urgent = left > 0 && left < 60000
   return (
-    <span className={`font-mono text-lg ${left <= 0 ? 'text-sello' : 'text-evidencia'}`}>
+    <span
+      className={`font-mono text-xl font-semibold px-2 rounded border-2 ${
+        left <= 0 ? 'border-sello text-sello' : urgent ? 'border-sello text-sello animate-pulse' : 'border-tinta text-tinta'
+      }`}
+    >
       ⏱ {left <= 0 ? ES.rounds.timeUp : formatClock(left)}
     </span>
   )

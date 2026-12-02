@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { AppShell } from '../components/AppShell'
-import { Btn, Card, Label } from '../components/ui'
+import { Btn, Card, Label, Page } from '../components/ui'
 import type { MysteryCase } from '../core/caseTypes'
 import type { Session } from '../core/types'
 import { ES } from '../i18n/es'
@@ -32,21 +32,22 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
 
   return (
     <AppShell session={session}>
-      <div className="space-y-5 max-w-md mx-auto">
+      <Page className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-12 lg:items-start">
+        <div className="space-y-6">
         <div>
-          <h1 className="font-editorial text-3xl leading-tight">{caseData.meta.title}</h1>
-          {caseData.meta.fileNumber && <p className="font-mono text-xs text-evidencia mt-1">{caseData.meta.fileNumber}</p>}
-          <p className="text-sm text-white/70 mt-2">{caseData.meta.tagline}</p>
+          <h1 className="font-editorial text-3xl md:text-4xl font-extrabold leading-tight">{caseData.meta.title}</h1>
+          {caseData.meta.fileNumber && <p className="font-mono text-xs text-evidencia font-semibold mt-1">{caseData.meta.fileNumber}</p>}
+          <p className="text-sm text-tinta/75 mt-2">{caseData.meta.tagline}</p>
         </div>
 
-        <Card className="flex items-center gap-4">
-          <div className="bg-white p-2 rounded shrink-0">
+        <Card className="flex items-center gap-4 card-taped">
+          <div className="bg-white p-2 rounded border-2 border-tinta shrink-0">
             <QRCodeSVG value={link} size={92} />
           </div>
           <div className="min-w-0">
-            <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">{ES.lobby.room}</p>
-            <p className="font-mono text-4xl tracking-[0.25em] text-evidencia">{session.roomCode}</p>
-            <p className="font-mono text-[10px] text-white/50 mt-1">
+            <p className="font-mono text-[10px] uppercase tracking-widest text-tinta/60">{ES.lobby.room}</p>
+            <p className="font-mono text-4xl font-semibold tracking-[0.25em] text-sello">{session.roomCode}</p>
+            <p className="font-mono text-[10px] text-tinta/60 mt-1">
               Modo {session.mode} · {count}/{max} {ES.lobby.players}
             </p>
           </div>
@@ -56,7 +57,7 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
           <Label>{ES.lobby.players}</Label>
           <ul className="space-y-2">
             {session.players.map((p) => (
-              <li key={p.id} className="bg-papel border border-white/10 rounded p-2 flex items-center gap-2">
+              <li key={p.id} className="card p-2.5 flex items-center gap-2">
                 <span className="flex-1 min-w-0 truncate">
                   ● {p.nick}
                   {p.isHost && <span className="font-mono text-[10px] text-evidencia ml-2 uppercase">{ES.lobby.host}</span>}
@@ -65,7 +66,7 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
                   <select
                     value={choices[p.id] ?? ''}
                     onChange={(e) => setChoices({ ...choices, [p.id]: e.target.value })}
-                    className="bg-fondo border border-white/15 rounded px-1 py-1 text-xs max-w-[9.5rem]"
+                    className="field field-sm max-w-[10rem] text-xs"
                   >
                     <option value="">{ES.lobby.unassigned}</option>
                     {caseData.characters.map((c) => (
@@ -76,7 +77,7 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
                   </select>
                 )}
                 {!p.isHost && (
-                  <button className="font-mono text-[10px] text-white/40 uppercase" onClick={() => removePlayer(p.id)}>
+                  <button className="font-mono text-[10px] text-tinta/60 uppercase px-2 py-2 rounded hover:bg-sello/10 hover:text-sello transition active:scale-95" onClick={() => removePlayer(p.id)}>
                     {ES.lobby.remove}
                   </button>
                 )}
@@ -91,16 +92,19 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
                 if (e.key === 'Enter') add()
               }}
               placeholder={ES.lobby.nickPlaceholder}
-              className="flex-1 min-w-0 bg-papel border border-white/15 rounded px-3 py-2"
+              className="field flex-1 min-w-0"
             />
             <Btn variant="ghost" disabled={!nick.trim() || count >= max} onClick={add}>
               {ES.lobby.addPlayer}
             </Btn>
           </div>
-          <Btn variant="quiet" className="w-full mt-2" disabled={count >= min} onClick={addDemoPlayers}>
+          <Btn variant="quiet" className="w-full mt-3" disabled={count >= min} onClick={addDemoPlayers}>
             {ES.lobby.addDemo}
           </Btn>
         </div>
+        </div>
+
+        <div className="space-y-6">
 
         {session.mode === 'A' && (
           <div>
@@ -113,25 +117,26 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
                 {ES.lobby.choose}
               </Btn>
             </div>
-            {count < caseData.characters.length && <p className="text-xs text-white/60 mt-2">{ES.lobby.fewPlayers}</p>}
+            {count < caseData.characters.length && <p className="text-xs text-tinta/65 mt-2">{ES.lobby.fewPlayers}</p>}
           </div>
         )}
         {session.mode === 'B' && (
-          <p className="text-xs text-white/60">{session.teamsEnabled ? ES.lobby.teamsInfo : ES.lobby.soloInfo}</p>
+          <p className="text-xs text-tinta/65">{session.teamsEnabled ? ES.lobby.teamsInfo : ES.lobby.soloInfo}</p>
         )}
 
-        <details className="bg-papel border border-white/10 rounded-lg p-3">
-          <summary className="cursor-pointer font-mono text-[11px] uppercase tracking-widest text-evidencia">
+        <details className="card p-3">
+          <summary className="cursor-pointer font-mono text-[11px] font-semibold uppercase tracking-widest text-evidencia hover:text-sello transition">
             {ES.lobby.intro}
           </summary>
           <p className="text-sm leading-relaxed mt-3 whitespace-pre-line">{caseData.meta.intro}</p>
         </details>
 
-        <p className="text-xs text-white/60">{count < 3 ? ES.lobby.needPlayers : ES.lobby.recommended}</p>
+        <p className="text-xs text-tinta/65">{count < 3 ? ES.lobby.needPlayers : ES.lobby.recommended}</p>
         <Btn className="w-full" disabled={count < 3} onClick={() => startGame(manual ? choices : {})}>
           {ES.lobby.start}
         </Btn>
-      </div>
+        </div>
+      </Page>
     </AppShell>
   )
 }

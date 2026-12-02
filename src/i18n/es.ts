@@ -16,6 +16,9 @@ export const ES = {
     codePlaceholder: 'Código de sala',
     scanQr: 'Escanear QR',
     join: 'Unirme',
+    howTo: 'Cómo se juega',
+    confidential: 'Confidencial',
+    caseFile: 'Expediente',
     joinInfo:
       'Unirse desde otros celulares llega con la sincronización en tiempo real. En esta versión de prueba se juega desde un solo dispositivo.',
   },
@@ -76,6 +79,10 @@ export const ES = {
     points: 'pts',
     bio: 'Ficha pública',
     noCharacter: 'Este jugador no tiene personaje asignado.',
+    holdToRead: 'Mantené apretado para leer',
+    keepVisible: 'Dejar visible',
+    hideAgain: 'Volver a tapar',
+    yourCharacter: 'Tu personaje',
   },
   rounds: {
     r1_alibis: 'Ronda 1 · Coartadas',
@@ -88,6 +95,8 @@ export const ES = {
     prompts: 'Consignas',
     timeUp: 'Tiempo cumplido',
     hostOnly: 'Solo el anfitrión avanza la ronda.',
+    newRound: 'Nueva ronda',
+    tapToContinue: 'Tocá para continuar',
   },
   clues: {
     none: 'Todavía no hay pistas.',
@@ -171,5 +180,27 @@ export const ES = {
     redHerrings: 'Pistas engañosas',
     noVerdict: 'No selló veredicto',
     points: 'pts',
+    discover: 'Descubrir al culpable',
+    suspense: 'Todos votaron. Falta una sola cosa…',
+    guilty: 'Culpable',
+  },
+  howTo: {
+    title: 'Cómo se juega',
+    intro: 'Hay un crimen y todos tienen una coartada. Tu trabajo es descubrir quién miente.',
+    modeATitle: 'Modo A · Roleplay y Secretos',
+    modeASteps: [
+      'Cada invitado recibe en su celular un dossier confidencial: quién es, dónde estuvo hora por hora y qué secreto esconde.',
+      'Hablen en persona: pregunten, negocien y mientan si hace falta. Cumplí tus 2 objetivos secretos para sumar puntos.',
+      'Cada ronda trae pruebas nuevas. Usá la libreta y el sello MIENTE sobre las coartadas que no cierran.',
+      'Al final, cada uno sella su veredicto: culpable, método, móvil y prueba clave.',
+    ],
+    modeBTitle: 'Modo B · Todos Detectives',
+    modeBSteps: [
+      'Todos investigan el mismo expediente, solos o en equipos.',
+      'Recorran sospechosos, línea de tiempo, documentos y pistas. Cada etapa libera material nuevo.',
+      'Marcá a cada sospechoso y sellá MIENTE sobre las coartadas falsas.',
+      'Cierren con el veredicto estructurado. Gana quien mejor lo dedujo.',
+    ],
+    tip: 'Tip: el secreto de tu dossier está tapado. Mantenelo apretado para leerlo, así nadie te lo espía.',
   },
 } as const

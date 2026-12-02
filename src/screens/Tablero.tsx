@@ -6,7 +6,7 @@ import { FichaSospechoso } from '../components/FichaSospechoso'
 import { Cronograma } from '../components/Cronograma'
 import { Libreta } from '../components/Libreta'
 import { PistasPanel } from '../components/PistasPanel'
-import { Btn, Card, Label, Sheet } from '../components/ui'
+import { Btn, Card, Label, Page, Sheet } from '../components/ui'
 import type { MysteryCase } from '../core/caseTypes'
 import { ownerOf, sortedStages, visibleClues, visibleDocuments } from '../core/gameLogic'
 import type { Session } from '../core/types'
@@ -50,25 +50,25 @@ export function Tablero({ session, caseData }: { session: Session; caseData: Mys
 
   return (
     <AppShell session={session} nav={nav}>
-      <div className="max-w-md mx-auto space-y-4">
-        <Card className="border-evidencia/40">
-          <p className="font-mono text-xs uppercase tracking-widest text-evidencia">
+      <Page className="space-y-6">
+        <Card className="border-2 border-tinta">
+          <p className="font-mono text-xs uppercase tracking-widest text-evidencia font-semibold">
             {ES.board.title} · {ES.board.stage} {session.stageIndex + 1}/{stages.length}
           </p>
-          <h1 className="font-editorial text-2xl leading-tight mt-1">{stage?.title}</h1>
-          {stage?.briefing && <p className="text-sm text-white/80 mt-2 leading-snug">{stage.briefing}</p>}
+          <h1 className="font-editorial text-2xl md:text-3xl font-extrabold leading-tight mt-1">{stage?.title}</h1>
+          {stage?.briefing && <p className="text-sm text-tinta/85 mt-2 leading-snug">{stage.briefing}</p>}
           {viewer.isHost ? (
-            <Btn className="w-full mt-3" onClick={advance}>
+            <Btn className="w-full md:w-auto mt-4" onClick={advance}>
               {isLast ? ES.board.openVerdict : ES.board.advanceStage}
             </Btn>
           ) : (
-            <p className="text-xs text-white/50 mt-3">{ES.board.hostOnly}</p>
+            <p className="text-xs text-tinta/60 mt-3">{ES.board.hostOnly}</p>
           )}
         </Card>
 
         {tab === 'suspects' && (
-          <div className="space-y-3">
-            <p className="text-xs text-white/60">{ES.board.tapSuspect}</p>
+          <div className="space-y-4 md:space-y-0 md:grid md:grid-cols-2 xl:grid-cols-3 md:gap-5 md:items-start">
+            <p className="text-xs text-tinta/75 md:col-span-2 xl:col-span-3">{ES.board.tapSuspect}</p>
             {caseData.characters.map((c) => (
               <FichaSospechoso
                 key={c.id}
@@ -77,7 +77,7 @@ export function Tablero({ session, caseData }: { session: Session; caseData: Mys
                 onMark={(m) => setMark(ownerId, c.id, m)}
               >
                 <details className="mt-3">
-                  <summary className="cursor-pointer font-mono text-[11px] uppercase tracking-widest text-evidencia">
+                  <summary className="cursor-pointer font-mono text-[11px] font-semibold uppercase tracking-widest text-evidencia hover:text-sello transition">
                     {ES.board.claims}
                   </summary>
                   <div className="mt-3">
@@ -100,11 +100,11 @@ export function Tablero({ session, caseData }: { session: Session; caseData: Mys
           <div className="space-y-4">
             <Label>{ES.board.timeline}</Label>
             <LocationLegend locations={caseData.locations} />
-            <div className="space-y-3">
+            <div className="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6">
               {caseData.characters.map((c) => (
                 <button
                   key={c.id}
-                  className="w-full text-left"
+                  className="w-full text-left rounded-lg p-2 -m-2 transition hover:bg-tinta/5 active:bg-tinta/10"
                   onClick={() => setOpenId(openId === c.id ? null : c.id)}
                 >
                   <p className="text-sm mb-1">
@@ -119,7 +119,7 @@ export function Tablero({ session, caseData }: { session: Session; caseData: Mys
                     stamped={stamped}
                   />
                   {openId === c.id && (
-                    <ul className="mt-2 space-y-1 text-xs text-white/80">
+                    <ul className="mt-2 space-y-1 text-xs text-tinta/85">
                       {publicClaims(c.id).map((s) => (
                         <li key={s.id}>
                           <span className="font-mono text-evidencia">
@@ -137,8 +137,8 @@ export function Tablero({ session, caseData }: { session: Session; caseData: Mys
         )}
 
         {tab === 'documents' && (
-          <div className="space-y-3">
-            {docs.length === 0 && <p className="text-sm text-white/60">{ES.board.noDocs}</p>}
+          <div className="space-y-3 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-4 lg:items-start">
+            {docs.length === 0 && <p className="text-sm text-tinta/65">{ES.board.noDocs}</p>}
             {docs.map((d) => (
               <DocumentoView key={d.id} doc={d} characters={caseData.characters} />
             ))}
@@ -146,9 +146,9 @@ export function Tablero({ session, caseData }: { session: Session; caseData: Mys
         )}
 
         {tab === 'clues' && (
-          <PistasPanel clues={clues} locations={caseData.locations} sharedClueIds={session.sharedClueIds} />
+          <PistasPanel clues={clues} locations={caseData.locations} sharedClueIds={session.sharedClueIds} wide />
         )}
-      </div>
+      </Page>
 
       <Sheet open={notebookOpen} onClose={() => setNotebookOpen(false)} title={ES.notebook.title}>
         <Libreta caseData={caseData} ownerId={ownerId} canStamp />

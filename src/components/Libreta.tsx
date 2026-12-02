@@ -38,7 +38,7 @@ export function Libreta({
 
   return (
     <div className="space-y-6">
-      {!canStamp && <p className="text-xs text-white/60 border border-white/10 rounded p-2">{ES.notebook.stampsLocked}</p>}
+      {!canStamp && <p className="text-xs text-tinta/80 bg-resaltador/50 border-2 border-tinta/60 rounded-lg p-2.5">🔒 {ES.notebook.stampsLocked}</p>}
 
       <div className="space-y-3">
         {suspects.map((c) => {
@@ -76,7 +76,7 @@ export function Libreta({
           <select
             value={about}
             onChange={(e) => setAbout(e.target.value)}
-            className="w-full bg-papel border border-white/15 rounded px-3 py-2 text-sm"
+            className="field"
           >
             <option value="">{ES.notebook.general}</option>
             {caseData.characters.map((c) => (
@@ -90,21 +90,21 @@ export function Libreta({
             onChange={(e) => setText(e.target.value)}
             placeholder={ES.notebook.notePlaceholder}
             rows={2}
-            className="w-full bg-papel border border-white/15 rounded px-3 py-2 text-sm"
+            className="field"
           />
           <Btn variant="ghost" className="w-full" disabled={!text.trim()} onClick={submit}>
             + {ES.notebook.save}
           </Btn>
         </div>
         <ul className="mt-3 space-y-2">
-          {nb.notes.length === 0 && <li className="text-sm text-white/50">{ES.notebook.noNotes}</li>}
+          {nb.notes.length === 0 && <li className="text-sm text-tinta/60">{ES.notebook.noNotes}</li>}
           {nb.notes.map((n) => (
-            <li key={n.id} className="bg-papel rounded p-2 text-sm flex justify-between gap-2">
+            <li key={n.id} className="card p-3 text-sm flex justify-between gap-2">
               <div>
-                <p className="font-mono text-[10px] uppercase text-evidencia">{nameOf(n.characterId)}</p>
+                <p className="font-mono text-[10px] uppercase text-evidencia font-semibold">{nameOf(n.characterId)}</p>
                 <p>{n.text}</p>
               </div>
-              <button className="text-white/40 text-xs font-mono" onClick={() => removeNote(ownerId, n.id)}>
+              <button className="text-tinta/60 text-xs font-mono uppercase px-2 rounded hover:bg-sello/10 hover:text-sello transition" onClick={() => removeNote(ownerId, n.id)}>
                 {ES.notebook.remove}
               </button>
             </li>

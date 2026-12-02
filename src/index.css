@@ -1,18 +1,376 @@
 @import "tailwindcss";
 
-@theme {
-  --color-fondo: #0E0F13;
-  --color-papel: #1A1C22;
-  --color-sello: #C8372D;
-  --color-evidencia: #E3B341;
-  --font-editorial: "Playfair Display", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+/* ───────────────────────────────────────────────────────────
+   ALIBI? HARDLY · Sistema de diseño «Archivo de expediente»
+   Mesa de escritorio color kraft + hojas de papel crema,
+   tinta azul-negra, sello rojo, resaltador amarillo.
+   ─────────────────────────────────────────────────────────── */
+@theme static {
+  --color-fondo: #d9cbae;      /* la mesa */
+  --color-papel: #f8f1e0;      /* la hoja */
+  --color-carpeta: #e8d49a;    /* carpeta manila */
+  --color-tinta: #1d2630;      /* texto */
+  --color-sello: #c2302b;      /* rojo sello */
+  --color-evidencia: #1f4e9c;  /* azul birome: acento e interacción */
+  --color-resaltador: #f2cf4a; /* resaltador amarillo */
+  --color-ok: #2f7d5a;         /* verde inocente */
+
+  --font-editorial: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-html, body, #root { min-height: 100%; }
-body {
-  background: var(--color-fondo);
-  color: #E8E6E1;
-  font-family: system-ui, sans-serif;
-  margin: 0;
+@layer base {
+  html {
+    font-size: 17px;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (min-width: 1280px) {
+    html { font-size: 18px; }
+  }
+
+  html, body, #root { min-height: 100%; }
+
+  body {
+    margin: 0;
+    color: var(--color-tinta);
+    background-color: var(--color-fondo);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.4), transparent 62%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: rgb(31 78 156 / 0.22);
+  }
+
+  /* Tailwind v4 deja el cursor normal en los botones: lo devolvemos a la manito */
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+  button:disabled { cursor: not-allowed; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-evidencia);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-resaltador);
+    color: var(--color-tinta);
+  }
+
+  h1, h2, h3 { font-family: var(--font-editorial); }
+}
+
+@layer components {
+  /* ── Botón «tecla»: se levanta al pasar el mouse y se hunde al apretar ── */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.7rem 1.1rem;
+    border: 2px solid var(--color-tinta);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--btn-bg, var(--color-papel));
+    color: var(--btn-fg, var(--color-tinta));
+    box-shadow: 0 4px 0 0 var(--color-tinta);
+    transform: translateY(0);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 0 var(--color-tinta);
+    filter: brightness(1.05);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 0 var(--color-tinta);
+    filter: brightness(0.95);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    transform: translateY(4px);
+    box-shadow: none;
+  }
+  .btn-primary { --btn-bg: var(--color-sello); --btn-fg: var(--color-papel); }
+  .btn-ghost { --btn-bg: var(--color-resaltador); --btn-fg: var(--color-tinta); }
+  .btn-quiet { --btn-bg: var(--color-papel); --btn-fg: var(--color-tinta); }
+
+  /* ── Hoja de papel ── */
+  .card {
+    position: relative;
+    background: var(--color-papel);
+    border: 1.5px solid rgb(29 38 48 / 0.22);
+    border-radius: 6px;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 12px 22px -16px rgb(60 40 10 / 0.6);
+  }
+  .card-hover {
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgb(29 38 48 / 0.5);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 16px 26px -14px rgb(60 40 10 / 0.7);
+  }
+  .card-taped::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 78px;
+    height: 20px;
+    background: rgb(242 207 74 / 0.7);
+    transform: translateX(-50%) rotate(-2.5deg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+    pointer-events: none;
+  }
+
+  /* ── Carpeta manila (portada) ── */
+  .carpeta {
+    position: relative;
+    background: var(--color-carpeta);
+    border: 2px solid var(--color-tinta);
+    border-radius: 4px 16px 16px 16px;
+    box-shadow: 0 14px 0 -8px rgb(29 38 48 / 0.18), 0 24px 30px -18px rgb(60 40 10 / 0.7);
+  }
+  .carpeta::before {
+    content: "";
+    position: absolute;
+    top: -17px;
+    left: 18px;
+    width: 96px;
+    height: 17px;
+    background: var(--color-carpeta);
+    border: 2px solid var(--color-tinta);
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+  }
+
+  /* ── Etiqueta tipo rotuladora (títulos de sección) ── */
+  .label-tape {
+    display: inline-block;
+    background: var(--color-tinta);
+    color: var(--color-papel);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.6rem;
+    border-radius: 3px;
+    transform: rotate(-1.2deg);
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.25);
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.55);
+  }
+
+  .chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.12rem 0.5rem;
+    border: 1.5px solid rgb(29 38 48 / 0.45);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.4);
+    color: rgb(29 38 48 / 0.85);
+  }
+
+  /* ── Botoncitos de marca (Inocente / Sospechoso / Miente) ── */
+  .chip-btn {
+    min-height: 40px;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid rgb(29 38 48 / 0.4);
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
+    touch-action: manipulation;
+  }
+  .chip-btn:hover { transform: translateY(-1px); border-color: var(--color-tinta); }
+  .chip-btn:active { transform: translateY(1px); }
+  .chip-btn[aria-pressed="true"] {
+    border-color: var(--color-tinta);
+    box-shadow: 0 2px 0 0 var(--color-tinta);
+  }
+
+  /* ── Pestañas de carpeta ── */
+  .tabs {
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    padding-top: 6px;
+    border-bottom: 2px solid var(--color-tinta);
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: none;
+    padding: 0.55rem 0.95rem;
+    margin-bottom: -2px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgb(29 38 48 / 0.7);
+    background: var(--color-carpeta);
+    border: 2px solid var(--color-tinta);
+    border-bottom-color: var(--color-tinta);
+    border-radius: 10px 10px 0 0;
+    transform: translateY(4px);
+    transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+  }
+  .tab:hover { transform: translateY(1px); background: #efdea8; color: var(--color-tinta); }
+  .tab:active { transform: translateY(3px); }
+  .tab[aria-selected="true"] {
+    transform: translateY(0);
+    color: var(--color-tinta);
+    font-weight: 700;
+    background: var(--color-papel);
+    border-bottom-color: var(--color-papel);
+  }
+
+  /* ── Campos de texto y selectores ── */
+  .field {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.6rem 0.8rem;
+    font: inherit;
+    color: var(--color-tinta);
+    background: var(--color-papel);
+    border: 2px solid rgb(29 38 48 / 0.65);
+    border-radius: 8px;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+  .field:hover { border-color: var(--color-tinta); }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-evidencia);
+    box-shadow: 0 0 0 4px rgb(31 78 156 / 0.22);
+  }
+  .field::placeholder { color: rgb(29 38 48 / 0.45); }
+  .field-sm { min-height: 36px; padding: 0.25rem 0.5rem; font-size: 0.85rem; width: auto; }
+
+  /* ── Sello de goma ── */
+  .stamp {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-sello);
+    border: 3px double var(--color-sello);
+    border-radius: 6px;
+    padding: 0.25rem 0.7rem;
+    transform: rotate(-6deg);
+    mix-blend-mode: multiply;
+    background: rgb(194 48 43 / 0.06);
+  }
+  .stamp-ok { color: var(--color-ok); border-color: var(--color-ok); background: rgb(47 125 90 / 0.08); }
+  .stamp-claro {
+    mix-blend-mode: normal;
+    color: var(--color-papel);
+    border-color: var(--color-papel);
+    background: transparent;
+  }
+  .stamp-slam { animation: sello-cae 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+
+  /* ── Foto de sospechoso (polaroid) ── */
+  .foto {
+    flex: none;
+    background: #fffdf6;
+    padding: 5px 5px 13px;
+    box-shadow: 0 6px 12px -6px rgb(0 0 0 / 0.5);
+    transform: rotate(-3deg);
+  }
+  .foto > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── Texto tapado (se lee manteniendo apretado) ── */
+  .redactado {
+    position: relative;
+    -webkit-touch-callout: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .redactado-texto { filter: blur(7px); transition: filter 0.15s ease; }
+  .redactado[data-open="true"] .redactado-texto { filter: none; }
+  .redactado-tapa {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-tinta);
+    background: rgb(248 241 224 / 0.35);
+    transition: opacity 0.15s ease;
+  }
+  .redactado[data-open="true"] .redactado-tapa { opacity: 0; pointer-events: none; }
+
+  /* ── Animaciones de entrada ── */
+  .page-enter { animation: entrada 0.35s ease backwards; }
+  .anim-fade { animation: aparece 0.2s ease both; }
+  .anim-sube { animation: sube 0.28s ease both; }
+  .entra { animation: entrada 0.45s ease backwards; }
+}
+
+@keyframes sello-cae {
+  0% { transform: rotate(-16deg) scale(2.4); opacity: 0; }
+  55% { transform: rotate(-6deg) scale(0.9); opacity: 1; }
+  78% { transform: rotate(-6deg) scale(1.06); }
+  100% { transform: rotate(-6deg) scale(1); }
+}
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes aparece {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sube {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

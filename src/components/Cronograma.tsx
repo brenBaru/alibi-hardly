@@ -2,7 +2,7 @@ import type { Location, Statement } from '../core/caseTypes'
 import { ES } from '../i18n/es'
 import { SelloMiente } from './SelloMiente'
 
-const PALETTE = ['#E3B341', '#6B9080', '#3D5A80', '#F28482', '#9D4EDD', '#84A59D', '#C8372D', '#8E9AAF']
+const PALETTE = ['#C2302B', '#1F4E9C', '#2F7D5A', '#D98E04', '#7A3E9D', '#0E7C86', '#8A5A44', '#5B6770']
 
 const toMin = (t: string) => {
   const [h, m] = t.split(':').map(Number)
@@ -18,8 +18,8 @@ export function LocationLegend({ locations }: { locations: Location[] }) {
   return (
     <div className="flex flex-wrap gap-x-3 gap-y-1">
       {locations.map((l) => (
-        <span key={l.id} className="flex items-center gap-1 font-mono text-[10px] text-white/70">
-          <span className="inline-block w-2.5 h-2.5 rounded-sm" style={{ background: locationColor(locations, l.id) }} />
+        <span key={l.id} className="flex items-center gap-1 font-mono text-[11px] text-tinta/80">
+          <span className="inline-block w-3 h-3 rounded-sm border border-tinta/40" style={{ background: locationColor(locations, l.id) }} />
           {l.icon} {l.name}
         </span>
       ))}
@@ -45,12 +45,12 @@ export function TimelineStrip({
   const sorted = [...statements].sort((a, b) => toMin(a.from) - toMin(b.from))
   return (
     <div>
-      <div className="flex h-5 rounded overflow-hidden bg-white/5">
+      <div className="flex h-6 rounded overflow-hidden bg-tinta/10 border-2 border-tinta/70">
         {sorted.map((s) => (
           <div
             key={s.id}
             title={`${s.from}–${s.to}`}
-            className={`h-full ${stamped.includes(s.id) ? 'outline outline-2 -outline-offset-2 outline-sello' : ''}`}
+            className={`h-full ${stamped.includes(s.id) ? 'outline outline-[3px] -outline-offset-2 outline-sello' : ''}`}
             style={{
               width: `${((toMin(s.to) - toMin(s.from)) / total) * 100}%`,
               background: locationColor(locations, s.locationId),
@@ -59,7 +59,7 @@ export function TimelineStrip({
           />
         ))}
       </div>
-      <div className="flex justify-between font-mono text-[10px] text-white/50 mt-1">
+      <div className="flex justify-between font-mono text-[10px] text-tinta/60 mt-1">
         <span>{start}</span>
         <span>{end}</span>
       </div>
@@ -99,21 +99,21 @@ export function Cronograma({
           return (
             <li
               key={s.id}
-              className={`bg-papel rounded-lg p-3 border-l-4 ${isStamped ? 'border-sello' : 'border-white/10'}`}
+              className={`card card-hover p-3 border-l-[6px] ${isStamped ? 'border-l-sello' : ''}`}
               style={!isStamped ? { borderLeftColor: locationColor(locations, s.locationId) } : undefined}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="font-mono text-xs text-evidencia">
+                <span className="font-mono text-sm font-semibold text-evidencia">
                   {s.from} – {s.to}
                 </span>
-                <span className="font-mono text-[11px] text-white/70">
+                <span className="font-mono text-[11px] text-tinta/75">
                   {place?.icon} {place?.name}
                 </span>
               </div>
-              {showTruth && <p className="font-mono text-[10px] uppercase tracking-wider text-white/40">{ES.dossier.yourVersion}</p>}
+              {showTruth && <p className="font-mono text-[10px] uppercase tracking-wider text-tinta/50">{ES.dossier.yourVersion}</p>}
               <p className="text-sm leading-snug">{s.claimedActivity}</p>
               {showTruth && !s.isTrue && (
-                <div className="mt-2 rounded border border-sello/60 bg-sello/10 p-2">
+                <div className="mt-2 rounded border-2 border-dashed border-sello/70 bg-sello/10 p-2">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-sello mb-1">
                     {ES.dossier.reality} · {real?.icon} {real?.name}
                   </p>

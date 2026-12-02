@@ -20,6 +20,11 @@ export default function App() {
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
 
+  const hasSession = !!session
+  useEffect(() => {
+    if (!hasSession) setHome('home')
+  }, [hasSession])
+
   const caseFile = session?.caseFile
   useEffect(() => {
     if (!caseFile || caseData) return
@@ -37,7 +42,7 @@ export default function App() {
       <main className="min-h-screen flex flex-col items-center justify-center gap-4 p-6 text-center">
         {error ? (
           <>
-            <p className="text-sello max-w-xs">{error}</p>
+            <p className="text-sello font-semibold max-w-xs">{error}</p>
             <Btn
               onClick={() => {
                 setError('')
@@ -51,7 +56,7 @@ export default function App() {
             </Btn>
           </>
         ) : (
-          <p className="font-mono text-sm text-white/70">{ES.common.loading}</p>
+          <p className="font-mono text-sm text-tinta/75">{ES.common.loading}</p>
         )}
       </main>
     )
@@ -63,7 +68,7 @@ export default function App() {
     case 'r1_alibis':
     case 'r2_evidence':
     case 'r3_accusation':
-      return <Dossier session={session} caseData={caseData} />
+      return <Dossier key={session.phase} session={session} caseData={caseData} />
     case 'investigation':
       return <Tablero session={session} caseData={caseData} />
     case 'verdict':
