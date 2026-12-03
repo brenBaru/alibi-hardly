@@ -4,6 +4,7 @@ import { ComoSeJuega } from '../components/ComoSeJuega'
 import { Btn, Sheet } from '../components/ui'
 import { NETWORK_ENABLED } from '../core/env'
 import { ES } from '../i18n/es'
+import { useInstall } from '../pwa/install'
 import { useGame } from '../state/useGame'
 
 export function Home({ onCreate }: { onCreate: () => void }) {
@@ -13,6 +14,7 @@ export function Home({ onCreate }: { onCreate: () => void }) {
   const [nick, setNick] = useState(savedNick)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const pwa = useInstall()
   const [howTo, setHowTo] = useState(false)
 
   const join = async () => {
@@ -50,6 +52,12 @@ export function Home({ onCreate }: { onCreate: () => void }) {
           <Btn variant="quiet" className="w-full" onClick={() => setHowTo(true)}>
             {ES.home.howTo}
           </Btn>
+          {!pwa.standalone && pwa.canPrompt && (
+            <Btn variant="quiet" className="w-full" onClick={() => void pwa.install()}>
+              📲 {ES.home.install}
+            </Btn>
+          )}
+          {pwa.showIosHint && <p className="text-xs text-tinta/70 text-center">{ES.home.installIos}</p>}
           <div className="card p-4 space-y-3">
             <input
               value={code}

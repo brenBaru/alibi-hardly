@@ -28,6 +28,8 @@ export const ES = {
     howTo: 'Cómo se juega',
     confidential: 'Confidencial',
     caseFile: 'Expediente',
+    install: 'Instalar la app en el celular',
+    installIos: 'Para instalarla en iPhone: tocá Compartir y después «Agregar a pantalla de inicio».',
     joinTitle: 'Unirme a una sala',
     yourName: 'Tu nombre',
     yourNamePlaceholder: 'Ej: Maca',
