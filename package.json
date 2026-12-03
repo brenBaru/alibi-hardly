@@ -10,9 +10,12 @@
     "preview": "vite preview",
     "case:build": "node scripts/buildCase.mjs",
     "case:schema": "node scripts/checkSchema.mjs",
-    "contexto": "node scripts/empaquetarContexto.mjs"
+    "contexto": "node scripts/empaquetarContexto.mjs",
+    "caso:validar": "node scripts/validarCaso.mjs",
+    "caso:ejemplo": "node scripts/crearCasoEjemplo.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.5",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",

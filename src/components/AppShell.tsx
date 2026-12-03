@@ -3,7 +3,9 @@ import type { ReactNode } from 'react'
 import { BRAND } from '../core/brand'
 import type { Session } from '../core/types'
 import { ES } from '../i18n/es'
-import { useGame } from '../state/gameStore'
+import { DEBUG } from '../core/debug'
+import { useGame } from '../state/useGame'
+import { useViewer } from '../state/useViewer'
 import { PAGE_WIDTH } from './ui'
 
 export function AppShell({
@@ -17,6 +19,13 @@ export function AppShell({
 }) {
   const setViewer = useGame((s) => s.setViewer)
   const reset = useGame((s) => s.reset)
+  const role = useGame((s) => s.role)
+  const presence = useGame((s) => s.presence)
+  const connection = useGame((s) => s.connection)
+  const viewer = useViewer(session)
+  const hostId = session.players.find((p) => p.isHost)?.id
+  const hostOffline = role === 'guest' && connection === 'online' && !!hostId && !presence.includes(hostId)
+  const showSwitcher = DEBUG && role === 'host'
   const [armed, setArmed] = useState(false)
 
   return (
@@ -34,23 +43,35 @@ export function AppShell({
             {ES.lobby.room} {session.roomCode}
           </span>
 
-          <div className="order-4 lg:order-none w-full lg:w-auto lg:ml-auto flex items-center gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-tinta/60 shrink-0">
-              {ES.common.playingAs}
-            </span>
-            <select
-              value={session.viewerId}
-              onChange={(e) => setViewer(e.target.value)}
-              className="field field-sm flex-1 lg:flex-none lg:min-w-[10rem]"
-            >
-              {session.players.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.nick}
-                  {p.isHost ? ` (${ES.common.host})` : ''}
-                </option>
-              ))}
-            </select>
-          </div>
+          <span
+            className="order-2 lg:order-none lg:ml-auto font-mono text-[10px] uppercase tracking-wider text-tinta/70 flex items-center gap-1.5"
+            aria-live="polite"
+          >
+            <span
+              className={`inline-block w-2 h-2 rounded-full ${connection === 'online' ? 'bg-ok' : 'bg-sello animate-pulse'}`}
+            />
+            {connection === 'online' ? `${presence.length} ${ES.common.connected}` : connection === 'connecting' ? ES.common.connecting : ES.common.offline}
+          </span>
+
+          {showSwitcher && (
+            <div className="order-4 lg:order-none w-full lg:w-auto flex items-center gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-tinta/60 shrink-0">
+                {ES.common.playingAs}
+              </span>
+              <select
+                value={viewer.id}
+                onChange={(e) => setViewer(e.target.value)}
+                className="field field-sm flex-1 lg:flex-none lg:min-w-[10rem]"
+              >
+                {session.players.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.nick}
+                    {p.isHost ? ` (${ES.common.host})` : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
           <button
             className={`order-3 lg:order-none min-h-[36px] px-3 font-mono text-[11px] uppercase rounded border-2 transition active:scale-95 ${
@@ -69,9 +90,16 @@ export function AppShell({
             {armed ? ES.common.leaveConfirm : ES.common.leave}
           </button>
         </div>
-        <p className="text-center font-mono text-[9px] uppercase tracking-widest text-tinta/45 pb-1">
-          {ES.common.testMode}
-        </p>
+        {DEBUG && (
+          <p className="text-center font-mono text-[9px] uppercase tracking-widest text-tinta/45 pb-1">
+            {ES.common.testMode}
+          </p>
+        )}
+        {(hostOffline || connection === 'offline') && (
+          <p className="text-center text-xs font-semibold bg-resaltador border-t-2 border-tinta py-1.5 px-3 anim-fade" role="status">
+            {hostOffline ? ES.common.hostOffline : ES.common.offline}
+          </p>
+        )}
       </header>
 
       <div className={`flex-1 ${PAGE_WIDTH} lg:flex lg:gap-8 lg:px-4`}>

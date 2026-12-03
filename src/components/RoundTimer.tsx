@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react'
 import { formatClock } from '../core/gameLogic'
 import { ES } from '../i18n/es'
+import { useGame } from '../state/useGame'
 
 export function RoundTimer({ endsAt }: { endsAt?: number }) {
+  const offset = useGame((s) => s.clockOffset)
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000)
     return () => window.clearInterval(id)
   }, [])
   if (!endsAt) return null
-  const left = endsAt - now
+  const left = endsAt - (now + offset)
   const urgent = left > 0 && left < 60000
   return (
     <span

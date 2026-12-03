@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "caso_ejemplo_12",
+  "meta": {
+    "title": "Caso de ejemplo (12 personajes, hasta 16 en Modo B)",
+    "tagline": "Un caso mínimo para entender el formato.",
+    "setting": "Una casa, una noche de reunión.",
+    "intro": "Entre las 21:00 y las 21:20 pasó algo en el estudio. Todos dicen haber estado en la sala. Uno miente.",
+    "language": "es-AR",
+    "players": {
+      "min": 4,
+      "max": 16
+    },
+    "durationMin": 45,
+    "difficulty": "easy",
+    "timeframe": {
+      "start": "20:00",
+      "end": "22:00",
+      "crimeWindow": {
+        "from": "21:00",
+        "to": "21:20"
+      }
+    }
+  },
+  "locations": [
+    {
+      "id": "sala",
+      "name": "Sala",
+      "icon": "🛋️"
+    },
+    {
+      "id": "cocina",
+      "name": "Cocina",
+      "icon": "🍳"
+    },
+    {
+      "id": "estudio",
+      "name": "Estudio",
+      "icon": "📚"
+    }
+  ],
+  "characters": [
+    {
+      "id": "p1",
+      "name": "Ana",
+      "role": "Invitado",
+      "avatar": {
+        "emoji": "🕵️",
+        "color": "#c2302b"
+      },
+      "publicBio": "Ana llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Ana guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p1_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p2"
+            ]
+          },
+          {
+            "id": "p1_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "Sigo en la sala, sin moverme.",
+            "isTrue": false,
+            "trueActivity": "Fui al estudio a buscar algo que no debía.",
+            "trueLocationId": "estudio"
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p1_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p1_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Bruno",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "👩‍🍳",
+        "color": "#1f4e9c"
+      },
+      "publicBio": "Bruno llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Bruno guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p2_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p3"
+            ]
+          },
+          {
+            "id": "p2_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p3"
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "id": "obs_1",
+            "time": "20:30",
+            "aboutCharacterId": "p1",
+            "locationId": "sala",
+            "text": "Vi a Ana en la sala a las 20:30."
+          }
+        ],
+        "objectives": [
+          {
+            "id": "p2_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p2_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Cami",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "🧑‍🎤",
+        "color": "#2f7d5a"
+      },
+      "publicBio": "Cami llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Cami guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p3_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p4"
+            ]
+          },
+          {
+            "id": "p3_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p4"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p3_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p3_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Dani",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "👨‍🔧",
+        "color": "#8a5a00"
+      },
+      "publicBio": "Dani llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Dani guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p4_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p5"
+            ]
+          },
+          {
+            "id": "p4_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p5"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p4_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p4_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p5",
+      "name": "Eli",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "👵",
+        "color": "#6b3fa0"
+      },
+      "publicBio": "Eli llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Eli guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p5_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p6"
+            ]
+          },
+          {
+            "id": "p5_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p6"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p5_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p5_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p6",
+      "name": "Fran",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "🧔",
+        "color": "#0e7490"
+      },
+      "publicBio": "Fran llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Fran guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p6_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p7"
+            ]
+          },
+          {
+            "id": "p6_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p7"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p6_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p6_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p7",
+      "name": "Gabi",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "👩‍🏫",
+        "color": "#c2302b"
+      },
+      "publicBio": "Gabi llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Gabi guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p7_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p8"
+            ]
+          },
+          {
+            "id": "p7_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p8"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p7_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p7_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p8",
+      "name": "Hugo",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "🧑‍🚀",
+        "color": "#1f4e9c"
+      },
+      "publicBio": "Hugo llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Hugo guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p8_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p9"
+            ]
+          },
+          {
+            "id": "p8_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p9"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p8_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p8_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p9",
+      "name": "Iara",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "👨‍⚕️",
+        "color": "#2f7d5a"
+      },
+      "publicBio": "Iara llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Iara guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p9_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p10"
+            ]
+          },
+          {
+            "id": "p9_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p10"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p9_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p9_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p10",
+      "name": "Juan",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "🧑‍🎨",
+        "color": "#8a5a00"
+      },
+      "publicBio": "Juan llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Juan guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p10_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p11"
+            ]
+          },
+          {
+            "id": "p10_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p11"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p10_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p10_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p11",
+      "name": "Kari",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "👩‍💼",
+        "color": "#6b3fa0"
+      },
+      "publicBio": "Kari llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Kari guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p11_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p12"
+            ]
+          },
+          {
+            "id": "p11_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p12"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p11_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p11_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "p12",
+      "name": "Lucho",
+      "role": "Invitada o invitado",
+      "avatar": {
+        "emoji": "🧑‍🌾",
+        "color": "#0e7490"
+      },
+      "publicBio": "Lucho llegó a la reunión a las 20:00.",
+      "dossier": {
+        "secretIdentity": "Lucho guarda un secreto chico que prefiere que no se sepa.",
+        "schedule": [
+          {
+            "id": "p12_a",
+            "from": "20:00",
+            "to": "21:00",
+            "locationId": "sala",
+            "claimedActivity": "Charlando con los demás en la sala.",
+            "isTrue": true,
+            "witnessIds": [
+              "p1"
+            ]
+          },
+          {
+            "id": "p12_b",
+            "from": "21:00",
+            "to": "22:00",
+            "locationId": "sala",
+            "claimedActivity": "En la sala, tomando algo.",
+            "isTrue": true,
+            "witnessIds": [
+              "p2"
+            ]
+          }
+        ],
+        "observations": [],
+        "objectives": [
+          {
+            "id": "p12_o1",
+            "type": "social",
+            "text": "Charlá con al menos tres personas distintas.",
+            "points": 3
+          },
+          {
+            "id": "p12_o2",
+            "type": "discovery",
+            "text": "Descubrí a qué hora llegó cada invitado.",
+            "points": 3
+          }
+        ]
+      }
+    }
+  ],
+  "clues": [
+    {
+      "id": "cl_camara",
+      "title": "Imagen de la cámara del pasillo",
+      "type": "digital",
+      "text": "La cámara del pasillo muestra a Ana entrando al estudio a las 21:02.",
+      "isRedHerring": false,
+      "refutesStatementIds": [
+        "p1_b"
+      ],
+      "supportsFacts": [
+        "culprit"
+      ],
+      "relatedCharacterIds": [
+        "p1"
+      ],
+      "locationId": "estudio",
+      "unlock": {
+        "round": 1
+      }
+    },
+    {
+      "id": "cl_llave",
+      "title": "Llave fuera de lugar",
+      "type": "physical",
+      "text": "La llave del estudio apareció sobre la mesa de la sala.",
+      "isRedHerring": false,
+      "supportsFacts": [
+        "method"
+      ],
+      "unlock": {
+        "round": 2
+      }
+    },
+    {
+      "id": "cl_ticket",
+      "title": "Ticket de la cocina",
+      "type": "document",
+      "text": "Un ticket viejo de la cocina, sin relación con la noche.",
+      "isRedHerring": true,
+      "unlock": {
+        "round": 3
+      }
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc_nota",
+      "kind": "note",
+      "title": "Nota arrugada",
+      "clueId": "cl_llave",
+      "content": {
+        "text": "No se lo cuentes a nadie. Nos vemos en el estudio después de las nueve."
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "key": "alibis",
+      "title": "Coartadas",
+      "durationMin": 15,
+      "hostScript": "Pidan a cada uno que cuente dónde estuvo entre las 20:00 y las 22:00.",
+      "globalClueIds": [
+        "cl_camara"
+      ],
+      "prompts": [
+        "¿Dónde estabas a las 21:00?",
+        "¿Quién puede confirmarlo?"
+      ],
+      "allowedActions": [
+        "notebook",
+        "share_clue"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "new_evidence",
+      "title": "Nueva evidencia",
+      "durationMin": 15,
+      "hostScript": "Aparece nueva evidencia. Ahora se puede sellar «Miente».",
+      "globalClueIds": [
+        "cl_llave"
+      ],
+      "prompts": [
+        "¿Qué contradice lo que te dijeron?"
+      ],
+      "allowedActions": [
+        "notebook",
+        "stamp_liar",
+        "share_clue",
+        "private_chat_irl"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "final_accusation",
+      "title": "Acusación final",
+      "durationMin": 10,
+      "hostScript": "Cada uno elige culpable, método, móvil y prueba clave.",
+      "globalClueIds": [
+        "cl_ticket"
+      ],
+      "prompts": [
+        "¿Quién fue y cómo lo sabés?"
+      ],
+      "allowedActions": [
+        "notebook",
+        "stamp_liar",
+        "final_verdict"
+      ]
+    }
+  ],
+  "board": {
+    "stages": [
+      {
+        "id": "st1",
+        "order": 1,
+        "title": "La reunión",
+        "clueIds": [
+          "cl_camara"
+        ],
+        "documentIds": []
+      },
+      {
+        "id": "st2",
+        "order": 2,
+        "title": "Lo que apareció",
+        "clueIds": [
+          "cl_llave"
+        ],
+        "documentIds": [
+          "doc_nota"
+        ]
+      },
+      {
+        "id": "st3",
+        "order": 3,
+        "title": "El cierre",
+        "clueIds": [
+          "cl_ticket"
+        ],
+        "documentIds": []
+      }
+    ]
+  },
+  "solution": {
+    "culpritId": "p1",
+    "method": {
+      "id": "m_llave",
+      "label": "Usó la llave del estudio"
+    },
+    "motive": {
+      "id": "mo_secreto",
+      "label": "Ocultar un secreto"
+    },
+    "keyClueId": "cl_camara",
+    "verdictOptions": {
+      "methods": [
+        {
+          "id": "m_llave",
+          "label": "Usó la llave del estudio"
+        },
+        {
+          "id": "m_ventana",
+          "label": "Entró por la ventana"
+        }
+      ],
+      "motives": [
+        {
+          "id": "mo_secreto",
+          "label": "Ocultar un secreto"
+        },
+        {
+          "id": "mo_plata",
+          "label": "Dinero"
+        }
+      ],
+      "keyClueIds": [
+        "cl_camara",
+        "cl_llave",
+        "cl_ticket"
+      ]
+    },
+    "steps": [
+      {
+        "order": 1,
+        "text": "Ana dijo que estuvo en la sala, pero la cámara lo muestra entrando al estudio.",
+        "clueIds": [
+          "cl_camara"
+        ]
+      },
+      {
+        "order": 2,
+        "text": "La llave del estudio apareció en la sala: alguien la usó.",
+        "clueIds": [
+          "cl_llave"
+        ]
+      }
+    ],
+    "lies": [
+      {
+        "characterId": "p1",
+        "statementId": "p1_b",
+        "whyTheyLied": "Quería que nadie supiera que fue al estudio.",
+        "refutedByClueIds": [
+          "cl_camara"
+        ]
+      }
+    ],
+    "redHerringNotes": [
+      {
+        "clueId": "cl_ticket",
+        "explanation": "Es un ticket viejo; no tiene relación con lo ocurrido."
+      }
+    ],
+    "scoring": {
+      "culprit": 10,
+      "method": 5,
+      "motive": 5,
+      "keyClue": 5,
+      "correctLiarStamp": 3,
+      "wrongLiarStamp": -2
+    }
+  }
+}

@@ -6,12 +6,10 @@ import { ownerIds, ownerLabel } from '../core/gameLogic'
 import { scoreOwner } from '../core/scoring'
 import type { Session } from '../core/types'
 import { ES } from '../i18n/es'
-import { useGame } from '../state/gameStore'
+import { useGame } from '../state/useGame'
 
 export function Revelacion({ session, caseData }: { session: Session; caseData: MysteryCase }) {
-  const verdicts = useGame((s) => s.verdicts)
-  const notebooks = useGame((s) => s.notebooks)
-  const objectivesDone = useGame((s) => s.objectivesDone)
+  const results = session.results
   const reset = useGame((s) => s.reset)
   const [shown, setShown] = useState(false)
 
@@ -28,13 +26,13 @@ export function Revelacion({ session, caseData }: { session: Session; caseData: 
         if (session.mode === 'A') {
           const player = session.players.find((p) => p.id === id)
           const ch = caseData.characters.find((c) => c.id === player?.characterId)
-          const doneIds = objectivesDone[id] ?? []
+          const doneIds = results?.objectives[id] ?? []
           objectivePoints = (ch?.dossier.objectives ?? []).filter((o) => doneIds.includes(o.id)).reduce((n, o) => n + o.points, 0)
         }
-        return { id, score: scoreOwner(sol, verdicts[id], notebooks[id], objectivePoints) }
+        return { id, score: scoreOwner(sol, results?.verdicts[id], results?.stamps[id] ?? [], objectivePoints) }
       })
       .sort((a, b) => b.score.total - a.score.total)
-  }, [session, caseData, sol, verdicts, notebooks, objectivesDone])
+  }, [session, caseData, sol, results])
 
   const best = Math.max(1, ...ranking.map((r) => r.score.total))
 

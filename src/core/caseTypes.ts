@@ -160,4 +160,6 @@ export interface CaseManifestEntry {
   tagline: string
   players: string
   durationMin: number
+  /** true si el caso lo cargó la persona desde un archivo (no viene con la app). */
+  custom?: boolean
 }

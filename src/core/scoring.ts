@@ -1,5 +1,5 @@
 import type { Solution } from './caseTypes'
-import type { Notebook, Verdict } from './types'
+import type { Verdict } from './types'
 
 export interface ScoreLine {
   label: string
@@ -15,7 +15,7 @@ export interface ScoreResult {
 export function scoreOwner(
   solution: Solution,
   verdict: Verdict | undefined,
-  notebook: Notebook | undefined,
+  stampedStatementIds: string[],
   objectivePoints: number,
 ): ScoreResult {
   const lines: ScoreLine[] = []
@@ -29,7 +29,7 @@ export function scoreOwner(
   }
 
   const lieIds = new Set(solution.lies.map((l) => l.statementId))
-  const stamped = Array.from(new Set((notebook?.liarStamps ?? []).map((s) => s.statementId)))
+  const stamped = Array.from(new Set(stampedStatementIds))
   const right = stamped.filter((id) => lieIds.has(id)).length
   const wrong = stamped.length - right
   if (right > 0) lines.push({ label: `Sellos «Miente» acertados (${right})`, points: right * sc.correctLiarStamp })

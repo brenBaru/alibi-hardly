@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, Label } from '../components/ui'
 import type { MysteryCase } from '../core/caseTypes'
+import { DEBUG } from '../core/debug'
 import { ownerIds, ownerLabel, ownerOf } from '../core/gameLogic'
 import type { Session } from '../core/types'
 import { ES } from '../i18n/es'
-import { useGame } from '../state/gameStore'
+import { useGame } from '../state/useGame'
+import { useViewer } from '../state/useViewer'
 
 function Field({
   label,
@@ -43,11 +45,11 @@ export function Veredicto({ session, caseData }: { session: Session; caseData: M
   const fillDemoVerdicts = useGame((s) => s.fillDemoVerdicts)
   const advance = useGame((s) => s.advance)
 
-  const viewer = session.players.find((p) => p.id === session.viewerId) ?? session.players[0]
+  const viewer = useViewer(session)
   const ownerId = ownerOf(session, viewer)
   const mine = verdicts[ownerId]
   const owners = ownerIds(session)
-  const sealedCount = owners.filter((id) => verdicts[id]).length
+  const sealedCount = owners.filter((id) => session.sealedOwnerIds.includes(id)).length
 
   const [culprit, setCulprit] = useState('')
   const [method, setMethod] = useState('')
@@ -125,8 +127,8 @@ export function Veredicto({ session, caseData }: { session: Session; caseData: M
           </Label>
           <ul className="space-y-1 text-sm">
             {owners.map((id) => (
-              <li key={id} className={verdicts[id] ? 'text-ok font-semibold' : 'text-tinta/60'}>
-                {verdicts[id] ? '✔' : '○'} {ownerLabel(session, id)}
+              <li key={id} className={session.sealedOwnerIds.includes(id) ? 'text-ok font-semibold' : 'text-tinta/60'}>
+                {session.sealedOwnerIds.includes(id) ? '✔' : '○'} {ownerLabel(session, id)}
               </li>
             ))}
           </ul>
@@ -137,9 +139,11 @@ export function Veredicto({ session, caseData }: { session: Session; caseData: M
             <Btn className="w-full" disabled={sealedCount === 0} onClick={advance}>
               {ES.verdict.reveal}
             </Btn>
-            <Btn variant="quiet" className="w-full" disabled={sealedCount === owners.length} onClick={fillDemoVerdicts}>
-              {ES.verdict.fillDemo}
-            </Btn>
+            {DEBUG && (
+              <Btn variant="quiet" className="w-full" disabled={sealedCount === owners.length} onClick={fillDemoVerdicts}>
+                {ES.verdict.fillDemo}
+              </Btn>
+            )}
           </div>
         ) : (
           <p className="text-xs text-tinta/60">{ES.verdict.hostOnly}</p>

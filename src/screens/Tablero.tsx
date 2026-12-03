@@ -11,7 +11,9 @@ import type { MysteryCase } from '../core/caseTypes'
 import { ownerOf, sortedStages, visibleClues, visibleDocuments } from '../core/gameLogic'
 import type { Session } from '../core/types'
 import { ES } from '../i18n/es'
-import { emptyNotebook, useGame } from '../state/gameStore'
+import { emptyNotebook } from '../state/gameStore'
+import { useGame } from '../state/useGame'
+import { useViewer } from '../state/useViewer'
 
 type Tab = 'suspects' | 'timeline' | 'documents' | 'clues'
 
@@ -24,7 +26,7 @@ export function Tablero({ session, caseData }: { session: Session; caseData: Mys
   const setMark = useGame((s) => s.setMark)
   const toggleLiarStamp = useGame((s) => s.toggleLiarStamp)
 
-  const viewer = session.players.find((p) => p.id === session.viewerId) ?? session.players[0]
+  const viewer = useViewer(session)
   const ownerId = ownerOf(session, viewer)
   const stored = useGame((s) => s.notebooks[ownerId])
   const nb = stored ?? emptyNotebook()

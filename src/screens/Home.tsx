@@ -2,12 +2,28 @@ import { useState } from 'react'
 import { BRAND } from '../core/brand'
 import { ComoSeJuega } from '../components/ComoSeJuega'
 import { Btn, Sheet } from '../components/ui'
+import { NETWORK_ENABLED } from '../core/env'
 import { ES } from '../i18n/es'
+import { useGame } from '../state/useGame'
 
 export function Home({ onCreate }: { onCreate: () => void }) {
-  const [code, setCode] = useState('')
-  const [info, setInfo] = useState(false)
+  const joinRoom = useGame((s) => s.joinRoom)
+  const savedNick = useGame((s) => s.me?.nick ?? '')
+  const [code, setCode] = useState(() => (new URLSearchParams(window.location.search).get('sala') ?? '').toUpperCase().slice(0, 4))
+  const [nick, setNick] = useState(savedNick)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
   const [howTo, setHowTo] = useState(false)
+
+  const join = async () => {
+    setBusy(true)
+    setError('')
+    const result = await joinRoom(code, nick)
+    if (!result.ok) {
+      setError(result.error)
+      setBusy(false)
+    }
+  }
 
   return (
     <main className="min-h-screen flex items-center justify-center px-5 py-12">
@@ -42,10 +58,25 @@ export function Home({ onCreate }: { onCreate: () => void }) {
               aria-label={ES.home.codePlaceholder}
               className="field text-center font-mono tracking-[0.4em] uppercase"
             />
-            <Btn variant="ghost" className="w-full" disabled={code.length < 4} onClick={() => setInfo(true)}>
-              {ES.home.joinWithCode}
+            <input
+              value={nick}
+              onChange={(e) => setNick(e.target.value.slice(0, 20))}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && code.length === 4 && nick.trim() && !busy) void join()
+              }}
+              placeholder={ES.home.yourNamePlaceholder}
+              aria-label={ES.home.yourName}
+              className="field"
+            />
+            <Btn variant="ghost" className="w-full" disabled={code.length < 4 || !nick.trim() || busy} onClick={() => void join()}>
+              {busy ? ES.home.joining : ES.home.joinWithCode}
             </Btn>
-            {info && <p className="text-xs text-tinta/75 leading-snug">{ES.home.joinInfo}</p>}
+            {error && (
+              <p className="text-sm text-sello font-semibold" role="alert">
+                {error}
+              </p>
+            )}
+            {!NETWORK_ENABLED && <p className="text-[11px] text-tinta/60 leading-snug">{ES.home.localOnly}</p>}
           </div>
         </div>
       </div>

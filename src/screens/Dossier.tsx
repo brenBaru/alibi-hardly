@@ -11,7 +11,8 @@ import type { MysteryCase } from '../core/caseTypes'
 import { ownerOf, roundNumberOf, visibleClues } from '../core/gameLogic'
 import type { Session } from '../core/types'
 import { ES } from '../i18n/es'
-import { useGame } from '../state/gameStore'
+import { useGame } from '../state/useGame'
+import { useViewer } from '../state/useViewer'
 import { ROUND_TITLES, RoundBar } from './Ronda'
 
 type Tab = 'me' | 'schedule' | 'seen' | 'objectives'
@@ -25,7 +26,7 @@ export function Dossier({ session, caseData }: { session: Session; caseData: Mys
   const toggleObjective = useGame((s) => s.toggleObjective)
   const done = useGame((s) => s.objectivesDone)
 
-  const viewer = session.players.find((p) => p.id === session.viewerId) ?? session.players[0]
+  const viewer = useViewer(session)
   const character = caseData.characters.find((c) => c.id === viewer.characterId)
   const ownerId = ownerOf(session, viewer)
   const clues = useMemo(() => visibleClues(caseData, session, viewer), [caseData, session, viewer])

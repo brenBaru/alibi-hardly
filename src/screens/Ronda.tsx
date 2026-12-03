@@ -5,7 +5,7 @@ import type { MysteryCase } from '../core/caseTypes'
 import type { Player, Session } from '../core/types'
 import { roundNumberOf } from '../core/gameLogic'
 import { ES } from '../i18n/es'
-import { useGame } from '../state/gameStore'
+import { useGame } from '../state/useGame'
 
 export const ROUND_TITLES = {
   1: ES.rounds.r1_alibis,

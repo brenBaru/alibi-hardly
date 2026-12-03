@@ -18,19 +18,7 @@ export interface Player {
   isHost: boolean
 }
 
-export interface Session {
-  roomCode: string
-  caseId: string
-  caseFile: string
-  mode: Mode
-  teamsEnabled: boolean
-  phase: Phase
-  stageIndex: number
-  players: Player[]
-  viewerId: string
-  sharedClueIds: string[]
-  roundEndsAt?: number
-}
+import type { CaseDocument, Clue } from './caseTypes'
 
 export interface Notebook {
   marks: Record<string, Mark>
@@ -45,4 +33,31 @@ export interface Verdict {
   motiveId: string
   keyClueId: string
   submittedAt: number
+}
+
+export type VerdictInput = Pick<Verdict, 'culpritId' | 'methodId' | 'motiveId' | 'keyClueId'>
+
+/** Lo necesario para armar el ranking. Solo existe cuando la partida llegó a la revelación. */
+export interface Results {
+  verdicts: Record<string, Verdict>
+  stamps: Record<string, string[]>
+  objectives: Record<string, string[]>
+}
+
+/** Sesión compartida: la fuente de verdad es el celular del anfitrión. */
+export interface Session {
+  roomCode: string
+  caseId: string
+  caseFile: string
+  mode: Mode
+  teamsEnabled: boolean
+  phase: Phase
+  stageIndex: number
+  players: Player[]
+  sharedClueIds: string[]
+  sealedOwnerIds: string[]
+  roundEndsAt?: number
+  results?: Results
+  /** Pistas y documentos ya destapados (lo único del contenido del caso que viaja a los invitados). */
+  pub?: { clues: Clue[]; documents: CaseDocument[] }
 }

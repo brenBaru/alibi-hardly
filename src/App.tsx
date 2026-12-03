@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { loadCase } from './core/caseLoader'
+import { isCustomFile } from './core/customCases'
 import { Btn } from './components/ui'
 import { ES } from './i18n/es'
 import { CrearSala } from './screens/CrearSala'
@@ -9,16 +10,44 @@ import { Lobby } from './screens/Lobby'
 import { Revelacion } from './screens/Revelacion'
 import { Tablero } from './screens/Tablero'
 import { Veredicto } from './screens/Veredicto'
-import { useGame } from './state/gameStore'
+import { useGame } from './state/useGame'
 
-export default function App() {
+function NoticeBar() {
+  const notice = useGame((s) => s.notice)
+  const dismiss = useGame((s) => s.dismissNotice)
+  if (!notice) return null
+  return (
+    <div className="fixed top-3 inset-x-3 z-50 flex justify-center pointer-events-none">
+      <div
+        role="alert"
+        className="pointer-events-auto max-w-md w-full card border-2 border-sello bg-papel p-3 flex items-center gap-3 anim-fade"
+      >
+        <p className="flex-1 text-sm font-semibold">{notice}</p>
+        <button className="font-mono text-[11px] uppercase text-evidencia underline underline-offset-4" onClick={dismiss}>
+          {ES.common.dismiss}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function Game() {
   const session = useGame((s) => s.session)
   const caseData = useGame((s) => s.caseData)
   const setCase = useGame((s) => s.setCase)
   const reset = useGame((s) => s.reset)
+  const resume = useGame((s) => s.resume)
+  const role = useGame((s) => s.role)
+  const kit = useGame((s) => s.kit)
+  const caseFull = useGame((s) => s.caseFull)
+  const meId = useGame((s) => s.me?.id)
   const [home, setHome] = useState<'home' | 'create'>('home')
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    void resume()
+  }, [resume])
 
   const hasSession = !!session
   useEffect(() => {
@@ -27,11 +56,12 @@ export default function App() {
 
   const caseFile = session?.caseFile
   useEffect(() => {
-    if (!caseFile || caseData) return
+    // Solo el anfitrión carga el archivo del caso. Los invitados reciben una versión sin secretos por la sala.
+    if (!caseFile || caseData || role !== 'host' || isCustomFile(caseFile)) return
     loadCase(caseFile)
       .then(setCase)
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
-  }, [caseFile, caseData, setCase, attempt])
+  }, [caseFile, caseData, setCase, attempt, role])
 
   if (!session) {
     return home === 'create' ? <CrearSala onBack={() => setHome('home')} /> : <Home onCreate={() => setHome('create')} />
@@ -56,8 +86,21 @@ export default function App() {
             </Btn>
           </>
         ) : (
-          <p className="font-mono text-sm text-tinta/75">{ES.common.loading}</p>
+          <p className="font-mono text-sm text-tinta/75">{role === 'guest' || isCustomFile(caseFile) ? ES.common.receivingCase : ES.common.loading}</p>
         )}
+      </main>
+    )
+  }
+
+  const mine = session.players.find((p) => p.id === meId)
+  const waitingKit = role === 'guest' && session.mode === 'A' && !!mine?.characterId && !kit && session.phase !== 'lobby' && session.phase !== 'reveal'
+  const waitingFull = role === 'guest' && session.phase === 'reveal' && !caseFull
+  if (waitingKit || waitingFull) {
+    return (
+      <main className="min-h-screen flex items-center justify-center p-6 text-center">
+        <p className="font-mono text-sm text-tinta/75" role="status">
+          {waitingKit ? ES.common.receivingKit : ES.common.receivingReveal}
+        </p>
       </main>
     )
   }
@@ -76,4 +119,13 @@ export default function App() {
     case 'reveal':
       return <Revelacion session={session} caseData={caseData} />
   }
+}
+
+export default function App() {
+  return (
+    <>
+      <NoticeBar />
+      <Game />
+    </>
+  )
 }

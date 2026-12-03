@@ -3,27 +3,43 @@ import { QRCodeSVG } from 'qrcode.react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, Label, Page } from '../components/ui'
 import type { MysteryCase } from '../core/caseTypes'
+import { DEBUG } from '../core/debug'
 import type { Session } from '../core/types'
+import { playerCap } from '../core/validateCase.js'
 import { ES } from '../i18n/es'
-import { useGame } from '../state/gameStore'
+import { useGame } from '../state/useGame'
+import { useViewer } from '../state/useViewer'
 
 export function Lobby({ session, caseData }: { session: Session; caseData: MysteryCase }) {
   const addPlayer = useGame((s) => s.addPlayer)
   const addDemoPlayers = useGame((s) => s.addDemoPlayers)
   const removePlayer = useGame((s) => s.removePlayer)
   const startGame = useGame((s) => s.startGame)
+  const presence = useGame((s) => s.presence)
+  const role = useGame((s) => s.role)
+  const viewer = useViewer(session)
+  const isHost = role === 'host'
+  const [copied, setCopied] = useState(false)
 
   const [nick, setNick] = useState('')
   const [manual, setManual] = useState(false)
   const [choices, setChoices] = useState<Record<string, string>>({})
 
-  const { min, max } = caseData.meta.players
+  const { min } = caseData.meta.players
+  const max = playerCap(caseData, session.mode)
   const count = session.players.length
   const link = `${window.location.origin}${window.location.pathname}?sala=${session.roomCode}`
   const takenByOthers = (playerId: string) =>
     Object.entries(choices)
       .filter(([pid, cid]) => pid !== playerId && cid)
       .map(([, cid]) => cid)
+
+  const copyLink = () => {
+    void navigator.clipboard?.writeText(link).then(() => {
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    })
+  }
 
   const add = () => {
     addPlayer(nick)
@@ -50,6 +66,14 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
             <p className="font-mono text-[10px] text-tinta/60 mt-1">
               Modo {session.mode} · {count}/{max} {ES.lobby.players}
             </p>
+            {isHost && (
+              <button
+                className="font-mono text-[10px] uppercase tracking-wider text-evidencia underline underline-offset-4 mt-2 hover:text-sello transition"
+                onClick={copyLink}
+              >
+                {copied ? ES.lobby.copied : ES.lobby.copyLink}
+              </button>
+            )}
           </div>
         </Card>
 
@@ -59,10 +83,17 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
             {session.players.map((p) => (
               <li key={p.id} className="card p-2.5 flex items-center gap-2">
                 <span className="flex-1 min-w-0 truncate">
-                  ● {p.nick}
+                  <span
+                    title={presence.includes(p.id) ? ES.lobby.online : ES.lobby.offlineP}
+                    className={presence.includes(p.id) ? 'text-ok' : 'text-tinta/30'}
+                  >
+                    ●
+                  </span>{' '}
+                  {p.nick}
+                  {p.id === viewer.id && <span className="font-mono text-[10px] text-tinta/60 ml-2 uppercase">({ES.lobby.you})</span>}
                   {p.isHost && <span className="font-mono text-[10px] text-evidencia ml-2 uppercase">{ES.lobby.host}</span>}
                 </span>
-                {session.mode === 'A' && manual && (
+                {isHost && session.mode === 'A' && manual && (
                   <select
                     value={choices[p.id] ?? ''}
                     onChange={(e) => setChoices({ ...choices, [p.id]: e.target.value })}
@@ -76,7 +107,7 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
                     ))}
                   </select>
                 )}
-                {!p.isHost && (
+                {isHost && !p.isHost && (
                   <button className="font-mono text-[10px] text-tinta/60 uppercase px-2 py-2 rounded hover:bg-sello/10 hover:text-sello transition active:scale-95" onClick={() => removePlayer(p.id)}>
                     {ES.lobby.remove}
                   </button>
@@ -84,7 +115,10 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
               </li>
             ))}
           </ul>
-          <div className="flex gap-2 mt-3">
+          {isHost && DEBUG && (
+            <div className="mt-3">
+              <Label>{ES.lobby.testTools}</Label>
+          <div className="flex gap-2">
             <input
               value={nick}
               onChange={(e) => setNick(e.target.value)}
@@ -101,12 +135,14 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
           <Btn variant="quiet" className="w-full mt-3" disabled={count >= min} onClick={addDemoPlayers}>
             {ES.lobby.addDemo}
           </Btn>
+            </div>
+          )}
         </div>
         </div>
 
         <div className="space-y-6">
 
-        {session.mode === 'A' && (
+        {isHost && session.mode === 'A' && (
           <div>
             <Label>{ES.lobby.assignment}</Label>
             <div className="flex gap-2">
@@ -131,10 +167,19 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
           <p className="text-sm leading-relaxed mt-3 whitespace-pre-line">{caseData.meta.intro}</p>
         </details>
 
-        <p className="text-xs text-tinta/65">{count < 3 ? ES.lobby.needPlayers : ES.lobby.recommended}</p>
-        <Btn className="w-full" disabled={count < 3} onClick={() => startGame(manual ? choices : {})}>
-          {ES.lobby.start}
-        </Btn>
+        {isHost ? (
+          <>
+            <p className="text-xs text-tinta/65">{count < 3 ? ES.lobby.needPlayers : ES.lobby.recommended}</p>
+            <Btn className="w-full" disabled={count < 3} onClick={() => startGame(manual ? choices : {})}>
+              {ES.lobby.start}
+            </Btn>
+          </>
+        ) : (
+          <Card className="bg-resaltador/40 border-2 border-tinta space-y-1">
+            <p className="font-semibold">{ES.lobby.guestWaiting}</p>
+            <p className="text-xs text-tinta/75">{session.mode === 'A' ? ES.lobby.guestInfoA : ES.lobby.guestInfoB}</p>
+          </Card>
+        )}
         </div>
       </Page>
     </AppShell>
