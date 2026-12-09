@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BRAND } from '../core/brand'
 import { ComoSeJuega } from '../components/ComoSeJuega'
+import { Plantillas } from '../components/Plantillas'
 import { Btn, Sheet } from '../components/ui'
 import { NETWORK_ENABLED } from '../core/env'
 import { ES } from '../i18n/es'
@@ -52,6 +53,7 @@ export function Home({ onCreate }: { onCreate: () => void }) {
           <Btn variant="quiet" className="w-full" onClick={() => setHowTo(true)}>
             {ES.home.howTo}
           </Btn>
+          <Plantillas className="w-full" />
           {!pwa.standalone && pwa.canPrompt && (
             <Btn variant="quiet" className="w-full" onClick={() => void pwa.install()}>
               📲 {ES.home.install}

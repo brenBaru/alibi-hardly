@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { loadCase, loadManifest } from '../core/caseLoader'
 import type { CaseManifestEntry, MysteryCase } from '../core/caseTypes'
+import { Plantillas } from '../components/Plantillas'
 import { MAX_CASE_BYTES, entryFor, listCustomCases, removeCustomCase, saveCustomCase } from '../core/customCases'
 import { playerCap, validateCase } from '../core/validateCase.js'
 import type { CaseSummary } from '../core/validateCase.js'
@@ -163,6 +164,7 @@ export function CrearSala({ onBack }: { onBack: () => void }) {
                 {ES.create.uploadCase}
               </Btn>
               <p className="text-xs text-tinta/65 mt-2">{ES.create.uploadHint}</p>
+              <Plantillas className="w-full mt-3" />
               {report && (
                 <div
                   role="status"

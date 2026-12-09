@@ -85,6 +85,7 @@ export const ES = {
     assignment: 'Asignación de personajes',
     remove: 'Quitar',
     scanToJoin: 'Escaneá para unirte',
+    assignedCount: 'Elegiste personaje para {n} de {t} jugadores. A los que dejes sin elegir les toca uno al azar.',
     unassigned: 'Al azar',
     intro: 'Lectura de apertura',
     teamsInfo: 'Al empezar se arman equipos de a dos al azar.',
@@ -120,6 +121,23 @@ export const ES = {
     keepVisible: 'Dejar visible',
     hideAgain: 'Volver a tapar',
     yourCharacter: 'Tu personaje',
+  },
+  templates: {
+    open: 'Plantillas para armar tu caso',
+    title: 'Plantillas para tu caso',
+    intro:
+      'Para crear tu propio caso: pedíselo a una IA (Claude, ChatGPT…) con estas plantillas. Descargá los archivos y adjuntalos en el chat, o copiá el texto y pegalo.',
+    download: 'Descargar',
+    copy: 'Copiar texto',
+    copied: 'Copiado',
+    copyFail: 'No se pudo copiar. Usá «Descargar» y abrí el archivo.',
+    items: {
+      ai: { title: '1 · Pedirle un caso nuevo a una IA', desc: 'Texto para que una IA invente el caso desde cero según tu tema y tus invitados.' },
+      rpg: { title: '2 · Convertir mi juego de rol ya armado', desc: 'Si ya tenés personajes con transfondo, rol y secretos: la IA los pasa al formato sin cambiar tu historia.' },
+      format: { title: 'Guía del formato', desc: 'Qué lleva un caso y qué reglas revisa la app. Se adjunta en el chat con la IA.' },
+      ex4: { title: 'Caso de ejemplo · 4 jugadores', desc: 'El más corto. Es el que se adjunta en la plantilla 1.' },
+      ex12: { title: 'Caso de ejemplo · 12 jugadores', desc: 'Para ver cómo es una partida grande. Se adjunta en la plantilla 2.' },
+    },
   },
   host: {
     panel: 'Panel del anfitrión',

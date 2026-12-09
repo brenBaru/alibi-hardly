@@ -102,7 +102,7 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
                     <option value="">{ES.lobby.unassigned}</option>
                     {caseData.characters.map((c) => (
                       <option key={c.id} value={c.id} disabled={takenByOthers(p.id).includes(c.id)}>
-                        {c.avatar.emoji} {c.name}
+                        {c.avatar.emoji} {c.name} · {c.role}
                       </option>
                     ))}
                   </select>
@@ -154,6 +154,11 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
               </Btn>
             </div>
             {count < caseData.characters.length && <p className="text-xs text-tinta/65 mt-2">{ES.lobby.fewPlayers}</p>}
+            {manual && (
+              <p className="text-xs text-tinta/65 mt-2">
+                {ES.lobby.assignedCount.replace('{n}', String(Object.values(choices).filter(Boolean).length)).replace('{t}', String(count))}
+              </p>
+            )}
           </div>
         )}
         {session.mode === 'B' && (

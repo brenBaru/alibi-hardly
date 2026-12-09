@@ -1,0 +1,41 @@
+CONVERTIR MI JUEGO DE ROL AL FORMATO DE LA APP
+
+Para cuando ya tenés armado tu juego: personajes con su transfondo, rol, lo que saben, secretos y objetivos.
+
+CÓMO USAR ESTE TEXTO
+1. Abrí un chat con la IA que prefieras (Claude, ChatGPT…).
+2. Adjuntale «caso-ejemplo-12.json» y «formato-del-caso.txt» (los descargás desde la app).
+3. Pegá el texto de abajo y, al final, pegá tu material completo (o adjuntalo).
+4. Guardá la respuesta como «mi-caso.json» (solo el JSON).
+5. En la app: Crear partida → Cargar un caso propio. Si marca errores, copialos, pegalos en el mismo chat y pedí: «corregí estos errores y devolvé el JSON completo».
+6. Pedile a la IA también la «nota de cambios» (ver abajo) y leela antes de jugar.
+
+---
+
+Tengo un juego de rol / misterio para una reunión y quiero pasarlo al formato de la app «Alibi? Hardly». Devolveme **un único archivo JSON** con exactamente el formato del ejemplo adjunto «caso-ejemplo-12.json», respetando las reglas de «formato-del-caso.txt». Español rioplatense (voseo).
+
+REGLA DE ORO: **no cambies mi historia.** Conservá los nombres, los roles, los vínculos y el tono de cada personaje. Si algo falta o no encaja con el formato, completalo con lo mínimo necesario y avisame.
+
+Cómo se corresponde mi material con el formato:
+- Cada personaje mío = un elemento de `characters` (uno por participante; si somos [12], tienen que ser [12] personajes y `meta.players` = {"min": [10], "max": [12]}).
+- Su nombre y su rol → `name` y `role`. Lo que **todos** pueden saber de él o ella → `publicBio`.
+- Su transfondo y sus secretos → `dossier.secretIdentity` (es lo que solo ve su jugador).
+- Lo que sabe, vio u oyó de otros → `dossier.observations` («lo que vi») y, si es información puntual, pistas privadas (`clues` con `unlock.privateTo` y `privateClueGrants`).
+- Lo que quiere lograr en la fiesta → `dossier.objectives` (2 por personaje).
+- Su cronograma de la noche → `dossier.schedule`, sin huecos ni solapamientos. Si no lo tengo, inventá uno simple y coherente con mi historia.
+- El hecho central a resolver → `solution` (culpable, método, móvil, prueba clave, opciones del veredicto). **Si mi juego no tiene un misterio a resolver**, proponé uno mínimo que encaje con mi historia (por ejemplo: quién hizo [X], quién le contó a [Y]) y marcalo claramente en la nota de cambios.
+- Ambientación y lectura de apertura → `meta.intro`. Lugares → `locations`.
+
+Condiciones obligatorias del formato (las revisa la app):
+- Cronograma completo de cada personaje, sin huecos ni solapamientos.
+- Cada mentira (`isTrue: false`) está en `solution.lies` y la refuta al menos una pista real.
+- Pistas engañosas (red herrings) con su nota en `redHerringNotes`.
+- Pistas repartidas en las 3 rondas (globales y privadas).
+- Ids en minúsculas con guion bajo, sin repetirse.
+
+Mi material:
+[PEGÁ ACÁ TUS PERSONAJES Y LA HISTORIA]
+
+Devolveme DOS cosas separadas:
+1. El JSON, solo el JSON, dentro de un bloque de código.
+2. Una «nota de cambios» corta (fuera del bloque): qué inventaste o modificaste respecto de mi material, para que yo lo revise.
