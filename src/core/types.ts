@@ -57,6 +57,8 @@ export interface Session {
   sharedClueIds: string[]
   sealedOwnerIds: string[]
   roundEndsAt?: number
+  /** Si el reloj está en pausa: milisegundos que quedaban al pausar. */
+  pausedLeftMs?: number
   results?: Results
   /** Pistas y documentos ya destapados (lo único del contenido del caso que viaja a los invitados). */
   pub?: { clues: Clue[]; documents: CaseDocument[] }

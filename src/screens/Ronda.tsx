@@ -26,7 +26,7 @@ export function RoundBar({ session, caseData, viewer }: { session: Session; case
         <div>
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <h2 className="font-editorial text-xl md:text-2xl font-extrabold">{ROUND_TITLES[n as 1 | 2 | 3]}</h2>
-            <RoundTimer endsAt={session.roundEndsAt} />
+            <RoundTimer endsAt={session.roundEndsAt} pausedLeftMs={session.pausedLeftMs} />
           </div>
           <div className="mt-4">
             <details className="lg:hidden">

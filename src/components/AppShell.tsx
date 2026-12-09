@@ -6,6 +6,7 @@ import { ES } from '../i18n/es'
 import { DEBUG } from '../core/debug'
 import { useGame } from '../state/useGame'
 import { useViewer } from '../state/useViewer'
+import { HostPanel } from './HostPanel'
 import { PAGE_WIDTH } from './ui'
 
 export function AppShell({
@@ -72,6 +73,8 @@ export function AppShell({
               </select>
             </div>
           )}
+
+          <HostPanel session={session} />
 
           <button
             className={`order-3 lg:order-none min-h-[36px] px-3 font-mono text-[11px] uppercase rounded border-2 transition active:scale-95 ${

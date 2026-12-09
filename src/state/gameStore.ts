@@ -96,6 +96,10 @@ export interface GameState {
   startGame: (choices: Record<string, string>) => void
   setViewer: (id: string | null) => void
   advance: () => void
+  pauseTimer: () => void
+  resumeTimer: () => void
+  extendTimer: (ms: number) => void
+  reassignCharacter: (playerId: string, characterId: string) => void
   setMark: (ownerId: string, characterId: string, mark: Mark) => void
   addNote: (ownerId: string, text: string, characterId?: string) => void
   removeNote: (ownerId: string, noteId: string) => void
@@ -323,7 +327,7 @@ export function createGameStore(deps: StoreDeps) {
           if (!caseBase) out.push('public')
           if (session.phase === 'reveal' && !caseFull) out.push('full')
           const mine = session.players.find((p) => p.id === me.id)
-          if (session.mode === 'A' && mine?.characterId && !kit && session.phase !== 'lobby') out.push('kit')
+          if (session.mode === 'A' && mine?.characterId && (!kit || kit.character.id !== mine.characterId) && session.phase !== 'lobby') out.push('kit')
           return out
         }
         const ensureData = () => {
@@ -728,8 +732,9 @@ export function createGameStore(deps: StoreDeps) {
           setViewer: (id) => set({ debugViewerId: id }),
 
           advance: () => {
-            const { session, caseData, role } = get()
-            if (role !== 'host' || !session || !caseData) return
+            const { session: current, caseData, role } = get()
+            if (role !== 'host' || !current || !caseData) return
+            const session: Session = { ...current, pausedLeftMs: undefined }
             const timer = (n: number) => {
               const r = caseData.rounds.find((x) => x.number === n)
               return r ? Date.now() + r.durationMin * 60000 : undefined
@@ -758,6 +763,58 @@ export function createGameStore(deps: StoreDeps) {
               default:
                 break
             }
+          },
+
+          pauseTimer: () => {
+            const { session, role } = get()
+            if (role !== 'host' || !session?.roundEndsAt || session.pausedLeftMs !== undefined) return
+            commit({ ...session, pausedLeftMs: Math.max(0, session.roundEndsAt - Date.now()) })
+          },
+
+          resumeTimer: () => {
+            const { session, role } = get()
+            if (role !== 'host' || !session || session.pausedLeftMs === undefined) return
+            commit({ ...session, roundEndsAt: Date.now() + session.pausedLeftMs, pausedLeftMs: undefined })
+          },
+
+          extendTimer: (ms) => {
+            const { session, role } = get()
+            if (role !== 'host' || !session?.roundEndsAt) return
+            if (session.pausedLeftMs !== undefined) {
+              commit({ ...session, pausedLeftMs: session.pausedLeftMs + ms })
+            } else {
+              commit({ ...session, roundEndsAt: Math.max(session.roundEndsAt, Date.now()) + ms })
+            }
+          },
+
+          /** Cambia el personaje de un jugador. Si otro lo tenía, intercambian. Solo antes del veredicto y si nadie selló. */
+          reassignCharacter: (playerId, characterId) => {
+            const { session, caseData, role, objectivesDone, hostData } = get()
+            if (role !== 'host' || !session || !caseData || session.mode !== 'A') return
+            if (session.phase === 'lobby' || session.phase === 'verdict' || session.phase === 'reveal') return
+            if (!caseData.characters.some((c) => c.id === characterId)) return
+            const target = session.players.find((p) => p.id === playerId)
+            if (!target || target.characterId === characterId) return
+            if (session.sealedOwnerIds.includes(playerId)) return
+            const other = session.players.find((p) => p.id !== playerId && p.characterId === characterId)
+            if (other && session.sealedOwnerIds.includes(other.id)) return
+            const previous = target.characterId
+            const touched = [playerId, ...(other ? [other.id] : [])]
+            const players = session.players.map((p) => {
+              if (p.id === playerId) return { ...p, characterId }
+              if (other && p.id === other.id) return { ...p, characterId: previous }
+              return p
+            })
+            // Los objetivos hechos pertenecen al personaje anterior: se reinician.
+            const nextObjectives = { ...objectivesDone }
+            const nextHostObjectives = { ...hostData.objectives }
+            for (const id of touched) {
+              delete nextObjectives[id]
+              delete nextHostObjectives[id]
+            }
+            set({ objectivesDone: nextObjectives, hostData: { ...hostData, objectives: nextHostObjectives } })
+            commit({ ...session, players })
+            for (const id of touched) void sendKit(id)
           },
 
           setMark: (ownerId, characterId, mark) =>
