@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import type { StateStorage } from 'zustand/middleware'
 import type { FreeStage, MysteryCase } from '../core/caseTypes'
+import { bestCast } from '../core/cast'
 import { isFree, matchByRealName } from '../core/freeCase'
 import { assignCharacters, assignTeams, makeId, makeRoomCode, ownerIds, ownerOf, shuffle } from '../core/gameLogic'
 import { assembleGuestCase, privateKit, publicBundle, publicSkeleton } from '../core/antispoiler'
@@ -764,7 +765,9 @@ export function createGameStore(deps: StoreDeps) {
             let players = session.players
             if (isFree(caseData)) {
               const wanted = { ...matchByRealName(players, caseData.characters), ...choices }
-              const map = assignCharacters(players, caseData.characters, '', wanted)
+              // Con menos jugadores que personajes se juegan los que dejan completos a los aliados y a quienes tienen las respuestas.
+              const cast = bestCast(caseData, players.length, Object.values(wanted))
+              const map = assignCharacters(players, caseData.characters.filter((c) => cast.includes(c.id)), '', wanted)
               players = players.map((p) => ({ ...p, characterId: map[p.id] }))
               const started = startFreeStage({ ...session, players, releasedClueIds: [] }, caseData, 0)
               commit(started)

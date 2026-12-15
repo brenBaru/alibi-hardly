@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { StageMinutes } from '../components/StageMinutes'
+import { bestCast, castIsClean, castReport } from '../core/cast'
 import { matchByRealName } from '../core/freeCase'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, Label, Page } from '../components/ui'
@@ -11,6 +12,39 @@ import { playerCap } from '../core/validateCase.js'
 import { ES } from '../i18n/es'
 import { useGame } from '../state/useGame'
 import { useViewer } from '../state/useViewer'
+
+function CastPanel({ caseData, count, forced }: { caseData: MysteryCase; count: number; forced: string[] }) {
+  const total = caseData.characters.length
+  const cast = bestCast(caseData, Math.min(count, total), forced)
+  const rep = castReport(caseData, cast)
+  const clean = castIsClean(rep)
+  if (count >= total && clean && rep.lostClues.length === 0) return null
+  const fill = (t: string, v: Record<string, string>) => Object.entries(v).reduce((a, [k, x]) => a.replace(`{${k}}`, x), t)
+  return (
+    <div role="status" className={`mt-3 rounded-lg border-2 p-3 text-sm space-y-1.5 ${clean ? 'border-ok bg-ok/10' : 'border-sello bg-sello/10'}`}>
+      <p className="font-mono text-[11px] font-semibold uppercase tracking-widest">{ES.rol.castTitle}</p>
+      {count < total && (
+        <p>
+          {fill(ES.rol.castPlaying, { n: String(count), t: String(total) })} {rep.out.length > 0 && fill(ES.rol.castOut, { names: rep.out.join(', ') })}
+        </p>
+      )}
+      {clean ? (
+        <p>✔ {ES.rol.castClean}</p>
+      ) : (
+        <>
+          {rep.brokenGroups.map((g) => (
+            <p key={g.id}>⚠ {fill(ES.rol.castBrokenGroup, { name: g.name, missing: g.missing.join(', '), present: g.present.join(', ') })}</p>
+          ))}
+          {rep.missingAnswers.map((a, i) => (
+            <p key={i}>⚠ {fill(ES.rol.castMissingAnswer, { name: a.name, q: a.question })}</p>
+          ))}
+          <p className="text-xs text-tinta/75">{ES.rol.castHelp}</p>
+        </>
+      )}
+      {rep.lostClues.length > 0 && <p className="text-xs text-tinta/75">{fill(ES.rol.castLost, { n: String(rep.lostClues.length), names: rep.lostClues.join(', ') })}</p>}
+    </div>
+  )
+}
 
 export function Lobby({ session, caseData }: { session: Session; caseData: MysteryCase }) {
   const addPlayer = useGame((s) => s.addPlayer)
@@ -163,6 +197,7 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
               </Btn>
             </div>
             {count < caseData.characters.length && <p className="text-xs text-tinta/65 mt-2">{ES.lobby.fewPlayers}</p>}
+            {isRol && <CastPanel caseData={caseData} count={count} forced={Object.values({ ...auto, ...(manual ? choices : {}) }).filter((x): x is string => !!x)} />}
             {isRol && Object.keys(auto).length > 0 && <p className="text-xs text-tinta/65 mt-2">{ES.rol.autoAssigned}</p>}
             {manual && (
               <p className="text-xs text-tinta/65 mt-2">

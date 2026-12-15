@@ -76,10 +76,35 @@ async function play(file: string) {
   ok(`${file}: ${n} jugadores, grupos privados, ${full.clues.length} pistas y puntaje máximo ${max}`)
 }
 
+async function fewer(file: string, n: number) {
+  const raw = JSON.parse(readFileSync('/home/claude/proj/public/cases/' + file, 'utf8'))
+  const full = normalizeFree(raw)
+  const hub = new Hub()
+  const mk = () => createGameStore({ createTransport: () => new MemT(hub), storage: mem(), persistName: 'k' })
+  const H = mk()
+  const guests = Array.from({ length: n - 1 }, mk)
+  H.getState().createSession({ caseFile: file, caseData: full, mode: 'A', teamsEnabled: false, hostNick: 'Host' })
+  await tick()
+  const code = H.getState().session!.roomCode
+  for (const [i, g] of guests.entries()) await g.getState().joinRoom(code, 'J' + i)
+  H.getState().startGame({})
+  const played = new Set(H.getState().session!.players.map((p) => p.characterId))
+  assert.equal(played.size, n)
+  for (const g of full.free!.groups) {
+    const k = g.memberIds.filter((m) => played.has(m)).length
+    assert.ok(k === 0 || k === g.memberIds.length, `${file}: con ${n} jugadores el grupo ${g.id} quedó partido`)
+  }
+  for (const q of full.free!.ballot) if (q.type === 'character') assert.ok(played.has(full.free!.answers[q.id]![0]!), `${file}: con ${n} jugadores no juega la respuesta de ${q.id}`)
+  ok(`${file}: con ${n} jugadores de ${full.characters.length} el reparto deja grupos completos y a quien tiene la respuesta`)
+}
+
 async function main() {
   const rol = manifest.filter((m) => m.rol)
   assert.ok(rol.length >= 4, 'hay al menos 4 juegos de rol precargados')
   for (const m of rol) await play(m.file)
+  await fewer('caso-rol-egresados.json', 8)
+  await fewer('caso-rol-casino.json', 6)
+  await fewer('caso-rol-alvear.json', 7)
   process.exit(0)
 }
 main().catch((e) => { console.error(e); process.exit(1) })

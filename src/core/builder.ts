@@ -1,6 +1,8 @@
 import { validateCase } from './validateCase.js'
 import type { CaseSummary } from './validateCase.js'
 import type { FreeQuestion, Objective } from './caseTypes'
+import { bestCast, castReport } from './cast'
+import { normalizeFree } from './freeCase'
 
 /**
  * Borrador de un «Juego de rol» tal como lo edita el asistente «Armar mi caso».
@@ -289,6 +291,19 @@ export function reviewDraft(d: Draft): Review {
   const warnings = res.warnings.map(toIssue)
   for (const c of d.characters) {
     if (c.image.trim().startsWith('data:')) warnings.push({ message: `«${c.name || 'Un personaje'}»: la imagen está pegada dentro del caso y lo vuelve muy pesado. Usá una dirección web corta.`, step: 2 })
+  }
+  if (res.errors.length === 0 && own.length === 0 && res.summary) {
+    // ¿Con la cantidad mínima de jugadores se pueden completar los grupos? Si no, se avisa a quien arma el caso.
+    const full = normalizeFree(JSON.parse(JSON.stringify(raw)))
+    const { min } = full.meta.players
+    for (let n = min; n < full.characters.length; n++) {
+      const r = castReport(full, bestCast(full, n))
+      if (r.brokenGroups.length > 0 || r.missingAnswers.length > 0) {
+        const why = [...r.brokenGroups.map((g) => `el grupo «${g.name}» queda incompleto`), ...r.missingAnswers.map((a) => `no juega ${a.name}, que es respuesta de «${a.question}»`)].join(' y ')
+        warnings.push({ message: `Con ${n} jugadores ${why}. Subí el mínimo de jugadores o ajustá los grupos.`, step: 1 })
+        break
+      }
+    }
   }
   return { errors: [...own, ...res.errors.map(toIssue)], warnings, summary: res.summary, raw }
 }
