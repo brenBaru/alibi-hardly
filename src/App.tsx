@@ -3,6 +3,7 @@ import { loadCase } from './core/caseLoader'
 import { isCustomFile } from './core/customCases'
 import { Btn } from './components/ui'
 import { ES } from './i18n/es'
+import { ArmarCaso } from './screens/ArmarCaso'
 import { CrearSala } from './screens/CrearSala'
 import { Dossier } from './screens/Dossier'
 import { Home } from './screens/Home'
@@ -44,7 +45,8 @@ function Game() {
   const kit = useGame((s) => s.kit)
   const caseFull = useGame((s) => s.caseFull)
   const meId = useGame((s) => s.me?.id)
-  const [home, setHome] = useState<'home' | 'create'>('home')
+  const [home, setHome] = useState<'home' | 'create' | 'build'>('home')
+  const [newCaseId, setNewCaseId] = useState<string | undefined>()
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
 
@@ -67,7 +69,18 @@ function Game() {
   }, [caseFile, caseData, setCase, attempt, role])
 
   if (!session) {
-    return home === 'create' ? <CrearSala onBack={() => setHome('home')} /> : <Home onCreate={() => setHome('create')} />
+    if (home === 'build') {
+      return (
+        <ArmarCaso
+          onBack={() => setHome('create')}
+          onUse={(id) => {
+            setNewCaseId(id)
+            setHome('create')
+          }}
+        />
+      )
+    }
+    return home === 'create' ? <CrearSala onBack={() => setHome('home')} onBuild={() => setHome('build')} initialCaseId={newCaseId} /> : <Home onCreate={() => setHome('create')} />
   }
 
   if (!caseData) {

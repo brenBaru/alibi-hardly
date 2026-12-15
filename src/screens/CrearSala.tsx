@@ -11,7 +11,7 @@ import { Btn, Card, Label, Page } from '../components/ui'
 import { ES } from '../i18n/es'
 import { useGame } from '../state/useGame'
 
-export function CrearSala({ onBack }: { onBack: () => void }) {
+export function CrearSala({ onBack, onBuild, initialCaseId }: { onBack: () => void; onBuild?: () => void; initialCaseId?: string }) {
   const createSession = useGame((s) => s.createSession)
   const [cases, setCases] = useState<CaseManifestEntry[] | null>(null)
   const [caseId, setCaseId] = useState('')
@@ -28,7 +28,7 @@ export function CrearSala({ onBack }: { onBack: () => void }) {
     loadManifest()
       .then((list) => {
         setCases(list)
-        setCaseId(list[0]?.id ?? '')
+        setCaseId(initialCaseId ?? list[0]?.id ?? '')
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
   }, [])
@@ -167,6 +167,11 @@ export function CrearSala({ onBack }: { onBack: () => void }) {
                 {ES.create.uploadCase}
               </Btn>
               <p className="text-xs text-tinta/65 mt-2">{ES.create.uploadHint}</p>
+              {onBuild && (
+                <Btn variant="primary" className="w-full mt-3" onClick={onBuild}>
+                  ✏️ Armar mi propio caso
+                </Btn>
+              )}
               <Plantillas className="w-full mt-3" />
               {report && (
                 <div
