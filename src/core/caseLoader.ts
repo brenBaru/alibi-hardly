@@ -1,4 +1,5 @@
 import type { CaseManifestEntry, MysteryCase } from './caseTypes'
+import { normalizeFree } from './freeCase'
 
 const base = () => import.meta.env.BASE_URL
 
@@ -12,6 +13,7 @@ export async function loadCase(file: string): Promise<MysteryCase> {
   const res = await fetch(`${base()}cases/${file}`)
   if (!res.ok) throw new Error(`No se pudo cargar el caso «${file}».`)
   const data: unknown = await res.json()
+  if ((data as { kind?: string } | null)?.kind === 'free') return normalizeFree(data)
   assertCase(data)
   return data
 }

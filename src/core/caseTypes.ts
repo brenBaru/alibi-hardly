@@ -226,4 +226,6 @@ export interface CaseManifestEntry {
   durationMin: number
   /** true si el caso lo cargó la persona desde un archivo (no viene con la app). */
   custom?: boolean
+  /** true si es un «Juego de rol» (no un misterio clásico). */
+  rol?: boolean
 }

@@ -1,0 +1,618 @@
+{
+  "schemaVersion": "2.0.0",
+  "kind": "free",
+  "id": "rol_reencuentro_egresados",
+  "meta": {
+    "title": "Reencuentro de egresados",
+    "genre": "fiesta",
+    "tagline": "Veinte años después, una cápsula del tiempo y una carta que no está.",
+    "setting": "Fiesta de los veinte años de la promoción",
+    "intro": "Se cumplen veinte años de la promoción 2006 y toda la clase se reúne en el viejo colegio. A medianoche van a abrir la cápsula del tiempo que enterraron. Pero antes de abrirla, alguien ya sabe que falta algo.",
+    "language": "es",
+    "players": {
+      "min": 8,
+      "max": 12
+    },
+    "durationMin": 34
+  },
+  "characters": [
+    {
+      "id": "gaby",
+      "name": "Gabriela «Gaby» Roldán",
+      "role": "Organizadora del reencuentro",
+      "avatar": {
+        "emoji": "📣"
+      },
+      "publicBio": "Energética, mandona y simpática. Armó todo esto.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la organizadora del reencuentro de los veinte años de la promoción. Armaste la fiesta y la cápsula del tiempo."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Sabés cada detalle de la noche: la lista de invitados, el brindis y el horario de la apertura de la cápsula."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Ayer sacaste la carta de Santiago de la cápsula. Decía que en 2006 copiaste en el examen final y ganaste la beca por eso. Nadie lo sabía."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_gaby_1",
+          "type": "deception",
+          "text": "Que nadie descubra que sacaste la carta.",
+          "points": 25,
+          "autoCheck": {
+            "questionId": "q_ladrona",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "santiago",
+      "name": "Santiago Pérez",
+      "role": "El genio de la clase, hoy ingeniero",
+      "avatar": {
+        "emoji": "🧠"
+      },
+      "publicBio": "Tímido en el colegio, exitoso hoy. Viene con una carpeta.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Fuiste el mejor de la promoción. Hoy sos ingeniero y vivís en el exterior."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Dejaste en la cápsula una carta que habla de algo que nunca dijiste en voz alta."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "En tu carta contás que viste a Gaby copiar en el examen final. Hoy te da vergüenza haberla dejado ahí."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_santiago_1",
+          "type": "discovery",
+          "text": "Saber qué pasó con tu carta.",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "lucia",
+      "name": "Lucía Montaño",
+      "role": "La divertida, hoy chef",
+      "avatar": {
+        "emoji": "👩‍🍳"
+      },
+      "publicBio": "Rápida con las bromas. Siempre hay risas donde está ella.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Eras la alma de la fiesta del colegio. Hoy tenés un restaurante chico en el barrio."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "El restaurante anda flojo y nadie lo sabe."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Estás en pareja con Julián hace seis meses y todavía no se lo contaron a nadie de la promoción."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_lucia_1",
+          "type": "deception",
+          "text": "Que nadie descubra que están juntos.",
+          "points": 15,
+          "autoCheck": {
+            "questionId": "q_pareja",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "julian",
+      "name": "Julián Ferreyra",
+      "role": "El deportista, hoy profe de educación física",
+      "avatar": {
+        "emoji": "🏀"
+      },
+      "publicBio": "Atlético y buena onda. Tiene la misma sonrisa de siempre.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Fuiste el capitán del equipo de básquet. Hoy das clases en un colegio."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Todos esperaban que fueras a jugar profesionalmente."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Estás en pareja con Lucía hace seis meses, pero quieren contarlo con el brindis."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_julian_1",
+          "type": "deception",
+          "text": "Que nadie descubra que están juntos hasta el brindis.",
+          "points": 15,
+          "autoCheck": {
+            "questionId": "q_pareja",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "martin",
+      "name": "Martín Acosta",
+      "role": "El «CEO» de la promoción",
+      "avatar": {
+        "emoji": "📈"
+      },
+      "publicBio": "Traje impecable, auto en la puerta. Habla fuerte.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Contaste que sos gerente general de una empresa de tecnología."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Tu auto es de alquiler y el traje también."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Perdiste el trabajo hace un año y no se lo dijiste a nadie. Venís actuando todo el éxito para no quedar mal."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_martin_1",
+          "type": "deception",
+          "text": "Que nadie se dé cuenta de que perdiste el trabajo.",
+          "points": 20,
+          "autoCheck": {
+            "questionId": "q_mentira",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "paula",
+      "name": "Paula Ríos",
+      "role": "La rebelde, hoy abogada",
+      "avatar": {
+        "emoji": "⚖️"
+      },
+      "publicBio": "Directa, curiosa y con la lengua afilada.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Eras la rebelde del colegio. Hoy sos abogada y no te asusta nada."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Siempre tuviste olfato para lo que se esconde."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Ayer pasaste por el colegio a ver el lugar de la cápsula y viste a Gaby cavando con una bolsa. Pensaste que era una broma y no dijiste nada."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_paula_1",
+          "type": "discovery",
+          "text": "Descubrir quién tocó la cápsula.",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "nacho",
+      "name": "Nicolás «Nacho» Vega",
+      "role": "El payaso, hoy actor",
+      "avatar": {
+        "emoji": "🎭"
+      },
+      "publicBio": "Siempre hace reír. Ahora actúa en el teatro independiente.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Eras el payaso de la clase. Hoy actuás, pero no te alcanza para vivir."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Sabés dónde se compró el traje de Martín: se lo prestó un conocido tuyo de teatro."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Sabés que Martín perdió el trabajo y se vino con un traje alquilado. Prometiste no decir nada."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_nacho_1",
+          "type": "social",
+          "text": "Que Martín no quede en evidencia.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "carolina",
+      "name": "Carolina Díaz",
+      "role": "La estudiosa, hoy médica",
+      "avatar": {
+        "emoji": "🩺"
+      },
+      "publicBio": "Prolija y puntual. Siempre llevaba apuntes.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Eras la más estudiosa. Hoy trabajás en un hospital público."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Sacás fotos de todo para el álbum del reencuentro."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Ayer a la tarde viste a Gaby yéndose del colegio con una bolsa. Se lo comentaste a Paula, pero no sabés qué llevaba."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_carolina_1",
+          "type": "discovery",
+          "text": "Entender qué hizo Gaby con esa bolsa.",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "federico",
+      "name": "Federico Luna",
+      "role": "El tímido, hoy escritor",
+      "avatar": {
+        "emoji": "📚"
+      },
+      "publicBio": "Reservado, escribe novelas y viene con ojeras.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Eras el más callado. Hoy publicás novelas y casi nadie te leyó."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Escribís sobre vos y tus compañeros y los cambiás de nombre."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Ayudaste a Santiago a escribir su carta de 2006 y sabés exactamente qué decía."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_federico_1",
+          "type": "social",
+          "text": "Que la carta de Santiago llegue a manos de todos.",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "mariana",
+      "name": "Mariana Soto",
+      "role": "La mejor amiga de Gaby",
+      "avatar": {
+        "emoji": "💞"
+      },
+      "publicBio": "Cariñosa y leal. Siempre defiende a Gaby.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Fuiste la mejor amiga de Gaby en la secundaria. Hoy son casi hermanas."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Gaby anduvo muy rara esta semana."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Gaby te contó que algo la tenía preocupada y que ibas a enterarte pronto. Estás dividida entre protegerla y decir la verdad."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_mariana_1",
+          "type": "social",
+          "text": "Proteger a Gaby sin mentir.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "eze",
+      "name": "Ezequiel «Eze» Bravo",
+      "role": "El ex de Gaby",
+      "avatar": {
+        "emoji": "🧳"
+      },
+      "publicBio": "Educado e incómodo. No debería estar acá, pero vino.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Fuiste el novio de Gaby hasta el último año. Hoy vivís en otra provincia."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Gaby te llamó la semana pasada para pedirte disculpas sin explicarte por qué."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Venís a pedirle perdón a Gaby por algo que le hiciste en 2006 y nunca te animaste a reconocer."
+        }
+      ],
+      "age": 38,
+      "objectives": [
+        {
+          "id": "obj_eze_1",
+          "type": "social",
+          "text": "Pedirle perdón a Gaby.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "ernesto",
+      "name": "Prof. Ernesto Salinas",
+      "role": "El profesor de Historia",
+      "avatar": {
+        "emoji": "🎓"
+      },
+      "publicBio": "Tranquilo y paciente. Todos lo recuerdan con cariño.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Fuiste el profesor de Historia de la promoción. Te invitaron como invitado de honor."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Santiago te entregó hace veinte años una copia de su carta para que la leyeras «si hace falta»."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Guardaste la carta sin leerla. Hoy tenés dudas sobre si abrirla."
+        }
+      ],
+      "age": 68,
+      "objectives": [
+        {
+          "id": "obj_ernesto_1",
+          "type": "discovery",
+          "text": "Decidir qué hacer con la carta que guardaste.",
+          "points": 15
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "pareja_secreta",
+      "name": "La pareja secreta",
+      "memberIds": [
+        "lucia",
+        "julian"
+      ],
+      "text": "Ustedes dos están en pareja hace seis meses y quieren anunciarlo en el brindis de medianoche. Se lo ocultaron a todos."
+    },
+    {
+      "id": "la_mentira",
+      "name": "La mentira del traje",
+      "memberIds": [
+        "martin",
+        "nacho"
+      ],
+      "text": "Martín perdió su trabajo hace un año y vino con un traje alquilado. Nacho lo sabe desde antes de llegar y prometió guardarle el secreto."
+    },
+    {
+      "id": "testigos",
+      "name": "Las que vieron",
+      "memberIds": [
+        "carolina",
+        "paula"
+      ],
+      "text": "Ayer a la tarde las dos vieron a Gaby salir del colegio con una bolsa, cerca del lugar donde está enterrada la cápsula. No saben qué llevaba."
+    },
+    {
+      "id": "la_carta",
+      "name": "La carta",
+      "memberIds": [
+        "santiago",
+        "federico"
+      ],
+      "text": "Ustedes dos escribieron en 2006 la carta de Santiago. La carta cuenta que Gaby copió en el examen final y que por eso ganó la beca. Quedó guardada en la cápsula del tiempo."
+    }
+  ],
+  "stages": [
+    {
+      "id": "llegada",
+      "title": "Llegada",
+      "briefing": "Todos se saludan después de veinte años. Pónganse al día.",
+      "durationMin": 10,
+      "prompts": [
+        "Contá qué hacés hoy de tu vida.",
+        "Preguntale algo que siempre quisiste saber."
+      ],
+      "drops": [
+        {
+          "id": "p_capsula",
+          "atMin": 0,
+          "title": "La cápsula del tiempo",
+          "text": "En 2006 enterraron una cápsula en el patio del colegio. Esta noche la abren a medianoche. Adentro hay fotos, un walkman y cinco cartas.",
+          "to": "all"
+        },
+        {
+          "id": "p_lista",
+          "atMin": 6,
+          "title": "La lista de la cápsula",
+          "text": "La lista dice que adentro hay cinco cartas: de Santiago, Lucía, Julián, Federico y Gaby.",
+          "to": "all"
+        }
+      ]
+    },
+    {
+      "id": "apertura",
+      "title": "La apertura",
+      "briefing": "Se abre la cápsula. Algo no está donde debería.",
+      "durationMin": 12,
+      "prompts": [
+        "¿Dónde estabas ayer a la tarde?",
+        "¿Quién sabía lo de las cartas?"
+      ],
+      "drops": [
+        {
+          "id": "p_faltante",
+          "atMin": 0,
+          "title": "Falta una carta",
+          "text": "Al abrir la cápsula falta una de las cinco cartas: la de Santiago.",
+          "to": "all"
+        },
+        {
+          "id": "p_candado",
+          "atMin": 4,
+          "title": "El candado",
+          "text": "El candado de la cápsula estaba flojo: alguien la abrió antes de esta noche.",
+          "to": "all"
+        },
+        {
+          "id": "p_bolsa",
+          "atMin": 8,
+          "title": "La bolsa",
+          "text": "Un compañero encuentra una bolsa vacía en el patio, con el logo de la fiesta de egresados.",
+          "to": "all"
+        }
+      ]
+    },
+    {
+      "id": "confesiones",
+      "title": "Confesiones",
+      "briefing": "Es la hora de los secretos. Quien tomó la carta puede devolverla.",
+      "durationMin": 12,
+      "prompts": [
+        "¿Qué te hubiera gustado decir en 2006?",
+        "¿Quién estaba más nervioso esta noche?"
+      ],
+      "drops": [
+        {
+          "id": "p_brindis",
+          "atMin": 0,
+          "title": "Antes del brindis",
+          "text": "Quien tomó la carta puede devolverla antes de que llegue la medianoche.",
+          "to": "all"
+        },
+        {
+          "id": "p_copia",
+          "atMin": 4,
+          "title": "La copia del profesor",
+          "text": "Abrís el sobre: la carta dice que en el examen final de 2006 alguien copió y ganó la beca. El nombre es Gaby.",
+          "to": [
+            "ernesto"
+          ]
+        },
+        {
+          "id": "p_sobre",
+          "atMin": 9,
+          "title": "El sobre vacío",
+          "text": "En el patio aparece un sobre vacío con el nombre de Santiago.",
+          "to": "all"
+        }
+      ]
+    }
+  ],
+  "ballot": [
+    {
+      "id": "q_ladrona",
+      "text": "¿Quién sacó la carta de la cápsula?",
+      "type": "character",
+      "points": 30
+    },
+    {
+      "id": "q_pareja",
+      "text": "¿Quiénes están en pareja en secreto?",
+      "type": "characters",
+      "count": 2,
+      "points": 20
+    },
+    {
+      "id": "q_mentira",
+      "text": "¿Quién mintió sobre su trabajo?",
+      "type": "character",
+      "points": 15
+    },
+    {
+      "id": "q_carta",
+      "text": "¿Qué decía la carta?",
+      "type": "choice",
+      "points": 15,
+      "options": [
+        {
+          "id": "c_examen",
+          "label": "Que Gaby copió en el examen final"
+        },
+        {
+          "id": "c_novios",
+          "label": "Que Julián y Lucía eran novios"
+        },
+        {
+          "id": "c_profesor",
+          "label": "Que el profesor aprobaba por favores"
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "q_ladrona": [
+      "gaby"
+    ],
+    "q_pareja": [
+      "lucia",
+      "julian"
+    ],
+    "q_mentira": [
+      "martin"
+    ],
+    "q_carta": [
+      "c_examen"
+    ]
+  },
+  "reveal": {
+    "title": "Los secretos de la promoción",
+    "text": "Gaby sacó la carta de Santiago porque contaba que ella copió en el examen final. Julián y Lucía llevaban seis meses juntos, y Martín había perdido el trabajo y fingía ser gerente. Santiago y Federico escribieron la carta, y el profesor Ernesto guardaba una copia sin haberla leído."
+  }
+}

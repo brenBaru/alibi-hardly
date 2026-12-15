@@ -1,0 +1,494 @@
+{
+  "schemaVersion": "2.0.0",
+  "kind": "free",
+  "id": "rol_noche_casino",
+  "meta": {
+    "title": "Noche de casino",
+    "genre": "robo",
+    "tagline": "Una caja fuerte vacía, un show y diez minutos sin cámaras.",
+    "setting": "Gala benéfica en el Casino Esmeralda",
+    "intro": "Es la gala anual del Casino Esmeralda. Hay música en vivo, ruleta y un sorteo benéfico. A las 22:30 abren la caja fuerte para sortear la rifa, y la recaudación de la noche, USD 200.000, ya no está.",
+    "language": "es",
+    "players": {
+      "min": 6,
+      "max": 8
+    },
+    "durationMin": 34
+  },
+  "characters": [
+    {
+      "id": "ramiro",
+      "name": "Ramiro Salvatierra",
+      "role": "Dueño del Casino Esmeralda",
+      "avatar": {
+        "emoji": "🎩"
+      },
+      "publicBio": "Carismático y pesado como un reloj de oro. Esta noche es su gran gala de beneficio.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos el dueño del casino. La gala de beneficio es tu mejor vidriera, y la caja fuerte guarda la recaudación de la noche: USD 200.000 en efectivo."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Solo vos, la gerente de seguridad y la contadora saben que la recaudación está en la caja fuerte."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Le dejaste jugar a crédito a Gonzalo Mena a cambio de una comisión por fuera de los libros. Si el inspector lo descubre, perdés la licencia."
+        }
+      ],
+      "age": 50,
+      "objectives": [
+        {
+          "id": "obj_ramiro_1",
+          "type": "deception",
+          "text": "Que el inspector no encuentre nada raro en tus cuentas.",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "ofelia",
+      "name": "Ofelia Quiroga",
+      "role": "Gerente de seguridad",
+      "avatar": {
+        "emoji": "🛡️"
+      },
+      "publicBio": "Seria y ordenada. Nada pasa en el casino sin que ella lo sepa.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la jefa de seguridad. Tenés la credencial maestra y el control de las cámaras."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "La cámara del pasillo de servicio falla seguido y casi nadie la usa."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Esta noche desactivaste a propósito esa cámara para verte a solas con Vera durante su show. No imaginabas que alguien lo iba a aprovechar."
+        }
+      ],
+      "age": 41,
+      "objectives": [
+        {
+          "id": "obj_ofelia_1",
+          "type": "deception",
+          "text": "Que nadie descubra tu romance con Vera.",
+          "points": 15,
+          "autoCheck": {
+            "questionId": "q_romance",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dante",
+      "name": "Dante Ibarra",
+      "role": "Crupier estrella",
+      "avatar": {
+        "emoji": "🃏"
+      },
+      "publicBio": "Manos rápidas y sonrisa fácil. Los clientes lo adoran.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos el crupier más famoso del casino. Manejás el carrito de fichas que va y viene entre las mesas y el depósito."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Conocés de memoria los horarios de cada mesa y del personal."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Vos sacaste el dinero. Metiste los fajos en el fondo del carrito de fichas, los tapaste con un paño y los llevaste al depósito mientras Vera cantaba."
+        }
+      ],
+      "age": 34,
+      "objectives": [
+        {
+          "id": "obj_dante_1",
+          "type": "deception",
+          "text": "Que nadie te señale como el ladrón.",
+          "points": 20,
+          "autoCheck": {
+            "questionId": "q_ladron",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "vera",
+      "name": "Vera Linares",
+      "role": "Cantante del salón",
+      "avatar": {
+        "emoji": "🎤"
+      },
+      "publicBio": "Voz de terciopelo y carácter de acero.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la cantante de la casa. Esta noche abrís la gala con tu show."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Tu show dura de 22:05 a 22:30. Durante esos 25 minutos todo el salón estaba mirándote."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Salís en secreto con Ofelia. Ella te prometió que nadie las molestaría durante tu show."
+        }
+      ],
+      "age": 37,
+      "objectives": [
+        {
+          "id": "obj_vera_1",
+          "type": "deception",
+          "text": "Que nadie descubra tu romance con Ofelia.",
+          "points": 15,
+          "autoCheck": {
+            "questionId": "q_romance",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "gonzalo",
+      "name": "Gonzalo Mena",
+      "role": "Apostador millonario",
+      "avatar": {
+        "emoji": "💰"
+      },
+      "publicBio": "Generoso con las propinas, misterioso con su dinero.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos un empresario que juega fuerte. Llegaste al casino con fama de tener suerte."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Viste a un crupier hablando a solas con la contadora cerca de la caja fuerte, justo antes de las 22:00."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Le debés USD 150.000 al casino. Ramiro te dejó jugar a crédito y esta noche te iba a apretar para que pagues."
+        }
+      ],
+      "age": 47,
+      "objectives": [
+        {
+          "id": "obj_gonzalo_1",
+          "type": "deception",
+          "text": "Que nadie se entere de tu deuda.",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "alma",
+      "name": "Alma Cruz",
+      "role": "Contadora del casino",
+      "avatar": {
+        "emoji": "🧮"
+      },
+      "publicBio": "Precisa, callada y siempre con una carpeta.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la contadora del casino hace ocho años. Llevás los libros y la contabilidad de la caja."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Los números de la gala cierran sin errores... por ahora."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Armaste el golpe con Dante. Corregiste el libro a mano esta tarde para que el faltante parezca un error contable."
+        }
+      ],
+      "age": 44,
+      "objectives": [
+        {
+          "id": "obj_alma_1",
+          "type": "deception",
+          "text": "Que el libro contable no te delate.",
+          "points": 20,
+          "autoCheck": {
+            "questionId": "q_complice",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "rocio",
+      "name": "Rocío Beltrán",
+      "role": "Sommelier de la gala",
+      "avatar": {
+        "emoji": "🍷"
+      },
+      "publicBio": "Atenta a todo, invisible para casi todos.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la sommelier de la gala. Circulás por todo el salón con la bandeja."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Tenés muy buena memoria para las caras y los horarios."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Aceptaste una coima de un cliente para guardarle la mejor mesa. No querés que se sepa."
+        }
+      ],
+      "age": 29,
+      "objectives": [
+        {
+          "id": "obj_rocio_1",
+          "type": "deception",
+          "text": "Que nadie se entere de tu coima.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "lucas",
+      "name": "Lucas Pardo",
+      "role": "Inspector municipal",
+      "avatar": {
+        "emoji": "📋"
+      },
+      "publicBio": "Educado, insistente y con sospechas.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos inspector de juego de la municipalidad. Venís a una auditoría disfrazada de invitado a la gala."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Tenés un dato anónimo: en el casino circula dinero que no figura en los libros."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Estás cansado de las coimas. Si encontrás el dinero faltante, tu ascenso está asegurado, y tenés permiso de revisar a quien quieras."
+        }
+      ],
+      "age": 52,
+      "objectives": [
+        {
+          "id": "obj_lucas_1",
+          "type": "discovery",
+          "text": "Descubrir qué pasó con la recaudación.",
+          "points": 25
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "el_golpe",
+      "name": "El golpe",
+      "memberIds": [
+        "dante",
+        "alma"
+      ],
+      "text": "Ustedes dos planearon el golpe. Alma pasó el código de la caja fuerte y retocó el libro contable para disimular el faltante. Dante vació la caja mientras Vera cantaba y sacó el dinero en el carrito de fichas. Nadie más sabe del plan."
+    },
+    {
+      "id": "romance",
+      "name": "Una cita en el pasillo",
+      "memberIds": [
+        "ofelia",
+        "vera"
+      ],
+      "text": "Ustedes dos están juntas en secreto. Ofelia apagó la cámara del pasillo de servicio durante el show de Vera para que pudieran encontrarse a solas, de 22:05 a 22:25. Ninguna de las dos sabía que ese hueco lo iba a aprovechar otra persona."
+    },
+    {
+      "id": "credito",
+      "name": "El crédito",
+      "memberIds": [
+        "ramiro",
+        "gonzalo"
+      ],
+      "text": "Ustedes tienen un trato por fuera de los libros: Ramiro le dejó jugar a Gonzalo a crédito por USD 150.000 a cambio de una comisión. Si el inspector se entera, los dos quedan mal parados."
+    }
+  ],
+  "stages": [
+    {
+      "id": "gala",
+      "title": "La gala",
+      "briefing": "Los invitados recorren el salón. Charlen, jueguen y conozcan a los demás.",
+      "durationMin": 10,
+      "prompts": [
+        "Presentate con el nombre de tu personaje.",
+        "Preguntale a alguien por qué vino esta noche."
+      ],
+      "drops": [
+        {
+          "id": "p_programa",
+          "atMin": 0,
+          "title": "Programa de la noche",
+          "text": "21:30 recepción. 22:05 show de Vera Linares. 22:30 sorteo de la rifa benéfica y apertura de la caja de recaudación.",
+          "to": "all"
+        },
+        {
+          "id": "p_rumor",
+          "atMin": 6,
+          "title": "Rumor en la ruleta",
+          "text": "Se comenta en las mesas que el casino anda corto de caja desde hace meses.",
+          "to": "all"
+        }
+      ]
+    },
+    {
+      "id": "caja",
+      "title": "Se abre la caja",
+      "briefing": "La caja fuerte está vacía. Cada uno cuenta dónde estaba y qué vio.",
+      "durationMin": 12,
+      "prompts": [
+        "¿Dónde estabas entre las 22:05 y las 22:30?",
+        "¿Quién tenía motivos para llevarse el dinero?"
+      ],
+      "drops": [
+        {
+          "id": "p_caja_vacia",
+          "atMin": 0,
+          "title": "La caja está vacía",
+          "text": "A las 22:30 abrieron la caja fuerte para el sorteo: está vacía. No hay marcas de fuerza; se abrió con el código.",
+          "to": "all"
+        },
+        {
+          "id": "p_camara",
+          "atMin": 3,
+          "title": "La cámara del pasillo",
+          "text": "La cámara del pasillo de servicio estuvo apagada de 22:05 a 22:25.",
+          "to": "all"
+        },
+        {
+          "id": "p_carrito",
+          "atMin": 5,
+          "title": "El carrito de fichas",
+          "text": "A las 22:12 viste a un crupier empujar el carrito de fichas hacia el depósito. Se veía muy pesado y lo tapaba un paño.",
+          "to": [
+            "rocio"
+          ]
+        },
+        {
+          "id": "p_credencial",
+          "atMin": 8,
+          "title": "Tu credencial",
+          "text": "El registro dice que la cámara del pasillo se desactivó con tu credencial de gerencia. Fue por tu cita, pero ahora te compromete.",
+          "to": [
+            "ofelia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acusaciones",
+      "title": "Acusaciones",
+      "briefing": "Se acaba el tiempo. Es hora de señalar a los culpables.",
+      "durationMin": 12,
+      "prompts": [
+        "¿Quién tuvo la oportunidad?",
+        "¿Quién tuvo ayuda?"
+      ],
+      "drops": [
+        {
+          "id": "p_libro",
+          "atMin": 0,
+          "title": "El libro contable",
+          "text": "El libro tiene un asiento corregido a mano esta tarde: ayer a la noche no estaba.",
+          "to": "all"
+        },
+        {
+          "id": "p_letra",
+          "atMin": 4,
+          "title": "La letra del asiento",
+          "text": "Las correcciones del libro tienen la letra de quien lleva la contabilidad.",
+          "to": [
+            "lucas"
+          ]
+        },
+        {
+          "id": "p_mensaje",
+          "atMin": 8,
+          "title": "Mensaje de Ramiro",
+          "text": "Ramiro te mandó un mensaje a las 22:20: «Hoy mismo me pagás o hablo con el inspector».",
+          "to": [
+            "gonzalo"
+          ]
+        }
+      ]
+    }
+  ],
+  "ballot": [
+    {
+      "id": "q_ladron",
+      "text": "¿Quién se llevó la recaudación?",
+      "type": "character",
+      "points": 30
+    },
+    {
+      "id": "q_complice",
+      "text": "¿Quién lo ayudó desde adentro?",
+      "type": "character",
+      "points": 25
+    },
+    {
+      "id": "q_metodo",
+      "text": "¿Cómo sacaron el dinero?",
+      "type": "choice",
+      "points": 15,
+      "options": [
+        {
+          "id": "m_carrito",
+          "label": "En el carrito de fichas"
+        },
+        {
+          "id": "m_tunel",
+          "label": "Por un túnel de servicio"
+        },
+        {
+          "id": "m_cerradura",
+          "label": "Forzando la cerradura"
+        }
+      ]
+    },
+    {
+      "id": "q_romance",
+      "text": "¿Quiénes están juntas en secreto?",
+      "type": "characters",
+      "count": 2,
+      "points": 15
+    }
+  ],
+  "answers": {
+    "q_ladron": [
+      "dante"
+    ],
+    "q_complice": [
+      "alma"
+    ],
+    "q_metodo": [
+      "m_carrito"
+    ],
+    "q_romance": [
+      "ofelia",
+      "vera"
+    ]
+  },
+  "reveal": {
+    "title": "La verdad del casino",
+    "text": "Dante y Alma planearon el golpe. Alma retocó el libro contable y le pasó el código; Dante vació la caja mientras Vera cantaba y sacó el dinero en el carrito de fichas. El apagón de la cámara fue casualidad: Ofelia la había desactivado para encontrarse con Vera. Gonzalo y Ramiro ocultaban un trato de crédito, y Rocío solo guardaba una coima, pero ninguno robó nada."
+  }
+}

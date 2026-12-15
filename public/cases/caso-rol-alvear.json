@@ -1,0 +1,579 @@
+{
+  "schemaVersion": "2.0.0",
+  "kind": "free",
+  "id": "rol_testamento_alvear",
+  "meta": {
+    "title": "El testamento de los Alvear",
+    "genre": "asesinato",
+    "tagline": "El patriarca iba a anunciar algo. No llegó a decirlo.",
+    "setting": "La casona de los Alvear, una noche de cena familiar",
+    "intro": "Aurelio Alvear, patriarca de la familia, reunió a todos a cenar para anunciar algo importante. A las 21:30 se retiró a su estudio con su té. A las 22:15 lo encuentran muerto en su sillón. Alguien de la casa lo hizo.",
+    "language": "es",
+    "players": {
+      "min": 7,
+      "max": 10
+    },
+    "durationMin": 40
+  },
+  "characters": [
+    {
+      "id": "hortensia",
+      "name": "Hortensia Alvear",
+      "role": "Viuda de Aurelio",
+      "avatar": {
+        "emoji": "🌹"
+      },
+      "publicBio": "Elegante y fría. Lleva medio siglo al lado de Aurelio.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la esposa de Aurelio desde hace cincuenta años. Conocés todas sus mañas."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Aurelio planeaba vender la empresa familiar a un grupo extranjero y todavía no se lo había dicho a todos."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Discutiste a los gritos con Aurelio esa tarde por la venta y le dijiste cosas que nunca vas a repetir. Nadie lo sabe."
+        }
+      ],
+      "age": 72,
+      "objectives": [
+        {
+          "id": "obj_hortensia_1",
+          "type": "deception",
+          "text": "Que nadie sepa que discutieron esa tarde.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "rodrigo",
+      "name": "Rodrigo Alvear",
+      "role": "Hijo mayor y gerente de la empresa",
+      "avatar": {
+        "emoji": "💼"
+      },
+      "publicBio": "Trabajador, serio y mandón. Maneja el negocio desde hace diez años.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos el hijo mayor y manejás la empresa familiar en la práctica. Siempre esperaste heredarla."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Aurelio te dijo que quería «hablar de algo importante» después de la cena."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Vos lo hiciste. Cuando supiste que Aurelio vendía la empresa, le pagaste a la enfermera para que cambiara su medicación por digitalina."
+        }
+      ],
+      "age": 48,
+      "objectives": [
+        {
+          "id": "obj_rodrigo_1",
+          "type": "deception",
+          "text": "Que nadie te señale como el asesino.",
+          "points": 25,
+          "autoCheck": {
+            "questionId": "q_asesino",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cecilia",
+      "name": "Cecilia Alvear",
+      "role": "Hija artista",
+      "avatar": {
+        "emoji": "🎨"
+      },
+      "publicBio": "Soñadora y desprolija. Vive de su pintura y de la mesada.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la hija del medio. Pintás, exponés poco y vivís de lo que te manda tu padre."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Aurelio te contó que pensaba dejarte el chalet de la costa."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Le pediste a Aurelio, a escondidas, un préstamo grande para tu galería y nunca lo devolviste. Él iba a contarlo esa noche."
+        }
+      ],
+      "age": 45,
+      "objectives": [
+        {
+          "id": "obj_cecilia_1",
+          "type": "deception",
+          "text": "Que nadie sepa del préstamo que le debías a Aurelio.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "benjamin",
+      "name": "Benjamín Alvear",
+      "role": "Hijo menor, médico",
+      "avatar": {
+        "emoji": "🩺"
+      },
+      "publicBio": "Amable, tranquilo, siempre con el maletín.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos el hijo menor y el médico de la familia. Controlás la salud de tu padre."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Notaste que la medicación de tu padre cambió de color estos días, pero no pensaste que fuera grave."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Dejaste la medicina hace dos años y vivís de la mesada de Aurelio. Nunca se lo dijiste a nadie."
+        }
+      ],
+      "age": 41,
+      "objectives": [
+        {
+          "id": "obj_benjamin_1",
+          "type": "discovery",
+          "text": "Descubrir cómo murió tu padre.",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "ines",
+      "name": "Inés Laurent",
+      "role": "Nuera, esposa de Rodrigo",
+      "avatar": {
+        "emoji": "💍"
+      },
+      "publicBio": "Cordial y atenta. Esconde nervios detrás de una sonrisa.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la esposa de Rodrigo. Llegás a las cenas Alvear con una sonrisa y el celular en la mano."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Rodrigo estuvo nervioso toda la tarde y se quedó un rato a solas con la enfermera."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Firmaste papeles de la empresa sin leerlos porque Rodrigo te lo pidió. Ahora te da miedo que te salpiquen."
+        }
+      ],
+      "age": 44,
+      "objectives": [
+        {
+          "id": "obj_ines_1",
+          "type": "deception",
+          "text": "Que nadie te vincule con los papeles de la empresa.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "mateo",
+      "name": "Mateo Alvear",
+      "role": "Nieto",
+      "avatar": {
+        "emoji": "🎧"
+      },
+      "publicBio": "Callado, con auriculares y mirada atenta.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos el nieto mayor, tenés 22 años y estudiás música. Te sentís un invitado en la casa."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Nadie sabe que de noche te escapás al invernadero a fumar."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Desde el invernadero, a las 21:40, viste salir a la enfermera del estudio de tu abuelo con un frasquito. No dijiste nada porque no querías que supieran que fumás."
+        }
+      ],
+      "age": 22,
+      "objectives": [
+        {
+          "id": "obj_mateo_1",
+          "type": "deception",
+          "text": "Que nadie descubra tu escapada al invernadero.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "pura",
+      "name": "Doña Pura",
+      "role": "Cocinera de la casa",
+      "avatar": {
+        "emoji": "🍲"
+      },
+      "publicBio": "Treinta años en la cocina de los Alvear. Sabe todo.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la cocinera de la casa. Hiciste la cena y preparaste el té de Aurelio."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "En la cocina nadie entra sin que vos te enteres."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Te quedás con parte del dinero de las compras para ayudar a tu hija. Nunca te descubrieron."
+        }
+      ],
+      "age": 63,
+      "objectives": [
+        {
+          "id": "obj_pura_1",
+          "type": "deception",
+          "text": "Que nadie descubra lo del dinero de las compras.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "gregorio",
+      "name": "Gregorio Sáenz",
+      "role": "Mayordomo",
+      "avatar": {
+        "emoji": "🔔"
+      },
+      "publicBio": "Impecable y silencioso. Siempre aparece justo a tiempo.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos el mayordomo. Abrís la puerta, servís y ves quién entra y sale."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Conocés la casa de memoria, incluidos los lugares donde no deberías mirar."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Te llevás de a poco los cubiertos de plata para venderlos. Si Aurelio se hubiera enterado, te echaba."
+        }
+      ],
+      "age": 58,
+      "objectives": [
+        {
+          "id": "obj_gregorio_1",
+          "type": "deception",
+          "text": "Que nadie sospeche de vos por los cubiertos.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "olaz",
+      "name": "Dr. Fermín Olaz",
+      "role": "Abogado de la familia",
+      "avatar": {
+        "emoji": "📜"
+      },
+      "publicBio": "Serio y prudente. Guarda los papeles más importantes.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos el abogado de la familia. Aurelio te hizo firmar un testamento nuevo esta semana."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "El testamento nuevo deja la empresa en manos de una fundación. El anterior, que sigue vigente hasta que se firme el nuevo, favorece a Rodrigo."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Ibas a leer el testamento nuevo esa noche. Si Aurelio muere antes de que se firme, rige el anterior. No sabías que podía morir esa noche."
+        }
+      ],
+      "age": 55,
+      "objectives": [
+        {
+          "id": "obj_olaz_1",
+          "type": "social",
+          "text": "Que la última voluntad de Aurelio se cumpla.",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "lorena",
+      "name": "Lorena Quiñones",
+      "role": "Enfermera de Aurelio",
+      "avatar": {
+        "emoji": "💉"
+      },
+      "publicBio": "Dedicada y puntual. Cuida a Aurelio día y noche.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la enfermera de Aurelio desde hace un año. Le das la medicación y controlás sus horarios."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Sabés exactamente qué toma, cuándo y en qué dosis."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Aceptaste USD 50.000 de Rodrigo para cambiar una ampolla de la medicación por otra con digitalina. Ahora te asusta lo que hiciste."
+        }
+      ],
+      "age": 36,
+      "objectives": [
+        {
+          "id": "obj_lorena_1",
+          "type": "deception",
+          "text": "Que nadie te señale como cómplice.",
+          "points": 25,
+          "autoCheck": {
+            "questionId": "q_complice",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "el_pacto",
+      "name": "El pacto",
+      "memberIds": [
+        "rodrigo",
+        "lorena"
+      ],
+      "text": "Ustedes dos hicieron un pacto: Rodrigo le pagó USD 50.000 a Lorena para que cambiara una ampolla de la medicación de Aurelio por una con digitalina. A las 21:45 Lorena pasó por la cocina para limpiar la taza y la tetera. Nadie más sabe del trato."
+    },
+    {
+      "id": "contra_venta",
+      "name": "Contra la venta",
+      "memberIds": [
+        "hortensia",
+        "benjamin"
+      ],
+      "text": "Ustedes dos sabían que Aurelio iba a vender la empresa y se oponían, pero decidieron no pelear en público. Se prometieron hablar con él después de la cena. Ninguno quería que muriera."
+    },
+    {
+      "id": "la_cocina",
+      "name": "Lo que pasó en la cocina",
+      "memberIds": [
+        "pura",
+        "gregorio"
+      ],
+      "text": "A las 21:45 los dos vieron entrar a alguien de uniforme blanco a la cocina. No le vieron la cara, pero llevaba una bandeja y limpió la tetera de Aurelio. Después salió apurada."
+    }
+  ],
+  "stages": [
+    {
+      "id": "cena",
+      "title": "La cena",
+      "briefing": "La familia está reunida. Conversen sobre la relación de cada uno con Aurelio.",
+      "durationMin": 10,
+      "prompts": [
+        "¿Qué esperabas de esta cena?",
+        "¿Con quién habló Aurelio antes de sentarse?"
+      ],
+      "drops": [
+        {
+          "id": "p_cena",
+          "atMin": 0,
+          "title": "La cena de los Alvear",
+          "text": "Esta noche Aurelio iba a anunciar algo importante. Cenaron a las 21:00 y él se retiró a su estudio a las 21:30 con su té de la noche.",
+          "to": "all"
+        },
+        {
+          "id": "p_casa",
+          "atMin": 6,
+          "title": "Quiénes estaban",
+          "text": "En la casa solo estaban los diez de la lista: la familia, el abogado, la enfermera, la cocinera y el mayordomo.",
+          "to": "all"
+        }
+      ]
+    },
+    {
+      "id": "estudio",
+      "title": "El estudio",
+      "briefing": "Encontraron a Aurelio sin vida. Interroguen a los demás.",
+      "durationMin": 15,
+      "prompts": [
+        "¿Dónde estabas a las 21:45?",
+        "¿Quién tenía motivos?",
+        "¿Con quién hablaste antes de que se retirara?"
+      ],
+      "drops": [
+        {
+          "id": "p_muerte",
+          "atMin": 0,
+          "title": "Aurelio está muerto",
+          "text": "A las 22:15 encuentran a Aurelio sin vida en su sillón. Es un paro cardíaco, pero Benjamín tiene dudas sobre las causas.",
+          "to": "all"
+        },
+        {
+          "id": "p_tetera",
+          "atMin": 4,
+          "title": "La tetera",
+          "text": "La tetera y la taza de Aurelio están limpias: alguien las lavó.",
+          "to": "all"
+        },
+        {
+          "id": "p_pastillero",
+          "atMin": 7,
+          "title": "El pastillero",
+          "text": "El pastillero de tu padre tiene una ampolla con la tapa recién abierta y está vacía.",
+          "to": [
+            "benjamin"
+          ]
+        },
+        {
+          "id": "p_mensaje",
+          "atMin": 9,
+          "title": "Un mensaje en el celular",
+          "text": "Encontrás un mensaje de Rodrigo a las 20:50: «Mañana ya no hay venta. Quedate tranquila».",
+          "to": [
+            "ines"
+          ]
+        },
+        {
+          "id": "p_frasco",
+          "atMin": 12,
+          "title": "Lo que viste del invernadero",
+          "text": "A las 21:40 viste a la enfermera salir del estudio de Aurelio con un frasquito en la mano.",
+          "to": [
+            "mateo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testamento",
+      "title": "El testamento",
+      "briefing": "Se abren los papeles. Hay que decidir quién fue.",
+      "durationMin": 15,
+      "prompts": [
+        "¿A quién beneficia que haya muerto esta noche?",
+        "¿Qué secreto de la familia pesó más?"
+      ],
+      "drops": [
+        {
+          "id": "p_testamentos",
+          "atMin": 0,
+          "title": "Dos testamentos",
+          "text": "El Dr. Olaz muestra dos testamentos: el anterior favorece a Rodrigo y el nuevo, sin firmar, deja la empresa a una fundación.",
+          "to": "all"
+        },
+        {
+          "id": "p_libreta",
+          "atMin": 5,
+          "title": "La libreta de la enfermera",
+          "text": "Encontrás una libreta de Lorena con una cifra anotada: 50.000.",
+          "to": [
+            "hortensia"
+          ]
+        },
+        {
+          "id": "p_analisis",
+          "atMin": 10,
+          "title": "El primer análisis",
+          "text": "El análisis preliminar encontró digitalina. No estaba en el té: estaba en la medicación.",
+          "to": "all"
+        }
+      ]
+    }
+  ],
+  "ballot": [
+    {
+      "id": "q_asesino",
+      "text": "¿Quién mató a Aurelio?",
+      "type": "character",
+      "points": 30
+    },
+    {
+      "id": "q_complice",
+      "text": "¿Quién lo ayudó?",
+      "type": "character",
+      "points": 25
+    },
+    {
+      "id": "q_metodo",
+      "text": "¿Cómo lo hicieron?",
+      "type": "choice",
+      "points": 15,
+      "options": [
+        {
+          "id": "m_medicacion",
+          "label": "Cambiando su medicación"
+        },
+        {
+          "id": "m_te",
+          "label": "Envenenando el té"
+        },
+        {
+          "id": "m_sofocacion",
+          "label": "Sofocándolo"
+        }
+      ]
+    },
+    {
+      "id": "q_movil",
+      "text": "¿Por qué lo hicieron?",
+      "type": "choice",
+      "points": 15,
+      "options": [
+        {
+          "id": "mv_venta",
+          "label": "Para evitar la venta de la empresa"
+        },
+        {
+          "id": "mv_venganza",
+          "label": "Por venganza"
+        },
+        {
+          "id": "mv_herencia",
+          "label": "Para cobrar la herencia ya mismo"
+        }
+      ]
+    },
+    {
+      "id": "q_oposicion",
+      "text": "¿Quiénes se oponían en secreto a la venta?",
+      "type": "characters",
+      "count": 2,
+      "points": 15
+    }
+  ],
+  "answers": {
+    "q_asesino": [
+      "rodrigo"
+    ],
+    "q_complice": [
+      "lorena"
+    ],
+    "q_metodo": [
+      "m_medicacion"
+    ],
+    "q_movil": [
+      "mv_venta"
+    ],
+    "q_oposicion": [
+      "hortensia",
+      "benjamin"
+    ]
+  },
+  "reveal": {
+    "title": "Lo que pasó en la casona",
+    "text": "Rodrigo, el hijo mayor, no podía permitir que Aurelio vendiera la empresa. Le pagó USD 50.000 a la enfermera Lorena, que cambió una ampolla de la medicación por otra con digitalina y después pasó por la cocina para limpiar la taza. Hortensia y Benjamín se oponían a la venta, pero nunca pensaron en matarlo. Los demás ocultaban secretos propios."
+  }
+}

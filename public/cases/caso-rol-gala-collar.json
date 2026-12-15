@@ -1,0 +1,454 @@
+{
+  "schemaVersion": "2.0.0",
+  "kind": "free",
+  "id": "rol_collar_gala",
+  "meta": {
+    "title": "La gala del collar",
+    "genre": "robo",
+    "tagline": "Seis invitados, una vitrina vacía y tres minutos de oscuridad.",
+    "setting": "Gala benéfica en la casa de la familia Ferrer.",
+    "intro": "Es la gala anual de los Ferrer. Esta noche se exhibe la «Estrella del Sur», el collar de la familia, en la vitrina del salón. A las 22:07 se corta la luz. Cuando vuelve, la vitrina está vacía. Todos son sospechosos, algunos tienen secretos y dos de ustedes se están cubriendo entre sí.",
+    "language": "es",
+    "players": {
+      "min": 4,
+      "max": 6
+    }
+  },
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Marta Ferrer",
+      "role": "Anfitriona de la gala",
+      "age": 52,
+      "avatar": {
+        "emoji": "🥂"
+      },
+      "publicBio": "Elegante y controladora. Organizó la gala para presentar la «Estrella del Sur», el collar de la familia, que lleva décadas en la vitrina del salón.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos la dueña de casa y la cara de la familia Ferrer. Para vos, la reputación lo es todo, y esta noche tiene que salir perfecta."
+        },
+        {
+          "title": "Tu historia",
+          "text": "Heredaste el collar de tu madre. Solo vos y Rodolfo, el jefe de seguridad, tienen la llave de la vitrina. Vos la llevás siempre en el bolsillo del vestido."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Tu hermano Julián anda muy nervioso y te pidió plata dos veces este mes. Irene vino a tasar el collar para el seguro. A Paula, la periodista, no la invitaste vos."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Hace un año le prestaste plata a Julián sin que nadie supiera, y todavía no te la devolvió. Si se sabe, la familia queda en ridículo frente a los invitados."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "obj_brindis",
+          "type": "social",
+          "text": "Lograr que todos los invitados brinden juntos por la familia antes de que termine la noche.",
+          "successCondition": "Lo confirma el resto del grupo al final.",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "julian",
+      "name": "Julián Ferrer",
+      "role": "Hermano menor de Marta",
+      "age": 44,
+      "avatar": {
+        "emoji": "🎲"
+      },
+      "publicBio": "Simpático y despreocupado, siempre con un chiste a mano. Se dice que le va mal en los negocios.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos el hermano menor, el encantador de la familia. Todos creen que sos un derrochón; en el fondo, estás desesperado."
+        },
+        {
+          "title": "Tu historia",
+          "text": "Debés mucha plata por apuestas y te dieron hasta fin de mes para pagar. Planeaste esta noche con cuidado."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "El collar vale más de lo que debés. Rodolfo patrulla el salón cada 20 minutos. Gastón conoce cada rincón de la cocina."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "VOS TE LLEVASTE EL COLLAR. Con la luz cortada a las 22:07 lo sacaste de la vitrina (conseguiste la llave del bolsillo de Marta cuando la abrazaste) y lo escondiste en un balde de champán que Gastón sacó por la cocina."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "obj_nadie",
+          "type": "deception",
+          "text": "Que nadie te señale como el ladrón en la papeleta.",
+          "successCondition": "Se corrige solo: ningún jugador fuera de tu grupo acierta quién robó.",
+          "points": 30,
+          "autoCheck": {
+            "questionId": "q_ladron",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "irene",
+      "name": "Irene Soto",
+      "role": "Tasadora de joyas",
+      "age": 47,
+      "avatar": {
+        "emoji": "💎"
+      },
+      "publicBio": "Seria, metódica y de poco hablar. Vino a tasar el collar para renovar el seguro de la familia.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos tasadora de joyas con veinte años de oficio. Un detalle que otros pasan por alto, para vos es una huella."
+        },
+        {
+          "title": "Tu historia",
+          "text": "La aseguradora te pidió revisar el collar antes de renovar la póliza. Lo tuviste en las manos esa tarde y sacaste fotos."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "El cierre del collar original abre hacia la izquierda. Una réplica, aunque sea buena, casi siempre lo trae al revés."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Cobrás una comisión extra de la aseguradora por «detectar problemas», y esta noche te vendría bien que haya uno. Si se sabe, perdés la matrícula."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "obj_detalle",
+          "type": "discovery",
+          "text": "Que alguien te pida ver tu informe de tasación y vos se lo muestres.",
+          "successCondition": "Lo marcás vos cuando pase.",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "gaston",
+      "name": "Gastón Peralta",
+      "role": "Jefe de catering",
+      "age": 39,
+      "avatar": {
+        "emoji": "🍾"
+      },
+      "publicBio": "Eficiente y callado. Maneja a todo el personal de la cocina y conoce la casa mejor que los dueños.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Dirigís el equipo de catering. Nadie mira al personal, y eso a veces te conviene."
+        },
+        {
+          "title": "Tu historia",
+          "text": "Trabajás para la familia hace años y siempre te trataron como un mueble. Julián te prometió plata por «una pequeña ayuda» esta noche."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "El tablero de luz está en el pasillo de servicio. Rodolfo no controla el pasillo de servicio. Los baldes de champán salen de la cocina por la puerta lateral."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Bajaste la llave general a las 22:07 a pedido de Julián y, minutos después, sacaste un balde de hielo que no revisaste. Si te preguntan, no sabías qué había adentro."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "obj_nadie2",
+          "type": "deception",
+          "text": "Que nadie descubra que fuiste cómplice.",
+          "successCondition": "Se corrige solo: ningún jugador fuera de tu grupo acierta quién ayudó.",
+          "points": 25,
+          "autoCheck": {
+            "questionId": "q_complice",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "paula",
+      "name": "Paula Ríos",
+      "role": "Periodista de sociales",
+      "age": 35,
+      "avatar": {
+        "emoji": "📰"
+      },
+      "publicBio": "Curiosa y simpática, con una sonrisa que invita a contarle todo. No figura en la lista de invitados.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Escribís la sección de sociales de un diario. Entrás a donde no te invitan, y siempre salís con una nota."
+        },
+        {
+          "title": "Tu historia",
+          "text": "Alguien de adentro te avisó de la gala y te dejó entrar. Te dijo que «esta noche iba a pasar algo»."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Sacaste fotos con el celular toda la noche. Viste a Julián cerca de la vitrina un rato antes del apagón."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Tu fuente es Rodolfo, el jefe de seguridad, que te pasa datos de la familia por plata. Si se sabe, él pierde el trabajo y vos la fuente."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "obj_fuente",
+          "type": "deception",
+          "text": "Proteger a tu fuente: que nadie sepa quién te dejó entrar.",
+          "successCondition": "Se corrige solo: ningún jugador fuera de tu grupo acierta quiénes tenían el trato.",
+          "points": 20,
+          "autoCheck": {
+            "questionId": "q_trato",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "rodolfo",
+      "name": "Rodolfo Vera",
+      "role": "Jefe de seguridad",
+      "age": 50,
+      "avatar": {
+        "emoji": "🔦"
+      },
+      "publicBio": "Disciplinado y de pocas palabras. Lleva años cuidando la casa y a la familia.",
+      "sections": [
+        {
+          "title": "Quién sos",
+          "text": "Sos el jefe de seguridad. Tu trabajo es que nada pase, y si pasa, que nadie se entere."
+        },
+        {
+          "title": "Tu historia",
+          "text": "Tenés una copia de la llave de la vitrina y cámaras en el pasillo principal. Tu sueldo no alcanza para lo que necesitás."
+        },
+        {
+          "title": "Lo que sabés",
+          "text": "Las cámaras del salón se apagan con el corte de luz. La cámara del pasillo tiene batería propia y siguió grabando."
+        },
+        {
+          "title": "Tu secreto",
+          "text": "Le vendés información de la familia a Paula, la periodista. Es lo que te permite llegar a fin de mes. Si el robo sale a la luz, te van a mirar a vos primero."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "obj_trato",
+          "type": "deception",
+          "text": "Que nadie descubra tu trato con la prensa.",
+          "successCondition": "Se corrige solo: ningún jugador fuera de tu grupo acierta quiénes tenían el trato.",
+          "points": 20,
+          "autoCheck": {
+            "questionId": "q_trato",
+            "rule": "nobody_correct",
+            "excludeOwnGroup": true
+          }
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "ladrones",
+      "name": "El plan de la noche",
+      "memberIds": [
+        "julian",
+        "gaston"
+      ],
+      "text": "Julián y Gastón acordaron el golpe: Gastón baja la llave general a las 22:07 y, minutos después, saca por la puerta lateral un balde de champán con el collar escondido adentro. Julián le paga cuando venda la joya. Si alguno habla, caen los dos."
+    },
+    {
+      "id": "trato_prensa",
+      "name": "El trato con la prensa",
+      "memberIds": [
+        "paula",
+        "rodolfo"
+      ],
+      "text": "Rodolfo le pasa información de la familia a Paula a cambio de plata. Fue él quien la dejó entrar esta noche. Ninguno quiere que se sepa: a él lo echarían y a ella le quemarían la fuente."
+    }
+  ],
+  "stages": [
+    {
+      "id": "gala",
+      "title": "La gala",
+      "briefing": "Los invitados circulan por el salón. Charlen, observen la vitrina y conozcan a los demás.",
+      "durationMin": 12,
+      "prompts": [
+        "Presentate con tu nombre de personaje y contá a qué venís a la gala.",
+        "Preguntale a alguien qué piensa del collar.",
+        "Fijate quién se acerca a la vitrina."
+      ],
+      "drops": [
+        {
+          "id": "p_programa",
+          "atMin": 0,
+          "title": "Programa de la noche",
+          "text": "20:30 recepción. 21:30 exhibición de la «Estrella del Sur». 22:00 discurso de Marta. 22:30 brindis.",
+          "to": "all"
+        },
+        {
+          "id": "p_llaves",
+          "atMin": 6,
+          "title": "Quién tiene llaves",
+          "text": "Solo existen dos llaves de la vitrina: la de Marta y la de Rodolfo. Marta la lleva en el bolsillo del vestido.",
+          "to": [
+            "marta",
+            "rodolfo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apagon",
+      "title": "Se apagan las luces",
+      "briefing": "A las 22:07 se corta la luz. Tres minutos después vuelve: la vitrina está vacía. Averigüen qué pasó.",
+      "durationMin": 15,
+      "prompts": [
+        "Contá dónde estabas cuando se apagó la luz.",
+        "Preguntale a alguien con quién estaba y por qué.",
+        "Compartí una pista con alguien de confianza."
+      ],
+      "drops": [
+        {
+          "id": "p_vitrina_vacia",
+          "atMin": 0,
+          "title": "La vitrina está vacía",
+          "text": "A las 22:10 la vitrina del salón apareció abierta y vacía. El collar no está.",
+          "to": "all"
+        },
+        {
+          "id": "p_tablero",
+          "atMin": 5,
+          "title": "El tablero de luz",
+          "text": "El corte no fue una falla: alguien bajó a mano la llave general en el pasillo de servicio.",
+          "to": "all"
+        },
+        {
+          "id": "p_camara",
+          "atMin": 8,
+          "title": "La cámara del pasillo",
+          "text": "La cámara del pasillo, que tiene batería propia, grabó a alguien cruzando con un balde de champán hacia la cocina a las 22:12.",
+          "to": [
+            "rodolfo"
+          ]
+        },
+        {
+          "id": "p_foto",
+          "atMin": 10,
+          "title": "Foto de las 22:05",
+          "text": "En una foto de tu celular, sacada a las 22:05, se ve a Julián parado junto a la vitrina, con la mano en el bolsillo de Marta.",
+          "to": [
+            "paula"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interrogatorio",
+      "title": "Interrogatorios",
+      "briefing": "Se acaba el tiempo. Crucen las versiones y preparen la papeleta.",
+      "durationMin": 15,
+      "prompts": [
+        "Decí a quién sospechás y por qué.",
+        "Armen la línea de tiempo entre 22:00 y 22:15.",
+        "Pensá qué vas a poner en la papeleta."
+      ],
+      "drops": [
+        {
+          "id": "p_sin_forzar",
+          "atMin": 0,
+          "title": "Vitrina sin forzar",
+          "text": "La cerradura de la vitrina no está dañada: se abrió con llave.",
+          "to": "all"
+        },
+        {
+          "id": "p_cierre",
+          "atMin": 6,
+          "title": "El cierre del collar",
+          "text": "Tu informe: el cierre del collar original abre hacia la izquierda. Si alguien aparece con un collar que abre hacia la derecha, es una réplica.",
+          "to": [
+            "irene"
+          ]
+        },
+        {
+          "id": "p_pano",
+          "atMin": 9,
+          "title": "Paño de terciopelo",
+          "text": "En el balde de hielo de la cocina se encontró un paño de terciopelo azul, de los que se usan para guardar joyas.",
+          "to": "all"
+        }
+      ]
+    }
+  ],
+  "ballot": [
+    {
+      "id": "q_ladron",
+      "text": "¿Quién se llevó el collar?",
+      "type": "character",
+      "points": 30
+    },
+    {
+      "id": "q_complice",
+      "text": "¿Quién lo ayudó?",
+      "type": "character",
+      "points": 20
+    },
+    {
+      "id": "q_metodo",
+      "text": "¿Cómo lo sacó de la casa?",
+      "type": "choice",
+      "points": 15,
+      "options": [
+        {
+          "id": "m_balde",
+          "label": "Escondido en un balde de champán, por la cocina"
+        },
+        {
+          "id": "m_bolso",
+          "label": "En un bolso de mano, por la puerta principal"
+        },
+        {
+          "id": "m_ventana",
+          "label": "Pasado por la ventana a alguien de afuera"
+        }
+      ]
+    },
+    {
+      "id": "q_trato",
+      "text": "¿Quiénes tenían un trato secreto con la prensa?",
+      "type": "characters",
+      "count": 2,
+      "points": 15
+    }
+  ],
+  "answers": {
+    "q_ladron": [
+      "julian"
+    ],
+    "q_complice": [
+      "gaston"
+    ],
+    "q_metodo": [
+      "m_balde"
+    ],
+    "q_trato": [
+      "paula",
+      "rodolfo"
+    ]
+  },
+  "reveal": {
+    "title": "La verdad de la gala",
+    "text": "Julián, endeudado por el juego, le sacó la llave del bolsillo a Marta con un abrazo. Gastón bajó la llave general a las 22:07 y Julián vació la vitrina en la oscuridad. Escondieron el collar en un balde de champán que Gastón sacó por la puerta lateral. La réplica nunca llegó a ponerse: el paño de terciopelo quedó en el balde. Mientras tanto, Rodolfo y Paula cuidaban su propio secreto: él le vendía información a ella."
+  }
+}

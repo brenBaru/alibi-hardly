@@ -49,8 +49,8 @@ export function CrearSala({ onBack, onBuild, initialCaseId }: { onBack: () => vo
     }
   }
 
-  const selectedIsRol = customs.find((c) => c.entry.id === caseId)?.data.kind === 'free'
   const allCases: CaseManifestEntry[] = [...(cases ?? []), ...customs.map((c) => c.entry)]
+  const selectedIsRol = customs.find((c) => c.entry.id === caseId)?.data.kind === 'free' || !!allCases.find((c) => c.id === caseId)?.rol
 
   const onFile = async (file: File | undefined) => {
     if (!file) return
@@ -138,6 +138,9 @@ export function CrearSala({ onBack, onBuild, initialCaseId }: { onBack: () => vo
                       {own && cap < own.data.meta.players.max && ` · ${ES.create.modeALimit.replace('{n}', String(cap))}`}
                     </p>
                   </button>
+                  {!own && c.rol && (
+                    <span className="absolute top-3 right-3 font-mono text-[10px] uppercase bg-evidencia text-papel rounded px-1.5 py-0.5">🎭 {ES.rol.genreLabel}</span>
+                  )}
                   {own && (
                     <>
                       <span className="absolute top-3 right-3 font-mono text-[10px] uppercase bg-evidencia text-papel rounded px-1.5 py-0.5">{own.data.kind === 'free' ? `🎭 ${ES.rol.genreLabel}` : ES.create.ownCase}</span>

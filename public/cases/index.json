@@ -6,5 +6,41 @@
     "tagline": "Una torta de tres pisos, ocho invitados y una porción con demasiado maní.",
     "players": "6 a 8",
     "durationMin": 60
+  },
+  {
+    "id": "rol_gala_collar",
+    "file": "caso-rol-gala-collar.json",
+    "title": "La gala del collar",
+    "tagline": "Una vitrina vacía, tres sospechosos y un trato que nadie quiere admitir.",
+    "players": "4 a 6",
+    "durationMin": 42,
+    "rol": true
+  },
+  {
+    "id": "rol_noche_casino",
+    "file": "caso-rol-casino.json",
+    "title": "Noche de casino",
+    "tagline": "Una caja fuerte vacía, un show y diez minutos sin cámaras.",
+    "players": "6 a 8",
+    "durationMin": 34,
+    "rol": true
+  },
+  {
+    "id": "rol_reencuentro_egresados",
+    "file": "caso-rol-egresados.json",
+    "title": "Reencuentro de egresados",
+    "tagline": "Veinte años después, una cápsula del tiempo y una carta que no está.",
+    "players": "8 a 12",
+    "durationMin": 34,
+    "rol": true
+  },
+  {
+    "id": "rol_testamento_alvear",
+    "file": "caso-rol-alvear.json",
+    "title": "El testamento de los Alvear",
+    "tagline": "El patriarca iba a anunciar algo. No llegó a decirlo.",
+    "players": "7 a 10",
+    "durationMin": 40,
+    "rol": true
   }
 ]
