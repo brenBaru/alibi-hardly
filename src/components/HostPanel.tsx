@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { QRCodeSVG } from 'qrcode.react'
 import { Btn, Label, Sheet } from './ui'
 import { RoundTimer } from './RoundTimer'
+import { StageMinutes } from './StageMinutes'
 import { publicBundle } from '../core/antispoiler'
 import type { MysteryCase } from '../core/caseTypes'
 import { roundNumberOf, sortedStages } from '../core/gameLogic'
@@ -24,8 +25,10 @@ export function Proyector({ session, caseData, onClose }: { session: Session; ca
 
   const link = `${window.location.origin}${window.location.pathname}?sala=${session.roomCode}`
   const n = roundNumberOf(session.phase)
+  const free = caseData.kind === 'free' ? caseData.free : undefined
+  const freeStage = free && session.phase === 'play' ? free.stages[session.stageIndex] : undefined
   const round = caseData.rounds.find((r) => r.number === n)
-  const stage = session.phase === 'investigation' ? sortedStages(caseData)[session.stageIndex] : undefined
+  const stage = freeStage ?? (session.phase === 'investigation' ? sortedStages(caseData)[session.stageIndex] : undefined)
   const pub = useMemo(() => publicBundle(caseData, session), [caseData, session])
   const inLobby = session.phase === 'lobby'
 
@@ -63,9 +66,9 @@ export function Proyector({ session, caseData, onClose }: { session: Session; ca
         <div className="mt-8 max-w-4xl mx-auto space-y-8">
           <div className="text-center space-y-4">
             <h1 className="font-editorial text-4xl md:text-6xl font-extrabold leading-tight">
-              {n > 0 ? sectionTitle(n as 1 | 2 | 3) : stage?.title ?? ''}
+              {n > 0 && !free ? sectionTitle(n as 1 | 2 | 3) : stage?.title ?? (session.phase === 'verdict' ? ES.rol.ballotTitle : '')}
             </h1>
-            {n > 0 && (
+            {(n > 0 || !!freeStage) && (
               <div>
                 <RoundTimer endsAt={session.roundEndsAt} pausedLeftMs={session.pausedLeftMs} big />
               </div>
@@ -73,9 +76,9 @@ export function Proyector({ session, caseData, onClose }: { session: Session; ca
             {stage?.briefing && <p className="text-xl md:text-2xl leading-snug text-tinta/85">{stage.briefing}</p>}
           </div>
 
-          {round && (
+          {(round ?? freeStage) && (
             <ul className="space-y-3 text-xl md:text-2xl">
-              {round.prompts.map((p, i) => (
+              {(round?.prompts ?? freeStage?.prompts ?? []).map((p, i) => (
                 <li key={i} className="flex gap-3">
                   <span className="text-sello font-bold">▸</span>
                   <span>{p}</span>
@@ -162,6 +165,8 @@ export function HostPanel({ session }: { session: Session }) {
               <p className="text-sm text-tinta/70">{ES.host.noTimer}</p>
             )}
           </section>
+
+          {caseData.kind === 'free' && <StageMinutes session={session} caseData={caseData} />}
 
           <section>
             <Label>{ES.host.projector}</Label>

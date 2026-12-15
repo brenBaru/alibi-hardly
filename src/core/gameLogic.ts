@@ -41,7 +41,7 @@ export function assignCharacters(
     }
   }
 
-  if (!taken.has(culpritId) && players.length > 0) {
+  if (culpritId && !taken.has(culpritId) && players.length > 0) {
     const free = players.filter((p) => result[p.id] === undefined)
     const pool = free.length > 0 ? free : players
     const target = pool[Math.floor(Math.random() * pool.length)]
@@ -96,6 +96,16 @@ function stagesVisible(c: MysteryCase, s: Session): Stage[] {
 }
 
 export function visibleClues(c: MysteryCase, s: Session, viewer: Player | undefined): Clue[] {
+  if (c.kind === 'free') {
+    const released = new Set(s.releasedClueIds ?? [])
+    return c.clues.filter((cl) => {
+      if (!released.has(cl.id)) return false
+      const priv = cl.unlock.privateTo ?? []
+      if (priv.length === 0) return true
+      if (s.sharedClueIds.includes(cl.id)) return true
+      return !!viewer?.characterId && priv.includes(viewer.characterId)
+    })
+  }
   if (s.mode === 'B') {
     const ids = new Set(stagesVisible(c, s).flatMap((st) => st.clueIds))
     return c.clues.filter((cl) => ids.has(cl.id))

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
+import { StageMinutes } from '../components/StageMinutes'
+import { matchByRealName } from '../core/freeCase'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, Label, Page } from '../components/ui'
 import type { MysteryCase } from '../core/caseTypes'
@@ -25,12 +27,14 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
   const [manual, setManual] = useState(false)
   const [choices, setChoices] = useState<Record<string, string>>({})
 
+  const isRol = caseData.kind === 'free'
+  const auto = isRol ? matchByRealName(session.players, caseData.characters) : {}
   const { min } = caseData.meta.players
   const max = playerCap(caseData, session.mode)
   const count = session.players.length
   const link = `${window.location.origin}${window.location.pathname}?sala=${session.roomCode}`
   const takenByOthers = (playerId: string) =>
-    Object.entries(choices)
+    Object.entries({ ...auto, ...choices })
       .filter(([pid, cid]) => pid !== playerId && cid)
       .map(([, cid]) => cid)
 
@@ -92,10 +96,13 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
                   {p.nick}
                   {p.id === viewer.id && <span className="font-mono text-[10px] text-tinta/60 ml-2 uppercase">({ES.lobby.you})</span>}
                   {p.isHost && <span className="font-mono text-[10px] text-evidencia ml-2 uppercase">{ES.lobby.host}</span>}
+                  {isHost && isRol && (choices[p.id] ?? auto[p.id]) && (
+                    <span className="block font-mono text-[10px] text-tinta/60">→ {caseData.characters.find((c) => c.id === (choices[p.id] ?? auto[p.id]))?.name}</span>
+                  )}
                 </span>
                 {isHost && session.mode === 'A' && manual && (
                   <select
-                    value={choices[p.id] ?? ''}
+                    value={choices[p.id] ?? auto[p.id] ?? ''}
                     onChange={(e) => setChoices({ ...choices, [p.id]: e.target.value })}
                     className="field field-sm max-w-[10rem] text-xs"
                   >
@@ -142,6 +149,8 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
 
         <div className="space-y-6">
 
+        {isHost && isRol && <StageMinutes session={session} caseData={caseData} />}
+
         {isHost && session.mode === 'A' && (
           <div>
             <Label>{ES.lobby.assignment}</Label>
@@ -154,6 +163,7 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
               </Btn>
             </div>
             {count < caseData.characters.length && <p className="text-xs text-tinta/65 mt-2">{ES.lobby.fewPlayers}</p>}
+            {isRol && Object.keys(auto).length > 0 && <p className="text-xs text-tinta/65 mt-2">{ES.rol.autoAssigned}</p>}
             {manual && (
               <p className="text-xs text-tinta/65 mt-2">
                 {ES.lobby.assignedCount.replace('{n}', String(Object.values(choices).filter(Boolean).length)).replace('{t}', String(count))}
@@ -182,7 +192,7 @@ export function Lobby({ session, caseData }: { session: Session; caseData: Myste
         ) : (
           <Card className="bg-resaltador/40 border-2 border-tinta space-y-1">
             <p className="font-semibold">{ES.lobby.guestWaiting}</p>
-            <p className="text-xs text-tinta/75">{session.mode === 'A' ? ES.lobby.guestInfoA : ES.lobby.guestInfoB}</p>
+            <p className="text-xs text-tinta/75">{isRol ? ES.rol.typeHelp : session.mode === 'A' ? ES.lobby.guestInfoA : ES.lobby.guestInfoB}</p>
           </Card>
         )}
         </div>

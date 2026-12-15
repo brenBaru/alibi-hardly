@@ -1,0 +1,44 @@
+FORMATO «JUEGO DE ROL» (guía para quien arma el caso, o para pasársela a una IA)
+
+Un caso es UN archivo .json. Sirve para cualquier tipo de juego de rol: un robo, un asesinato, una herencia, una fiesta con secretos… La app no exige un crimen: lo que se pregunta al final lo definís vos.
+
+Para ver uno completo, descargá «caso-rol-ejemplo.json» (6 jugadores, un robo con dos alianzas secretas).
+
+SECCIONES
+- schemaVersion: "2.0.0"      kind: "free" (obligatorio)      id: único, minúsculas y guion bajo (ej. el_legado)
+- meta: title, intro (lectura de apertura que ve todo el mundo), players {min,max}. Opcionales: genre (robo, asesinato, fiesta…), tagline, setting.
+- characters: uno por jugador. Cada uno lleva:
+    id, name, role, publicBio (lo que TODOS saben de él/ella)
+    realName (opcional): el nombre real de quien lo juega. Si esa persona entra a la sala con ese nombre, la app le asigna su personaje sola.
+    avatar (opcional): {"emoji":"🎭"} o {"image":"https://…"} (una dirección corta; evitá imágenes pegadas dentro del archivo, lo vuelven pesado)
+    sections: la ficha PRIVADA, una lista de {title, text}. Ej.: «Quién sos», «Tu historia», «Lo que sabés», «Tu secreto». Las que tengan «secreto» en el título se muestran tapadas hasta tocarlas.
+    objectives: objetivos personales {id, type, text, successCondition, points}. Se tildan a mano, salvo los que llevan autoCheck.
+- groups: grupos secretos (aliados). {id, name, memberIds, text}. TODOS los integrantes ven exactamente el mismo texto y la lista de quiénes son; nadie más lo ve. Así los aliados nunca quedan con información distinta.
+- stages: las etapas de la partida, en orden. Cada una: id, title, briefing (lo que se anuncia), durationMin (minutos; el anfitrión los puede cambiar), prompts (ideas para conversar) y drops.
+- drops (dentro de cada etapa): pistas con horario. {id, atMin, title, text, to}
+    atMin: minuto de la etapa en que se destapa (0 = al empezar).
+    to: "all" (la ven todos) o una lista de ids de personajes (solo ellos la reciben).
+- ballot: la papeleta final. Lista de preguntas {id, text, type, points}:
+    type "character": se elige UN personaje.
+    type "characters": se eligen varios; hace falta "count" (cuántos).
+    type "choice": se elige una opción de "options" [{id,label}].
+- answers: las respuestas correctas, por id de pregunta. Ej.: {"q_ladron":["julian"],"q_aliados":["paula","rodolfo"],"q_metodo":["m_balde"]}
+- reveal: {title, text}: la explicación final que se muestra al revelar.
+
+OBJETIVOS QUE SE CORRIGEN SOLOS (autoCheck)
+En un objetivo: "autoCheck": {"questionId":"q_ladron","rule":"nobody_correct","excludeOwnGroup":true}
+- rule "nobody_correct": se cumple si NINGÚN otro jugador acertó esa pregunta (por ejemplo, «que nadie descubra que fui yo»).
+- rule "anyone_correct": se cumple si AL MENOS UN otro jugador la acertó.
+- excludeOwnGroup: true = no cuentan los jugadores de tu mismo grupo secreto.
+
+PUNTAJE
+Cada pregunta da sus puntos si se acierta completa. En «characters» hay crédito parcial (aciertos menos errores). Cada objetivo cumplido suma sus points.
+
+CÓMO ADAPTARLO A CADA TIPO DE JUEGO
+- Robo: preguntas «¿quién lo robó?», «¿quién lo ayudó?», «¿cómo lo hizo?».
+- Asesinato: «¿quién fue?», «¿con qué?», «¿por qué?», «¿cuál es la prueba clave?» (como preguntas "choice"/"character").
+- Secretos y alianzas: «¿quiénes son los aliados de X?» (type "characters", count 2).
+- Combinado: mezclá las preguntas que quieras. No hay un máximo.
+
+REGLAS QUE REVISA LA APP (te marca los errores al cargar el archivo)
+Ids únicos y en minúsculas; todo personaje, grupo, etapa y pregunta con sus campos; cada pregunta con su respuesta; las respuestas tienen que existir; los grupos tienen 2 o más integrantes que sean personajes; cada jugador necesita su propio personaje (players.min ≤ cantidad de personajes). Hasta 30 jugadores.

@@ -7,9 +7,12 @@ import { CrearSala } from './screens/CrearSala'
 import { Dossier } from './screens/Dossier'
 import { Home } from './screens/Home'
 import { Lobby } from './screens/Lobby'
+import { Partida } from './screens/Partida'
 import { Revelacion } from './screens/Revelacion'
+import { RevelacionRol } from './screens/RevelacionRol'
 import { Tablero } from './screens/Tablero'
 import { Veredicto } from './screens/Veredicto'
+import { VeredictoRol } from './screens/VeredictoRol'
 import { useGame } from './state/useGame'
 
 function NoticeBar() {
@@ -114,10 +117,12 @@ function Game() {
       return <Dossier key={session.phase} session={session} caseData={caseData} />
     case 'investigation':
       return <Tablero session={session} caseData={caseData} />
+    case 'play':
+      return <Partida key={session.stageIndex} session={session} caseData={caseData} />
     case 'verdict':
-      return <Veredicto session={session} caseData={caseData} />
+      return caseData.kind === 'free' ? <VeredictoRol session={session} caseData={caseData} /> : <Veredicto session={session} caseData={caseData} />
     case 'reveal':
-      return <Revelacion session={session} caseData={caseData} />
+      return caseData.kind === 'free' ? <RevelacionRol session={session} caseData={caseData} /> : <Revelacion session={session} caseData={caseData} />
   }
 }
 

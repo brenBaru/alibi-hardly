@@ -1,0 +1,36 @@
+CONVERTIR MI JUEGO DE ROL YA ARMADO AL FORMATO DE LA APP
+
+Para cuando ya tenés personajes con su transfondo, rol, secretos y objetivos (por ejemplo, fichas en PDF o en un documento) y las pistas que ibas soltando a mano.
+
+CÓMO USAR ESTE TEXTO
+1. Abrí un chat con la IA que prefieras (Claude, ChatGPT…).
+2. Adjuntale «caso-rol-ejemplo.json» y «rol-formato.txt» (los descargás desde la app), y tus fichas y guion.
+3. Pegá el texto de abajo y, al final, tu material (o decí que está adjunto).
+4. Guardá la respuesta como «mi-juego.json» (solo el JSON).
+5. En la app: Crear partida → Cargar un caso propio. Si marca errores, copialos, pegalos en el mismo chat y pedí: «corregí estos errores y devolvé el JSON completo».
+6. Leé la «nota de cambios» antes de jugar.
+
+---
+
+Tengo un juego de rol ya armado y quiero pasarlo al formato de la app «Alibi? Hardly». Devolveme UN ÚNICO archivo JSON con exactamente el formato del ejemplo adjunto «caso-rol-ejemplo.json», respetando la guía «rol-formato.txt». Español rioplatense (voseo).
+
+REGLA DE ORO: no cambies mi historia. Conservá nombres, roles, vínculos, tono y datos de cada personaje. Si algo falta, completalo con lo mínimo necesario y avisame.
+
+Cómo se corresponde mi material con el formato:
+- Cada personaje mío = un elemento de «characters» (uno por participante).
+- Nombre ficticio → name. Cargo o rol → role. Lo que todos saben de él/ella → publicBio.
+- Nombre real de quien lo juega → realName (así la app le asigna su personaje sola al entrar).
+- Cada bloque de su ficha (quién es, historia, lo que sabe, secreto) → «sections», respetando mis títulos.
+- Su objetivo personal → «objectives». Si el objetivo se puede comprobar con la papeleta final, agregale «autoCheck».
+- Cuando dos personajes son aliados o comparten información → un «group» con un único texto común, para que los dos tengan exactamente lo mismo.
+- Las pistas que se soltaban cada tanto → «drops» dentro de la etapa que corresponda, con su «atMin» y su «to» (todos o algunos personajes).
+- Las preguntas de mi papeleta final → «ballot» + «answers». Si mi juego no tenía papeleta, proponé una con la solución que ya tengo.
+- La explicación final → «reveal».
+- Mi cantidad de jugadores: [10]. Mis etapas y duraciones: [las que usé, o proponé las que veas].
+
+Mi material:
+[PEGÁ ACÁ TUS PERSONAJES Y LA HISTORIA, O ADJUNTALOS]
+
+Devolveme DOS cosas separadas:
+1. El JSON, solo el JSON, dentro de un bloque de código.
+2. Una «nota de cambios» corta (fuera del bloque): qué completaste o inventaste respecto de mi material, para que yo lo revise.

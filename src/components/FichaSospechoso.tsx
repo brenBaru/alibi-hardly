@@ -7,7 +7,11 @@ import { MarkChips } from './MarkChips'
 export function Foto({ character, size = 64 }: { character: Character; size?: number }) {
   return (
     <div className="foto" style={{ width: size, height: size + 8 }}>
-      <span style={{ background: `${character.avatar.color}55`, fontSize: size * 0.5 }}>{character.avatar.emoji}</span>
+      {character.avatar.image ? (
+        <img src={character.avatar.image} alt={character.name} className="w-full h-full object-cover" />
+      ) : (
+        <span style={{ background: `${character.avatar.color}55`, fontSize: size * 0.5 }}>{character.avatar.emoji}</span>
+      )}
     </div>
   )
 }

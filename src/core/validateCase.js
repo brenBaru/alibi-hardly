@@ -42,6 +42,7 @@ export function validateCase(c) {
   if (!isObj(c)) {
     return { errors: ['El archivo no contiene un caso (se esperaba un objeto JSON).'], warnings, summary: null }
   }
+  if (c.kind === 'free') return validateFreeCase(c)
 
   // ---------- 1. Estructura ----------
   const top = ['id', 'meta', 'locations', 'characters', 'clues', 'documents', 'rounds', 'board', 'solution']
@@ -322,4 +323,183 @@ export function validateCase(c) {
 
 function fmt(minutes) {
   return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
+}
+
+
+// ---------------------------------------------------------------------------
+// «Partida libre»: formato flexible (robos, secretos, alianzas, fiestas de rol…)
+// ---------------------------------------------------------------------------
+const Q_TYPES = ['character', 'characters', 'choice']
+
+export function validateFreeCase(c) {
+  const errors = []
+  const warnings = []
+  const bad = (m) => errors.push(m)
+  const warn = (m) => warnings.push(m)
+  const need = (cond, m) => {
+    if (!cond) bad(m)
+    return !!cond
+  }
+
+  // Un caso libre ya normalizado por la app (trae su bloque «free»): solo se revisa lo básico.
+  if (c.free) {
+    const f = c.free
+    need(isObj(f) && Array.isArray(f.stages) && Array.isArray(f.ballot), 'El caso libre está dañado (falta «free»).')
+    need(Array.isArray(c.characters), 'El caso libre está dañado (faltan personajes).')
+    if (errors.length) return { errors, warnings, summary: null }
+    return { errors, warnings, summary: freeSummary(c, c.characters, f.stages, f.stages.flatMap((st) => st.drops)) }
+  }
+
+  need(isStr(c.id) && ID.test(c.id), 'El caso necesita un «id» en minúsculas, números y guion bajo (ej. mi_caso).')
+  const m = c.meta
+  if (need(isObj(m), '«meta» tiene que ser un objeto.')) {
+    for (const k of ['title', 'intro']) need(isStr(m[k]), `meta.${k} es obligatorio (texto).`)
+    if (m.tagline !== undefined) need(typeof m.tagline === 'string', 'meta.tagline tiene que ser texto.')
+    if (m.genre !== undefined) need(typeof m.genre === 'string', 'meta.genre tiene que ser texto (ej. robo, asesinato, fiesta).')
+    if (need(isObj(m.players), 'meta.players tiene que tener min y max.')) {
+      const { min: pmin, max: pmax } = m.players
+      if (need(Number.isInteger(pmin) && Number.isInteger(pmax) && pmin >= 2, 'meta.players.min y max tienen que ser enteros (mínimo 2).')) {
+        need(pmin <= pmax, 'meta.players.min no puede ser mayor que max.')
+        need(pmax <= ABSOLUTE_MAX_PLAYERS, `meta.players.max no puede superar ${ABSOLUTE_MAX_PLAYERS} jugadores.`)
+      }
+    }
+  }
+  if (errors.length) return { errors, warnings, summary: null }
+
+  // personajes
+  const chars = arr(c.characters)
+  need(chars.length >= 2, 'Hacen falta al menos 2 personajes.')
+  const charIds = new Set()
+  const names = new Set()
+  for (const ch of chars) {
+    if (!need(isObj(ch) && isStr(ch.id) && ID.test(ch.id), `Hay un personaje sin «id» válido (minúsculas, números y guion bajo).`)) continue
+    need(!charIds.has(ch.id), `El personaje «${ch.id}» está repetido.`)
+    charIds.add(ch.id)
+    for (const k of ['name', 'role', 'publicBio']) need(isStr(ch[k]), `${ch.id}: «${k}» es obligatorio (texto).`)
+    if (ch.realName !== undefined) {
+      need(isStr(ch.realName), `${ch.id}: realName tiene que ser texto.`)
+      const key = String(ch.realName).trim().toLowerCase()
+      if (names.has(key)) warn(`${ch.id}: el nombre real «${ch.realName}» se repite; la asignación automática solo va a usar el primero.`)
+      names.add(key)
+    }
+    const secs = arr(ch.sections)
+    if (need(secs.length >= 1, `${ch.id}: necesita al menos una sección en «sections» (ej. Tu secreto).`)) {
+      secs.forEach((sec, i) => need(isObj(sec) && isStr(sec.title) && isStr(sec.text), `${ch.id}: la sección ${i + 1} necesita «title» y «text».`))
+    }
+    const objIds = new Set()
+    for (const o of arr(ch.objectives)) {
+      if (!need(isObj(o) && isStr(o.id) && ID.test(o.id), `${ch.id}: hay un objetivo sin «id» válido.`)) continue
+      need(!objIds.has(o.id), `${ch.id}: el objetivo «${o.id}» está repetido.`)
+      objIds.add(o.id)
+      need(isStr(o.text), `${ch.id}/${o.id}: falta el «text» del objetivo.`)
+      need(isNum(o.points) && o.points >= 0, `${ch.id}/${o.id}: «points» tiene que ser un número.`)
+    }
+  }
+  if (isObj(m.players)) {
+    need(chars.length >= m.players.min, `Hay ${chars.length} personajes pero el mínimo de jugadores es ${m.players.min}: cada jugador necesita su propio personaje.`)
+    if (chars.length < m.players.max) warn(`meta.players.max es ${m.players.max} pero hay ${chars.length} personajes: solo podrán jugar ${chars.length}.`)
+  }
+
+  // grupos secretos
+  const groups = arr(c.groups)
+  const groupIds = new Set()
+  for (const g of groups) {
+    if (!need(isObj(g) && isStr(g.id) && ID.test(g.id), 'Hay un grupo sin «id» válido.')) continue
+    need(!groupIds.has(g.id), `El grupo «${g.id}» está repetido.`)
+    groupIds.add(g.id)
+    need(isStr(g.name), `${g.id}: falta el «name» del grupo.`)
+    need(isStr(g.text), `${g.id}: falta el «text» (lo que saben en común).`)
+    const members = arr(g.memberIds)
+    need(members.length >= 2, `${g.id}: un grupo necesita al menos 2 integrantes en «memberIds».`)
+    for (const id of members) need(charIds.has(id), `${g.id}: el integrante «${id}» no es un personaje.`)
+  }
+
+  // etapas y pistas con horario
+  const stages = arr(c.stages)
+  need(stages.length >= 1, 'Hace falta al menos una etapa en «stages».')
+  const stageIds = new Set()
+  const dropIds = new Set()
+  for (const st of stages) {
+    if (!need(isObj(st) && isStr(st.id) && ID.test(st.id), 'Hay una etapa sin «id» válido.')) continue
+    need(!stageIds.has(st.id), `La etapa «${st.id}» está repetida.`)
+    stageIds.add(st.id)
+    need(isStr(st.title), `${st.id}: falta el «title».`)
+    need(isNum(st.durationMin) && st.durationMin > 0, `${st.id}: «durationMin» tiene que ser un número de minutos mayor que 0.`)
+    for (const d of arr(st.drops)) {
+      if (!need(isObj(d) && isStr(d.id) && ID.test(d.id), `${st.id}: hay una pista sin «id» válido.`)) continue
+      need(!dropIds.has(d.id), `La pista «${d.id}» está repetida (los ids son únicos en todo el caso).`)
+      dropIds.add(d.id)
+      need(isStr(d.title) && isStr(d.text), `${d.id}: necesita «title» y «text».`)
+      need(isNum(d.atMin) && d.atMin >= 0, `${d.id}: «atMin» tiene que ser un número de minutos (0 = al empezar la etapa).`)
+      if (isNum(d.atMin) && isNum(st.durationMin) && d.atMin > st.durationMin) warn(`${d.id}: sale en el minuto ${d.atMin} pero la etapa dura ${st.durationMin}: solo aparece si el anfitrión extiende el tiempo.`)
+      if (d.to !== undefined && d.to !== 'all') {
+        if (need(Array.isArray(d.to) && d.to.length > 0, `${d.id}: «to» tiene que ser "all" o una lista de personajes.`)) {
+          for (const id of d.to) need(charIds.has(id), `${d.id}: «to» menciona el personaje inexistente «${id}».`)
+        }
+      }
+    }
+  }
+
+  // objetivos con corrección automática: se revisan cuando ya se conocen las preguntas
+  const ballot = arr(c.ballot)
+  need(ballot.length >= 1, 'Hace falta al menos una pregunta en «ballot» (la papeleta final).')
+  const qIds = new Set()
+  const answers = isObj(c.answers) ? c.answers : {}
+  need(isObj(c.answers), 'Falta «answers» (las respuestas correctas de la papeleta).')
+  for (const q of ballot) {
+    if (!need(isObj(q) && isStr(q.id) && ID.test(q.id), 'Hay una pregunta sin «id» válido.')) continue
+    need(!qIds.has(q.id), `La pregunta «${q.id}» está repetida.`)
+    qIds.add(q.id)
+    need(isStr(q.text), `${q.id}: falta el «text» de la pregunta.`)
+    need(Q_TYPES.includes(q.type), `${q.id}: «type» tiene que ser ${Q_TYPES.join(', ')}.`)
+    need(isNum(q.points) && q.points >= 0, `${q.id}: «points» tiene que ser un número.`)
+    const ans = answers[q.id]
+    if (!need(Array.isArray(ans) && ans.length > 0, `${q.id}: falta su respuesta correcta en «answers».`)) continue
+    if (q.type === 'character') {
+      need(ans.length === 1, `${q.id}: «character» tiene una sola respuesta correcta.`)
+      for (const id of ans) need(charIds.has(id), `${q.id}: la respuesta «${id}» no es un personaje.`)
+    } else if (q.type === 'characters') {
+      need(Number.isInteger(q.count) && q.count >= 2 && q.count <= chars.length, `${q.id}: «count» (cuántos personajes se eligen) tiene que ser un entero entre 2 y ${chars.length}.`)
+      need(ans.length === q.count, `${q.id}: «answers» tiene ${ans.length} respuestas pero «count» es ${q.count}.`)
+      for (const id of ans) need(charIds.has(id), `${q.id}: la respuesta «${id}» no es un personaje.`)
+    } else if (q.type === 'choice') {
+      const opts = arr(q.options)
+      if (need(opts.length >= 2 && opts.every((o) => isObj(o) && isStr(o.id) && isStr(o.label)), `${q.id}: «options» necesita al menos 2 opciones con «id» y «label».`)) {
+        const optIds = new Set(opts.map((o) => o.id))
+        need(optIds.size === opts.length, `${q.id}: hay opciones con el mismo «id».`)
+        need(ans.length === 1, `${q.id}: «choice» tiene una sola respuesta correcta.`)
+        for (const id of ans) need(optIds.has(id), `${q.id}: la respuesta «${id}» no está entre las opciones.`)
+      }
+    }
+  }
+  for (const id of Object.keys(answers)) if (!qIds.has(id)) warn(`«answers» tiene la pregunta «${id}», que no existe en «ballot».`)
+  for (const ch of chars) {
+    for (const o of arr(ch.objectives)) {
+      if (!o.autoCheck) continue
+      const ac = o.autoCheck
+      need(isObj(ac) && qIds.has(ac.questionId), `${ch.id}/${o.id}: autoCheck.questionId no es una pregunta de la papeleta.`)
+      need(isObj(ac) && ['nobody_correct', 'anyone_correct'].includes(ac.rule), `${ch.id}/${o.id}: autoCheck.rule tiene que ser nobody_correct o anyone_correct.`)
+      if (isObj(ac) && ac.excludeOwnGroup && !groups.some((g) => arr(g.memberIds).includes(ch.id))) warn(`${ch.id}/${o.id}: usa excludeOwnGroup pero ${ch.id} no está en ningún grupo.`)
+    }
+  }
+  if (isObj(c.reveal)) need(isStr(c.reveal.text), 'reveal.text es obligatorio (la explicación final).')
+  else bad('Falta «reveal» (title y text con la explicación final).')
+
+  const drops = stages.flatMap((st) => arr(st.drops))
+  return { errors, warnings, summary: errors.length ? null : freeSummary(c, chars, stages, drops) }
+}
+
+function freeSummary(c, chars, stages, drops) {
+  const m = c.meta
+  return {
+    title: m.title,
+    players: { min: m.players.min, max: m.players.max },
+    characters: chars.length,
+    maxModeA: playerCap(c, 'A'),
+    maxModeB: playerCap(c, 'A'),
+    clues: drops.length,
+    documents: 0,
+    lies: 0,
+    durationMin: stages.reduce((n, st) => n + (st.durationMin || 0), 0),
+  }
 }

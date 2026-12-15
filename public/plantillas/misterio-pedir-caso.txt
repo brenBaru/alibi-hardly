@@ -9,7 +9,7 @@ CÓMO USAR ESTE TEXTO
 
 ---
 
-Quiero que generes un caso de misterio para el juego «Alibi? Hardly», en castellano rioplatense (voseo), como **un único archivo JSON** con exactamente el formato del ejemplo adjunto «caso-ejemplo-4.json» y respetando las reglas de «formato-del-caso.txt».
+Quiero que generes un caso de misterio con coartadas (formato clásico) para el juego «Alibi? Hardly», en castellano rioplatense (voseo), como **un único archivo JSON** con exactamente el formato del ejemplo adjunto «caso-ejemplo-4.json» y respetando las reglas de «formato-del-caso.txt».
 
 **Tema / ambientación:** [ej. una cena de fin de año en una oficina de contadores]
 **Víctima o hecho a resolver:** [ej. desapareció la caja chica / alguien envenenó el ponche]

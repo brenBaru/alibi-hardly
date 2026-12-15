@@ -1,0 +1,33 @@
+PLANTILLA PARA PEDIRLE UN JUEGO DE ROL A UNA IA
+
+CÓMO USAR ESTE TEXTO
+1. Abrí un chat con la IA que prefieras (Claude, ChatGPT…).
+2. Adjuntale «caso-rol-ejemplo.json» y «rol-formato.txt» (los descargás desde la app).
+3. Pegá el texto de abajo, cambiando lo que está entre [corchetes].
+4. Guardá la respuesta como «mi-juego.json» (solo el JSON).
+5. En la app: Crear partida → Cargar un caso propio. Si marca errores, copialos, pegalos en el mismo chat y pedí: «corregí estos errores y devolvé el JSON completo».
+
+---
+
+Quiero que armes un juego de rol para una reunión de amigos, como UN ÚNICO archivo JSON con exactamente el formato del ejemplo adjunto «caso-rol-ejemplo.json» y respetando la guía «rol-formato.txt». Español rioplatense (voseo).
+
+Tipo de juego: [robo / asesinato / secretos y alianzas / combinación: describilo]
+Ambientación: [ej. una cena de gala en una mansión, una reunión de herederos, un casamiento]
+Hecho central: [ej. desapareció un cuadro / murió el patriarca / se filtró un secreto]
+Jugadores: [10]  → tienen que ser [10] personajes y meta.players = {"min": [8], "max": [10]}
+Etapas: [4] etapas de [15–20] minutos cada una, con pistas que salen cada tanto (campo «drops» con «atMin»).
+Tono: [humor, misterio, drama, apto para todo público].
+
+Condiciones obligatorias:
+- Cada personaje tiene una ficha privada con las secciones «Quién sos», «Tu historia», «Lo que sabés» y «Tu secreto», y entre 1 y 2 objetivos personales.
+- Hay al menos [2] grupos secretos de aliados, y todos los integrantes de un grupo comparten el mismo texto.
+- Un solo culpable posible: las pistas, sumadas, tienen que alcanzar para descartar a los demás.
+- Las pistas privadas («to» con una lista de personajes) tienen que darle a cada jugador algo útil que hacer.
+- La papeleta final tiene entre 3 y 5 preguntas, con sus respuestas en «answers». Si hay alianzas, incluí una pregunta que las identifique.
+- Al menos [2] objetivos con «autoCheck» que se puedan corregir con la papeleta.
+- Ids en minúsculas con guion bajo, sin repetirse en ningún lado.
+- Nada de contenido ofensivo ni de personas reales.
+
+Devolveme DOS cosas separadas:
+1. El JSON, solo el JSON, dentro de un bloque de código.
+2. Una «guía del anfitrión» corta (fuera del bloque): la solución explicada y qué pistas salen en cada etapa.

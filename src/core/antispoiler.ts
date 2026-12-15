@@ -13,6 +13,8 @@ import type { Session } from './types'
 export interface PrivateKit {
   character: Character
   clues: Clue[]
+  /** Partida libre: los grupos secretos a los que pertenece (texto común e integrantes). */
+  groups?: { id: string; name: string; text: string; members: { id: string; name: string }[] }[]
 }
 
 export interface PublicBundle {
@@ -41,7 +43,27 @@ function publicStatement(s: Statement): Statement {
   }
 }
 
+function freeSkeleton(c: MysteryCase): MysteryCase {
+  const f = c.free!
+  return {
+    ...c,
+    characters: c.characters.map((ch) => ({
+      ...ch,
+      dossier: { secretIdentity: '', schedule: [], observations: [], objectives: [], sections: [] },
+    })),
+    clues: [],
+    free: {
+      stages: f.stages.map((st) => ({ ...st, drops: [] })),
+      groups: [],
+      ballot: f.ballot,
+      answers: {},
+      reveal: { title: '', text: '' },
+    },
+  }
+}
+
 export function publicSkeleton(c: MysteryCase): MysteryCase {
+  if (c.kind === 'free' && c.free) return freeSkeleton(c)
   return {
     ...c,
     characters: c.characters.map((ch) => ({
@@ -79,9 +101,24 @@ export function publicBundle(c: MysteryCase, s: Session): PublicBundle {
   }
 }
 
-export function privateKit(c: MysteryCase, characterId: string): PrivateKit | null {
+export function privateKit(c: MysteryCase, characterId: string, session?: Session): PrivateKit | null {
   const character = c.characters.find((ch) => ch.id === characterId)
   if (!character) return null
+  if (c.kind === 'free' && c.free) {
+    const released = new Set(session?.releasedClueIds ?? [])
+    return {
+      character,
+      clues: c.clues.filter((cl) => released.has(cl.id) && (cl.unlock.privateTo ?? []).includes(characterId)).map(stripClue),
+      groups: c.free.groups
+        .filter((g) => g.memberIds.includes(characterId))
+        .map((g) => ({
+          id: g.id,
+          name: g.name,
+          text: g.text,
+          members: g.memberIds.map((id) => ({ id, name: c.characters.find((x) => x.id === id)?.name ?? id })),
+        })),
+    }
+  }
   return {
     character,
     clues: c.clues.filter((cl) => (cl.unlock.privateTo ?? []).includes(characterId)).map(stripClue),

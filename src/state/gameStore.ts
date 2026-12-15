@@ -1,7 +1,8 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import type { StateStorage } from 'zustand/middleware'
-import type { MysteryCase } from '../core/caseTypes'
+import type { FreeStage, MysteryCase } from '../core/caseTypes'
+import { isFree, matchByRealName } from '../core/freeCase'
 import { assignCharacters, assignTeams, makeId, makeRoomCode, ownerIds, ownerOf, shuffle } from '../core/gameLogic'
 import { assembleGuestCase, privateKit, publicBundle, publicSkeleton } from '../core/antispoiler'
 import type { PrivateKit } from '../core/antispoiler'
@@ -96,6 +97,8 @@ export interface GameState {
   startGame: (choices: Record<string, string>) => void
   setViewer: (id: string | null) => void
   advance: () => void
+  setStageMinutes: (index: number, minutes: number) => void
+  releaseClue: (clueId: string) => void
   pauseTimer: () => void
   resumeTimer: () => void
   extendTimer: (ms: number) => void
@@ -119,6 +122,7 @@ export function createGameStore(deps: StoreDeps) {
   let lastRev = 0
   let pendingJoin: ((r: JoinResult) => void) | null = null
   let dataTimer: ReturnType<typeof setInterval> | undefined
+  let dropTimer: ReturnType<typeof setInterval> | undefined
   let lastAsk = 0
   const lastSend: Record<CasePart, number> = { public: 0, full: 0 }
   const resendTimer: Record<CasePart, ReturnType<typeof setTimeout> | undefined> = { public: undefined, full: undefined }
@@ -151,6 +155,8 @@ export function createGameStore(deps: StoreDeps) {
           if (helloTimer !== undefined) clearInterval(helloTimer)
           if (heartbeat !== undefined) clearInterval(heartbeat)
           if (dataTimer !== undefined) clearInterval(dataTimer)
+          if (dropTimer !== undefined) clearInterval(dropTimer)
+          dropTimer = undefined
           dataTimer = undefined
           chunkBuf = null
           helloTimer = undefined
@@ -213,6 +219,7 @@ export function createGameStore(deps: StoreDeps) {
                   methodId: v.methodId,
                   motiveId: v.motiveId,
                   keyClueId: v.keyClueId,
+                  ...(v.answers ? { answers: v.answers } : {}),
                   submittedAt: Date.now(),
                 },
               },
@@ -247,10 +254,51 @@ export function createGameStore(deps: StoreDeps) {
             type: 'seal',
             playerId: me.id,
             ownerId,
-            verdict: { culpritId: v.culpritId, methodId: v.methodId, motiveId: v.motiveId, keyClueId: v.keyClueId },
+            verdict: { culpritId: v.culpritId, methodId: v.methodId, motiveId: v.motiveId, keyClueId: v.keyClueId, ...(v.answers ? { answers: v.answers } : {}) },
             stamps: (notebooks[ownerId]?.liarStamps ?? []).map((s) => s.statementId),
             objectives: objectivesDone[ownerId] ?? [],
           })
+        }
+
+        // ---------- Partida libre: etapas y pistas con horario ----------
+        const freeStages = (c: MysteryCase): FreeStage[] => c.free?.stages ?? []
+        const stageMinutesOf = (session: Session, c: MysteryCase, index: number): number =>
+          session.stageMinutes?.[index] ?? freeStages(c)[index]?.durationMin ?? 10
+        /** Pasa a la etapa `index` (arranca su reloj) y destapa lo que sale en el minuto 0. */
+        const startFreeStage = (session: Session, c: MysteryCase, index: number): Session => {
+          const total = stageMinutesOf(session, c, index) * 60000
+          return {
+            ...session,
+            phase: 'play',
+            stageIndex: index,
+            pausedLeftMs: undefined,
+            stageTotalMs: total,
+            roundEndsAt: Date.now() + total,
+          }
+        }
+        /** Destapa `ids` y manda el dossier actualizado a quienes reciben pistas privadas. */
+        const releaseIds = (ids: string[]) => {
+          const { session, caseData, role } = get()
+          if (role !== 'host' || !session || !caseData || ids.length === 0) return
+          const already = new Set(session.releasedClueIds ?? [])
+          const fresh = ids.filter((id) => !already.has(id) && caseData.clues.some((c) => c.id === id))
+          if (fresh.length === 0) return
+          const next: Session = { ...session, releasedClueIds: [...(session.releasedClueIds ?? []), ...fresh] }
+          commit(next)
+          const targets = new Set(fresh.flatMap((id) => caseData.clues.find((c) => c.id === id)?.unlock.privateTo ?? []))
+          for (const p of next.players) if (p.characterId && targets.has(p.characterId)) void sendKit(p.id)
+        }
+        const dueDrops = (session: Session, c: MysteryCase): string[] => {
+          if (session.phase !== 'play' || session.pausedLeftMs !== undefined || !session.roundEndsAt) return []
+          const stage = freeStages(c)[session.stageIndex]
+          if (!stage) return []
+          const elapsed = (session.stageTotalMs ?? 0) - (session.roundEndsAt - Date.now())
+          return stage.drops.filter((d) => d.atMin * 60000 <= elapsed).map((d) => d.clueId)
+        }
+        const tickDrops = () => {
+          const { session, caseData, role } = get()
+          if (role !== 'host' || !session || !caseData || !isFree(caseData)) return
+          releaseIds(dueDrops(session, caseData))
         }
 
         // ---------- anti-spoiler: qué le llega a cada invitado ----------
@@ -288,7 +336,7 @@ export function createGameStore(deps: StoreDeps) {
           if (role !== 'host' || !session || !caseData || session.mode !== 'A') return
           const player = session.players.find((p) => p.id === playerId)
           if (!player || player.isHost || !player.characterId) return
-          const kit = privateKit(caseData, player.characterId)
+          const kit = privateKit(caseData, player.characterId, session)
           if (!kit) return
           const text = JSON.stringify(kit)
           const pk = pkByPlayer.get(playerId)
@@ -543,7 +591,10 @@ export function createGameStore(deps: StoreDeps) {
           if (transport !== t) return false
           set({ connection: 'online' })
           announce()
-          if (get().role === 'host') heartbeat = setInterval(publishSession, HEARTBEAT_MS)
+          if (get().role === 'host') {
+            heartbeat = setInterval(publishSession, HEARTBEAT_MS)
+            dropTimer = setInterval(tickDrops, 1000)
+          }
           return true
         }
 
@@ -711,6 +762,16 @@ export function createGameStore(deps: StoreDeps) {
             const { session, caseData, role } = get()
             if (role !== 'host' || !session || !caseData || session.phase !== 'lobby') return
             let players = session.players
+            if (isFree(caseData)) {
+              const wanted = { ...matchByRealName(players, caseData.characters), ...choices }
+              const map = assignCharacters(players, caseData.characters, '', wanted)
+              players = players.map((p) => ({ ...p, characterId: map[p.id] }))
+              const started = startFreeStage({ ...session, players, releasedClueIds: [] }, caseData, 0)
+              commit(started)
+              sendAllKits()
+              releaseIds(dueDrops(started, caseData))
+              return
+            }
             if (session.mode === 'A') {
               const map = assignCharacters(players, caseData.characters, caseData.solution.culpritId, choices)
               players = players.map((p) => ({ ...p, characterId: map[p.id] }))
@@ -739,6 +800,17 @@ export function createGameStore(deps: StoreDeps) {
               const r = caseData.rounds.find((x) => x.number === n)
               return r ? Date.now() + r.durationMin * 60000 : undefined
             }
+            if (isFree(caseData) && session.phase === 'play') {
+              const last = freeStages(caseData).length - 1
+              if (session.stageIndex < last) {
+                const next = startFreeStage(session, caseData, session.stageIndex + 1)
+                commit(next)
+                releaseIds(dueDrops(next, caseData))
+              } else {
+                commit({ ...session, phase: 'verdict', roundEndsAt: undefined, stageTotalMs: undefined })
+              }
+              return
+            }
             switch (session.phase) {
               case 'r1_alibis':
                 commit({ ...session, phase: 'r2_evidence', roundEndsAt: timer(2) })
@@ -765,6 +837,27 @@ export function createGameStore(deps: StoreDeps) {
             }
           },
 
+          setStageMinutes: (index, minutes) => {
+            const { session, caseData, role } = get()
+            if (role !== 'host' || !session || !caseData || !isFree(caseData)) return
+            const stages = freeStages(caseData)
+            if (index < 0 || index >= stages.length) return
+            const mins = Math.max(1, Math.min(240, Math.round(minutes)))
+            const list = stages.map((st, i) => session.stageMinutes?.[i] ?? st.durationMin)
+            const old = list[index]
+            list[index] = mins
+            let next: Session = { ...session, stageMinutes: list }
+            if (session.phase === 'play' && session.stageIndex === index) {
+              const delta = (mins - old) * 60000
+              next = { ...next, stageTotalMs: Math.max(60000, (session.stageTotalMs ?? 0) + delta) }
+              if (session.pausedLeftMs !== undefined) next.pausedLeftMs = Math.max(0, session.pausedLeftMs + delta)
+              else if (session.roundEndsAt) next.roundEndsAt = Math.max(Date.now() + 1000, session.roundEndsAt + delta)
+            }
+            commit(next)
+          },
+
+          releaseClue: (clueId) => releaseIds([clueId]),
+
           pauseTimer: () => {
             const { session, role } = get()
             if (role !== 'host' || !session?.roundEndsAt || session.pausedLeftMs !== undefined) return
@@ -780,10 +873,11 @@ export function createGameStore(deps: StoreDeps) {
           extendTimer: (ms) => {
             const { session, role } = get()
             if (role !== 'host' || !session?.roundEndsAt) return
+            const total = session.stageTotalMs === undefined ? {} : { stageTotalMs: session.stageTotalMs + ms }
             if (session.pausedLeftMs !== undefined) {
-              commit({ ...session, pausedLeftMs: session.pausedLeftMs + ms })
+              commit({ ...session, ...total, pausedLeftMs: session.pausedLeftMs + ms })
             } else {
-              commit({ ...session, roundEndsAt: Math.max(session.roundEndsAt, Date.now()) + ms })
+              commit({ ...session, ...total, roundEndsAt: Math.max(session.roundEndsAt, Date.now()) + ms })
             }
           },
 
@@ -872,6 +966,20 @@ export function createGameStore(deps: StoreDeps) {
           fillDemoVerdicts: () => {
             const { session, caseData, role } = get()
             if (role !== 'host' || !session || !caseData) return
+            if (isFree(caseData)) {
+              const free = caseData.free!
+              const pickOne = <T,>(list: T[]): T => list[Math.floor(Math.random() * list.length)]
+              for (const id of ownerIds(session)) {
+                if (get().session?.sealedOwnerIds.includes(id)) continue
+                const answers: Record<string, string[]> = {}
+                for (const q of free.ballot) {
+                  if (q.type === 'choice') answers[q.id] = [pickOne(q.options ?? [{ id: '', label: '' }]).id]
+                  else answers[q.id] = shuffle(caseData.characters).slice(0, q.type === 'character' ? 1 : q.count ?? 2).map((c) => c.id)
+                }
+                applySeal(id, { culpritId: '', methodId: '', motiveId: '', keyClueId: '', answers }, [], [])
+              }
+              return
+            }
             const opts = caseData.solution.verdictOptions
             const pick = <T,>(list: T[]): T => list[Math.floor(Math.random() * list.length)]
             for (const id of ownerIds(session)) {

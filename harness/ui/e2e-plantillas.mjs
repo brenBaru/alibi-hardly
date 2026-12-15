@@ -19,15 +19,15 @@ try {
   await page.goto('http://localhost:4175/')
   await page.getByRole('button', { name: /Plantillas para armar tu caso/ }).click()
   const links = page.locator('a[download]')
-  assert.equal(await links.count(), 5)
-  for (let i = 0; i < 5; i++) {
+  assert.equal(await links.count(), 8)
+  for (let i = 0; i < 8; i++) {
     const href = await links.nth(i).getAttribute('href')
     const r = await page.evaluate(async (h) => { const x = await fetch(h); return [x.status, (await x.text()).length] }, href)
     assert.equal(r[0], 200, href); assert.ok(r[1] > 500, href + ' vacío')
   }
-  ok('Home: 5 descargas disponibles y todas responden')
+  ok('Home: 8 descargas disponibles y todas responden')
   const [dl] = await Promise.all([page.waitForEvent('download'), links.nth(1).click()])
-  assert.equal(dl.suggestedFilename(), '2-convertir-mi-juego-de-rol.txt')
+  assert.equal(dl.suggestedFilename(), 'rol-convertir-el-mio.txt')
   ok('la descarga baja el archivo con su nombre')
   await page.getByRole('button', { name: /Copiar texto/ }).nth(1).click()
   await page.getByText('Copiado').waitFor()
@@ -39,7 +39,7 @@ try {
   // desde Crear partida
   await page.getByRole('button', { name: 'Crear partida' }).click()
   await page.getByRole('button', { name: /Plantillas para armar tu caso/ }).click()
-  assert.equal(await page.locator('a[download]').count(), 5)
+  assert.equal(await page.locator("a[download]").count(), 8)
   ok('Crear partida también muestra las plantillas')
   assert.deepEqual(errors, [])
   console.log('\nOK e2e plantillas')

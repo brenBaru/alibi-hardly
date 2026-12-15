@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { loadCase, loadManifest } from '../core/caseLoader'
 import type { CaseManifestEntry, MysteryCase } from '../core/caseTypes'
+import { normalizeFree } from '../core/freeCase'
 import { Plantillas } from '../components/Plantillas'
 import { MAX_CASE_BYTES, entryFor, listCustomCases, removeCustomCase, saveCustomCase } from '../core/customCases'
 import { playerCap, validateCase } from '../core/validateCase.js'
 import type { CaseSummary } from '../core/validateCase.js'
 import type { Mode } from '../core/types'
-import { Btn, Label, Page } from '../components/ui'
+import { Btn, Card, Label, Page } from '../components/ui'
 import { ES } from '../i18n/es'
 import { useGame } from '../state/useGame'
 
@@ -40,13 +41,15 @@ export function CrearSala({ onBack }: { onBack: () => void }) {
     try {
       const own = customs.find((c) => c.entry.id === entry.id)
       const data = own ? own.data : await loadCase(entry.file)
-      createSession({ caseFile: entry.file, caseData: data, mode, teamsEnabled: teams, hostNick })
+      const rol = data.kind === 'free'
+      createSession({ caseFile: entry.file, caseData: data, mode: rol ? 'A' : mode, teamsEnabled: !rol && teams, hostNick })
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
       setBusy(false)
     }
   }
 
+  const selectedIsRol = customs.find((c) => c.entry.id === caseId)?.data.kind === 'free'
   const allCases: CaseManifestEntry[] = [...(cases ?? []), ...customs.map((c) => c.entry)]
 
   const onFile = async (file: File | undefined) => {
@@ -69,7 +72,7 @@ export function CrearSala({ onBack }: { onBack: () => void }) {
       setReport(result)
       return
     }
-    const data = parsed as MysteryCase
+    const data = (parsed as { kind?: string }).kind === 'free' ? normalizeFree(parsed) : (parsed as MysteryCase)
     if (cases?.some((c) => c.id === data.id)) {
       setReport({ errors: [`El id «${data.id}» ya lo usa un caso incluido en la app. Cambiá el campo «id» del caso.`], warnings: [], summary: null })
       return
@@ -137,7 +140,7 @@ export function CrearSala({ onBack }: { onBack: () => void }) {
                   </button>
                   {own && (
                     <>
-                      <span className="absolute top-3 right-3 font-mono text-[10px] uppercase bg-evidencia text-papel rounded px-1.5 py-0.5">{ES.create.ownCase}</span>
+                      <span className="absolute top-3 right-3 font-mono text-[10px] uppercase bg-evidencia text-papel rounded px-1.5 py-0.5">{own.data.kind === 'free' ? `🎭 ${ES.rol.genreLabel}` : ES.create.ownCase}</span>
                       <button
                         className="absolute bottom-2 right-3 font-mono text-[10px] uppercase text-tinta/60 hover:text-sello px-2 py-1"
                         onClick={() => removeOwn(c.id)}
@@ -200,6 +203,12 @@ export function CrearSala({ onBack }: { onBack: () => void }) {
           </div>
 
           <div className="space-y-6">
+            {selectedIsRol ? (
+              <Card className="border-2 border-tinta bg-resaltador/40">
+                <p className="font-mono text-sm font-semibold uppercase">🎭 {ES.rol.genreLabel}</p>
+                <p className="text-sm text-tinta/80 mt-1">{ES.rol.typeHelp}</p>
+              </Card>
+            ) : (
             <div>
               <Label>{ES.create.mode}</Label>
               <div className="space-y-3">
@@ -239,6 +248,7 @@ export function CrearSala({ onBack }: { onBack: () => void }) {
                 </div>
               </div>
             </div>
+            )}
 
             {error && <p className="text-sm text-sello bg-sello/10 border-2 border-sello/50 rounded-lg p-3">{error}</p>}
 

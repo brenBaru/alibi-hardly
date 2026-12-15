@@ -25,6 +25,18 @@ export interface Objective {
   text: string
   successCondition?: string
   points: number
+  /** Solo en «Partida libre»: se corrige solo mirando la papeleta final. */
+  autoCheck?: AutoCheck
+}
+
+/**
+ * «nobody_correct»: ningún jugador (fuera de mi grupo, si excludeOwnGroup) acertó la pregunta.
+ * «anyone_correct»: al menos un jugador (fuera de mi grupo, si excludeOwnGroup) acertó la pregunta.
+ */
+export interface AutoCheck {
+  questionId: string
+  rule: 'nobody_correct' | 'anyone_correct'
+  excludeOwnGroup?: boolean
 }
 
 export interface Character {
@@ -32,13 +44,17 @@ export interface Character {
   name: string
   role: string
   age?: number
-  avatar: { emoji: string; color: string }
+  avatar: { emoji: string; color: string; image?: string }
   publicBio: string
+  /** Solo en «Partida libre»: nombre de la persona real que lo juega (para asignarlo solo al entrar). */
+  realName?: string
   dossier: {
     secretIdentity: string
     schedule: Statement[]
     observations: Observation[]
     objectives: Objective[]
+    /** Solo en «Partida libre»: secciones de la ficha (Quién sos, Tu historia, Lo que sabés, Tu secreto…). */
+    sections?: { title: string; text: string }[]
   }
 }
 
@@ -128,13 +144,61 @@ export interface Solution {
   }
 }
 
+/** ---------- «Partida libre» (formato flexible: robos, secretos, alianzas, fiestas de rol…) ---------- */
+export interface FreeDrop {
+  clueId: string
+  /** Minuto de la etapa en que se destapa (0 = al empezar). */
+  atMin: number
+}
+
+export interface FreeStage {
+  id: string
+  title: string
+  briefing?: string
+  durationMin: number
+  prompts: string[]
+  drops: FreeDrop[]
+}
+
+export interface FreeGroup {
+  id: string
+  name: string
+  memberIds: string[]
+  /** Lo que saben en común (lo ven solo sus miembros). */
+  text: string
+}
+
+export interface FreeQuestion {
+  id: string
+  text: string
+  /** character: elegir 1 personaje · characters: elegir `count` personajes · choice: elegir 1 opción de la lista. */
+  type: 'character' | 'characters' | 'choice'
+  options?: Option[]
+  count?: number
+  points: number
+}
+
+export interface FreeBlock {
+  stages: FreeStage[]
+  groups: FreeGroup[]
+  ballot: FreeQuestion[]
+  /** pregunta -> ids correctos (personajes u opciones). Solo viaja a los invitados en la revelación. */
+  answers: Record<string, string[]>
+  reveal: { title: string; text: string }
+}
+
 export interface MysteryCase {
   schemaVersion: string
   id: string
+  /** «free» = Partida libre. Si falta, es el formato de misterio de siempre. */
+  kind?: 'mystery' | 'free'
+  free?: FreeBlock
   meta: {
     title: string
     tagline: string
     fileNumber?: string
+    /** Juego de rol: tipo de caso, solo para mostrar (robo, asesinato, fiesta…). */
+    genre?: string
     setting: string
     intro: string
     language: string
