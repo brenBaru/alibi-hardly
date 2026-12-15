@@ -97,14 +97,18 @@ function stagesVisible(c: MysteryCase, s: Session): Stage[] {
 
 export function visibleClues(c: MysteryCase, s: Session, viewer: Player | undefined): Clue[] {
   if (c.kind === 'free') {
-    const released = new Set(s.releasedClueIds ?? [])
-    return c.clues.filter((cl) => {
-      if (!released.has(cl.id)) return false
+    // En el orden en que se fueron destapando (la más nueva queda al final).
+    const order = s.releasedClueIds ?? []
+    const rank = new Map(order.map((id, i) => [id, i]))
+    return c.clues
+      .filter((cl) => rank.has(cl.id))
+      .sort((a, b) => rank.get(a.id)! - rank.get(b.id)!)
+      .filter((cl) => {
       const priv = cl.unlock.privateTo ?? []
       if (priv.length === 0) return true
       if (s.sharedClueIds.includes(cl.id)) return true
       return !!viewer?.characterId && priv.includes(viewer.characterId)
-    })
+      })
   }
   if (s.mode === 'B') {
     const ids = new Set(stagesVisible(c, s).flatMap((st) => st.clueIds))

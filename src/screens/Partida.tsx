@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AppShell, NavButton } from '../components/AppShell'
 import { Foto } from '../components/FichaSospechoso'
 import { Libreta } from '../components/Libreta'
@@ -13,6 +13,22 @@ import type { Session } from '../core/types'
 import { ES } from '../i18n/es'
 import { useGame } from '../state/useGame'
 import { useViewer } from '../state/useViewer'
+
+const seenKey = (room: string) => `alibi-pistas-vistas-${room}`
+function loadSeen(room: string): string[] {
+  try {
+    return JSON.parse(sessionStorage.getItem(seenKey(room)) ?? '[]') as string[]
+  } catch {
+    return []
+  }
+}
+function saveSeen(room: string, ids: string[]) {
+  try {
+    sessionStorage.setItem(seenKey(room), JSON.stringify(ids))
+  } catch {
+    /* sin almacenamiento: solo se pierde el recuerdo de las vistas */
+  }
+}
 
 type Tab = 'me' | 'who' | 'objectives'
 
@@ -80,6 +96,36 @@ export function Partida({ session, caseData }: { session: Session; caseData: Mys
   const ownerId = ownerOf(session, viewer)
   const clues = useMemo(() => visibleClues(caseData, session, viewer), [caseData, session, viewer])
   const stage = free.stages[session.stageIndex]
+  // Pistas nuevas: aviso arriba + etiqueta «Nueva» hasta que se abre la solapa de pistas.
+  const room = session.roomCode
+  const seen = useRef<Set<string>>(new Set(loadSeen(room)))
+  const [fresh, setFresh] = useState<string[]>([])
+  const [toast, setToast] = useState<string[]>([])
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => {
+    const incoming = clues.filter((c) => !seen.current.has(c.id)).map((c) => c.id)
+    if (incoming.length === 0) return
+    incoming.forEach((id) => seen.current.add(id))
+    saveSeen(room, [...seen.current])
+    setFresh((f) => [...f, ...incoming])
+    setToast(incoming)
+    try {
+      navigator.vibrate?.(120)
+    } catch {
+      /* no todos los celulares vibran */
+    }
+    clearTimeout(toastTimer.current)
+    toastTimer.current = setTimeout(() => setToast([]), 7000)
+  }, [clues, room])
+  useEffect(() => () => clearTimeout(toastTimer.current), [])
+  const cluesVisible = view === 'clues' || (typeof window !== 'undefined' && window.innerWidth >= 1024)
+  useEffect(() => {
+    if (cluesVisible && fresh.length > 0) {
+      const t = setTimeout(() => setFresh([]), 4000)
+      return () => clearTimeout(t)
+    }
+  }, [cluesVisible, fresh])
+  const toastClue = toast.length > 0 ? clues.find((c) => c.id === toast[toast.length - 1]) : undefined
   const kit = useMemo(
     () => (role === 'host' && viewer.characterId ? privateKit(caseData, viewer.characterId, session) : guestKit),
     [role, caseData, viewer.characterId, session, guestKit],
@@ -90,13 +136,36 @@ export function Partida({ session, caseData }: { session: Session; caseData: Mys
   const nav = (
     <>
       <NavButton label={ES.rol.me} icon="📁" active={view === 'dossier'} mobileOnly onClick={() => setView('dossier')} />
-      <NavButton label={ES.dossier.clues} icon="🔎" active={view === 'clues'} badge={clues.length} mobileOnly onClick={() => setView('clues')} />
+      <NavButton label={ES.dossier.clues} icon="🔎" active={view === 'clues'} badge={fresh.length || clues.length} mobileOnly onClick={() => setView('clues')} />
       <NavButton label={ES.dossier.notebook} icon="📓" onClick={() => setNotebookOpen(true)} />
     </>
   )
 
   return (
     <AppShell session={session} nav={nav}>
+      {toastClue && (
+        <div className="fixed inset-x-0 bottom-24 lg:bottom-6 z-50 flex justify-center px-4 pointer-events-none" role="status" aria-live="polite">
+          <button
+            type="button"
+            className="pointer-events-auto anim-sube flex max-w-md items-center gap-3 rounded-lg border-2 border-tinta bg-resaltador px-4 py-3 text-left text-tinta shadow-lg"
+            onClick={() => {
+              setView('clues')
+              setToast([])
+            }}
+          >
+            <span className="text-xl" aria-hidden>
+              🔎
+            </span>
+            <span className="min-w-0">
+              <span className="block font-mono text-[11px] font-bold uppercase tracking-widest">
+                {toast.length > 1 ? `${toast.length} ${ES.rol.newClues}` : ES.rol.newClue}
+              </span>
+              <span className="block truncate font-semibold">{toastClue.title}</span>
+            </span>
+            <span className="ml-2 font-mono text-xs underline">{ES.rol.seeClue}</span>
+          </button>
+        </div>
+      )}
       <Page>
         {stage && (
           <Card className="mb-6 border-2 border-tinta bg-papel">
@@ -249,7 +318,7 @@ export function Partida({ session, caseData }: { session: Session; caseData: Mys
             <Label>
               {ES.dossier.clues} · {clues.length}
             </Label>
-            <PistasPanel clues={clues} locations={[]} sharedClueIds={session.sharedClueIds} onShare={shareClue} />
+            <PistasPanel newIds={fresh} clues={clues} locations={[]} sharedClueIds={session.sharedClueIds} onShare={shareClue} />
           </section>
         </div>
       </Page>

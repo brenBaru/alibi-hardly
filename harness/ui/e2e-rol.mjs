@@ -80,6 +80,11 @@ try {
     await maca.getByText('Programa de la noche').first().waitFor({ timeout: 5000 })
   })
   ok('la pista del minuto 0 aparece sola')
+  await maca.getByRole('status').waitFor({ timeout: 5000 })
+  assert.match(await maca.getByRole('status').innerText(), /Nueva pista/i)
+  await maca.waitForTimeout(600)
+  await maca.screenshot({ path: shots + '/rol-pista-aviso.png' })
+  ok('aparece el aviso «Nueva pista» al recibir una pista')
 
   // panel del anfitrión + proyector con juego de rol
   await host.getByTestId('host-panel-btn').click()
